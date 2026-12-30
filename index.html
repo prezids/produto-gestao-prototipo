@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0B469B">
 <meta name="robots" content="noindex">
-<meta name="description" content="Protótipo: documentos, exames e pendências de posto de gasolina, com cobrança até resolver.">
+<meta name="description" content="Protótipo: prazos, documentos, equipe, metas e cobrança de posto de gasolina, no celular e no computador.">
 <title>Produto Gestão</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-6%20-6%2036%2036%22%3E%3Crect%20x%3D%22-6%22%20y%3D%22-6%22%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%227%22%20fill%3D%22%230B469B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2017%202%202%204-4%22%20%2F%3E%20%3Cpath%20d%3D%22m3%207%202%202%204-4%22%20%2F%3E%20%3Cpath%20d%3D%22M13%206h8%22%20%2F%3E%20%3Cpath%20d%3D%22M13%2012h8%22%20%2F%3E%20%3Cpath%20d%3D%22M13%2018h8%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <!-- Fonte Overpass (SIL OFL 1.1, Red Hat). Ícones Lucide (ISC). Protótipo com dados fictícios. -->
@@ -26,6 +26,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+button,a,input,select,textarea,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 h1{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:21px;line-height:1.25;font-weight:700}
 h3{font-size:17px;line-height:1.3;font-weight:700}
@@ -265,8 +266,135 @@ legend{font-weight:700;padding:0;margin-bottom:4px}
 .torrada:not(:popover-open){display:none}
 .torrada button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 8px}
 @keyframes sobe{from{transform:translateY(12px);opacity:0}}
-.barra-fixa{display:none}
+.barra-fixa,.flutua{display:none}
 
+/* partes comuns das telas novas */
+.acoes-tela{display:flex;flex-wrap:wrap;gap:10px}
+.tudo-bem{display:none}
+.volta{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-14px 0 4px -4px;padding-right:10px;color:var(--placa);font-weight:600;text-decoration:none}
+.volta:hover{text-decoration:underline;text-underline-offset:4px}
+.sem{color:var(--apoio)}
+
+/* linha que abre a ficha: data, o quê, em quantos dias */
+.linha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;width:100%;min-height:62px;padding:12px 20px 11px;background:none;border:0;text-align:left;line-height:1.36}
+.linha:has(.data){grid-template-columns:64px minmax(0,1fr) auto}
+.linha:hover{background:#F8FAFC}
+.linha:focus-visible{outline-offset:-3px}
+.fila>li+li>.linha{border-top:1px solid var(--linha)}
+.linha .data{font-weight:700;font-size:19px;line-height:1.1}
+.linha .oque{font-weight:600;overflow-wrap:anywhere}
+.linha .oque>span,.linha .oque>small{display:block;font-weight:400;font-size:15px;line-height:1.42;color:var(--apoio)}
+.linha .em{font-weight:600;text-align:right;color:var(--apoio);white-space:nowrap}
+.linha .em.tarde{color:var(--erro)}
+.linha .em.perto{color:var(--perto)}
+
+/* prazos */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filtros button,.modelos button{min-height:44px;padding:8px 14px 7px;border:1.5px solid var(--linha);border-radius:var(--r);background:var(--papel);font-weight:600;line-height:1.2}
+.filtros button:hover,.modelos button:hover{border-color:var(--linha-forte)}
+.filtros button[aria-pressed=true],.modelos button[aria-pressed=true]{background:var(--placa-clara);border-color:var(--placa);color:var(--placa)}
+.filtros .copia{margin-left:auto;border-color:transparent;background:none;color:var(--placa);display:inline-flex;gap:8px;align-items:center}
+.filtros .copia:hover{background:var(--placa-clara)}
+.meses{display:grid;gap:30px}
+.depois>summary{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--placa);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.depois[open]>summary{margin-bottom:14px}
+
+/* quadro por posto e pé da placa, na tela Hoje */
+.postos button{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:6px 24px;align-items:center;width:100%;min-height:62px;padding:12px 20px 11px;background:none;border:0;text-align:left;line-height:1.34}
+.postos button:hover{background:#F8FAFC}
+.postos button:focus-visible{outline-offset:-3px}
+.postos li+li button{border-top:1px solid var(--linha)}
+.postos .quem{font-weight:700}
+.postos .quem span{display:block;font-weight:400;font-size:15px;color:var(--apoio)}
+.postos .num{font-size:15px;color:var(--apoio);text-align:right}
+.postos .num b{display:block;font-size:24px;line-height:1.05;color:var(--tinta)}
+.postos .num.ruim,.postos .num.ruim b{color:var(--erro)}
+.placa-fim{margin:8px 12px 2px;padding-top:4px;border-top:1.5px solid rgba(255,255,255,.4)}
+.placa-fim a{display:inline-flex;align-items:center;gap:6px;min-height:46px;color:#fff;font-weight:600;text-underline-offset:4px}
+
+/* metas: a pista enche até onde o número chegou, o risco é onde deveria estar hoje */
+.metas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px}
+.meta{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:16px 20px 12px;display:grid;gap:10px;align-content:start}
+.meta.avulsa{border:0;padding:0}
+.meta-topo .titulo{padding-bottom:0}
+.meta-topo>span{display:block}
+.meta-num{font-size:17px;line-height:1.3;color:var(--apoio)}
+.meta-num b{font-size:32px;line-height:1;letter-spacing:-.02em;color:var(--tinta);margin-right:2px}
+.via{position:relative;height:14px;border-radius:7px;background:#DCE4ED;margin:5px 0 3px}
+.via i{position:absolute;inset:0 auto 0 0;min-width:14px;max-width:100%;border-radius:7px;background:var(--placa)}
+.via.perto i{background:#B87300}
+.via.erro i{background:var(--erro)}
+.via s{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--tinta);box-shadow:0 0 0 2px var(--papel)}
+.sit{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-weight:600;line-height:1.38}
+.sit.perto{color:var(--perto)}
+.sit.erro{color:var(--erro)}
+.sit.bom svg{color:var(--placa)}
+.meta-pe{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--linha);padding-top:11px;margin-top:3px}
+.meta-pe .tarde{color:var(--erro);font-weight:600}
+.meta.avulsa .meta-num b{font-size:40px}
+
+/* formulários de prazo e meta */
+.campo.grande input{font-size:30px;font-weight:700;min-height:66px;padding-block:12px 9px}
+.modelos{display:flex;flex-wrap:wrap;gap:8px}
+.modelos legend{margin-bottom:8px}
+.previa-aviso,.balao-previa{background:var(--placa-clara);border-radius:var(--r);padding:13px 16px 12px;line-height:1.42}
+.balao-previa p+p,.balao-previa span+p{margin-top:4px}
+.balao-previa span{display:block}
+.texto-msg{white-space:pre-line;overflow-wrap:anywhere}
+.lida li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 12px;padding:11px 0 10px;line-height:1.38}
+.lida li+li{border-top:1px solid var(--linha)}
+.lida svg{color:var(--placa);margin-top:2px}
+.lida li.ruim svg,.log li.ruim svg{color:var(--erro)}
+.lida div>span,.log div>b+span{display:block;font-size:15px;color:var(--apoio)}
+.log .titulo{font-size:17px;padding:0;font-weight:600}
+
+/* escolha do que adicionar */
+.escolhas li+li{border-top:1px solid var(--linha)}
+.escolhas button{display:grid;grid-template-columns:26px minmax(0,1fr) 20px;gap:16px;align-items:center;width:100%;min-height:68px;padding:11px 0 10px;border:0;background:none;text-align:left;line-height:1.35}
+.escolhas button>svg:first-child{width:24px;height:24px;color:var(--placa)}
+.escolhas button>svg:last-child{color:var(--linha-forte)}
+.escolhas button:hover b{text-decoration:underline;text-underline-offset:4px}
+.escolhas b,.escolhas small{display:block}
+.escolhas b{font-size:18px}
+.escolhas small{font-size:15px;color:var(--apoio)}
+.acoes.juntas{gap:4px 6px;margin:-8px 0 0 -10px}
+
+.linha .oque,.linha .oque b,.titulo{text-wrap:pretty}
+.linha .oque b{display:block}
+#f-cobrar textarea{field-sizing:content;min-height:200px;max-height:58vh}
+/* cobrança */
+#t-cobranca>.abinhas{margin-bottom:26px}
+#painel-cob{display:grid;gap:34px}
+.devedores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:32px 28px;align-items:start}
+.devedor{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:12px}
+.devedor>div{min-width:0}
+.devedor .bt{flex:none}
+.recibo{display:flex;align-items:flex-start;gap:7px;color:var(--apoio);font-size:15px;line-height:1.4;margin-top:2px}
+.recibo svg{width:17px;height:17px;margin-top:2px}
+.recibo.visto svg,.recibo.respondeu svg{color:var(--placa)}
+.recibo.respondeu{color:var(--tinta);font-weight:600}
+.pedido{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:16px 20px 15px;line-height:1.42}
+.pedido+.pedido{border-top:1px solid var(--linha)}
+.gente li{grid-template-columns:minmax(0,1fr) minmax(0,180px) minmax(0,190px);align-items:end}
+.gente .quem{align-self:center}
+.gente .campo>span{font-size:15px}
+.rodape{margin-top:12px}
+.log h3{margin-top:6px}
+
+/* escolher canais e pessoas */
+.canais{display:flex;flex-wrap:wrap;gap:4px 22px}
+.canais legend{margin-bottom:2px}
+.canais label,label.escolhe,ul.escolhe label{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}
+.canais input,label.escolhe input,ul.escolhe label input{flex:none}
+ul.escolhe li{padding:9px 16px 8px}
+ul.escolhe li+li{border-top:1px solid var(--linha)}
+ul.escolhe label{font-weight:600;line-height:1.35}
+ul.escolhe label span span{display:block;font-weight:400;font-size:15px;color:var(--apoio)}
+ul.escolhe summary{display:inline-flex;align-items:center;min-height:44px;margin-left:33px;color:var(--placa);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+ul.escolhe .texto-msg{margin:0 0 10px 33px;padding:12px 14px 11px;border-radius:var(--r);background:var(--fundo);font-size:16px;line-height:1.42}
+.de-verdade{border-top:1px solid var(--linha);padding-top:20px;display:grid;gap:12px;justify-items:start}
+.de-verdade .campo{width:100%}
+#f-cobrar textarea{min-height:170px;line-height:1.42}
 @media (max-width:1100px){
   .hoje{grid-template-columns:minmax(0,1fr)}
   .placa{position:static;max-width:640px}
@@ -286,27 +414,38 @@ legend{font-weight:700;padding:0;margin-bottom:4px}
   .equipe-tab td::before{content:attr(data-nome);color:var(--apoio);display:block;font-size:15px}
   .equipe-tab td.na{display:none}
 }
-@media (min-width:1021px) and (max-width:1160px){.topo .so-largo{display:none}}
-@media (max-width:1020px){
+@media (max-width:1240px){.marca{display:none}}
+@media (max-width:1100px){
+  .so-mesa{display:none}
   nav.abas{display:none}
-  .topo .forte{margin-left:auto}
-  main{padding-bottom:130px}
+  .posto{max-width:320px}
+  /* o cartão inteiro abre o detalhe; os botões do cartão ficam por cima */
+  .pend,.meta,.quadro tbody th,.log li,.estado button{position:relative}
+  :is(.pend,.meta,.quadro tbody th,.log li) .titulo::after{content:"";position:absolute;inset:0}
+  :is(.pend,.meta,.log li) :is(.bt,a){position:relative;z-index:1}
+  .estado button::after{content:"";position:absolute;inset:-10px 0}
+  main{padding-bottom:170px}
   html{scroll-padding-bottom:100px}
-  .barra-fixa{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;background:var(--papel);border-top:1px solid var(--linha-forte);z-index:20;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
-  .barra-fixa a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;color:var(--apoio);text-decoration:none;font-weight:600;font-size:14px;line-height:1.1;border-radius:var(--r);position:relative}
+  .barra-fixa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;background:var(--papel);border-top:1px solid var(--linha-forte);z-index:20;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .barra-fixa a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;color:var(--apoio);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:-.01em;line-height:1.1;border-radius:var(--r);position:relative}
   .barra-fixa svg{width:24px;height:24px}
   .barra-fixa a[aria-current]{color:var(--placa);background:var(--placa-clara)}
   .barra-fixa .conta{position:absolute;top:4px;left:calc(50% + 7px);background:var(--erro);color:#fff;font-size:13px;line-height:1;padding:4px 6px 2px;border-radius:6px;font-weight:700}
-  .torrada{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .flutua{display:inline-flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));min-height:54px;padding:12px 20px 11px 16px;border:0;border-radius:27px;background:var(--placa);color:#fff;font-weight:700;line-height:1.2;box-shadow:0 0 0 3px var(--fundo),0 6px 16px rgba(19,32,47,.28);z-index:19}
+  .flutua.curta{padding:12px 16px 11px}.flutua.curta span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .flutua:active{transform:scale(.97)}
+  .flutua svg{width:22px;height:22px}
+  .flutua[hidden]~.torrada{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .torrada{bottom:calc(146px + env(safe-area-inset-bottom))}
 }
 @media (max-width:760px){
   .topo-in{padding:0 16px;min-height:62px;gap:10px}
-  .marca{display:none}
   .posto{max-width:none;flex:1;min-width:0}
   .exemplo div{padding-inline:16px}
-  main{padding:24px 16px 130px}
+  main{padding:22px 16px 170px}
   .cabeca{margin-bottom:20px}
-  .pend{grid-template-columns:74px minmax(0,1fr);padding:17px 16px;align-items:start}
+  .pend{grid-template-columns:66px minmax(0,1fr);gap:2px 14px;padding:15px 16px 16px;align-items:start}
+  .pend .titulo{padding-top:0}
   .pend .bt{grid-column:2;justify-self:start;margin-top:8px}
   .dias b{font-size:34px}
   .chegou{padding:14px 16px;grid-template-columns:24px minmax(0,1fr)}
@@ -321,21 +460,52 @@ legend{font-weight:700;padding:0;margin-bottom:4px}
   .pista.eixo{top:62px;margin-inline:-8px;padding-inline:8px}
   .pista .nome,.pista .estado{font-size:16px}
   .equipe-tab tr{display:block;padding:14px 16px 13px}
+  .equipe-tab td.bom{display:none}
+  .equipe-tab td.tudo-bem{display:flex;justify-content:flex-start;color:var(--apoio)}
+  .equipe-tab td.tudo-bem::before{content:none}
   .equipe-tab td{display:flex;justify-content:space-between;gap:12px;padding-top:7px}
   .equipe-tab td::before{font-size:17px}
   .regras{table-layout:fixed}.regras th,.regras td{padding:5px 0}
   .regras th:first-child{width:31%;padding-left:14px;padding-right:6px}
   .regras thead th{font-size:13px;padding-inline:0}.regras thead th:first-child{padding-left:14px}
   .gente li{grid-template-columns:minmax(0,1fr)}
-  .folha-topo{padding:16px 16px 8px}.folha-corpo{padding:4px 16px 92px}
+  .acoes-tela{width:100%}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none;margin-bottom:20px}
+  .filtros button{flex:none}.filtros .copia{margin-left:0}
+  .linha{padding:12px 16px 11px;gap:2px 12px}
+  .linha,.linha:has(.data){grid-template-columns:minmax(0,1fr)}
+  .linha:has(.data){grid-template-columns:54px minmax(0,1fr)}.linha:has(.data) .data{align-self:start;padding-top:3px}.linha:has(.data) .em{grid-column:2}
+  .linha .em{text-align:left;font-size:15px}
+  .linha .data{font-size:18px}
+  .postos button{padding-inline:16px;gap:8px 12px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .postos .quem{grid-column:1/-1}.postos .num{text-align:left;line-height:1.25}
+  .meta{padding:14px 16px 12px}
+  .pedido{grid-template-columns:minmax(0,1fr);padding:15px 16px}
+  .gente li{padding:16px 16px 15px;gap:12px}
+  .gente li .campo{width:100%}
+  .abinhas button{flex:1;padding-inline:6px;white-space:nowrap}
+
+  /* no celular a ficha sobe de baixo, ao alcance do polegar */
+  dialog{width:100%;height:fit-content;max-height:calc(100dvh - 24px);margin:auto 0 0;border-radius:18px 18px 0 0;transition:transform .2s var(--curva)}
+  dialog[open]{animation-name:sobe-folha;animation-duration:.26s}
+  dialog.puxando{transition:none}
+  .folha-topo{padding:26px 16px 10px;position:relative;touch-action:none}
+  .folha-topo::before{content:"";position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--linha-forte)}
+  .folha-topo h2{font-size:23px}
+  .folha-corpo{padding:4px 16px 0}.folha-corpo::after{content:"";height:env(safe-area-inset-bottom)}
+  .dupla select{padding-inline:10px 2px;font-size:16px}
+  .folha-corpo form>.acoes:last-child,.folha-corpo form>.acoes:has(+.menor){position:sticky;bottom:0;margin:0 -16px;padding:12px 16px 11px;background:var(--papel);border-top:1px solid var(--linha);z-index:2}
+  .folha-corpo form>.acoes .forte,.folha-corpo>.acoes .forte{flex:1 1 auto}
+  .conversa{max-height:40dvh;min-height:170px}
   body:has(dialog[open]) .torrada{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
-@media (max-width:360px){.dupla{grid-template-columns:1fr}.abinhas{gap:0}.abinhas button{padding-inline:8px;font-size:16px}.abinhas button:last-child{white-space:nowrap}}
+@keyframes sobe-folha{from{transform:translateY(60%);opacity:.4}}
+@media (max-width:360px){.barra-fixa{grid-template-columns:1fr 1.24fr 1fr 1fr 1.1fr}.barra-fixa a{font-size:12px}.dupla{grid-template-columns:1fr}.abinhas{gap:0}.abinhas button{padding-inline:8px;font-size:16px}.abinhas button:last-child{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-folder-clock" viewBox="0 0 24 24"><circle cx="16" cy="16" r="6" /> <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" /> <path d="M16 14v2l1 1" /></symbol><symbol id="i-image-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M13.234 20.252 21 12.3" /> <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5" /> <path d="m22 10-7.5 7.5L13 16" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-folder-check" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> <path d="m9 13 2 2 4-4" /></symbol><symbol id="i-folder-clock" viewBox="0 0 24 24"><circle cx="16" cy="16" r="6" /> <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" /> <path d="M16 14v2l1 1" /></symbol><symbol id="i-image-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M13.234 20.252 21 12.3" /> <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
 <a class="pular" href="#principal">Pular para o conteúdo</a>
 
 <header class="topo">
@@ -344,17 +514,20 @@ legend{font-weight:700;padding:0;margin-bottom:4px}
     <label class="so-leitor" for="posto">Posto</label>
     <select class="posto" id="posto"></select>
     <nav class="abas" aria-label="Principal" data-nav></nav>
-    <button class="bt forte" data-a="enviar"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span>Enviar<span class="so-largo"> documento</span></span></button>
+    <button class="bt forte so-mesa" data-a="mais"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Adicionar</span></button>
   </div>
 </header>
-<aside class="exemplo" aria-label="Sobre este protótipo"><div><span>Protótipo com dados inventados<span class="so-largo">. Nenhuma mensagem sai daqui</span></span><button data-a="recomecar">Recomeçar</button></div></aside>
+<aside class="exemplo" aria-label="Sobre este protótipo"><div><span>Dados inventados<span class="so-largo">. O que você mudar fica só neste aparelho</span></span><button data-a="recomecar">Recomeçar</button></div></aside>
 
 <main id="principal" tabindex="-1">
   <section class="tela" id="t-hoje"></section>
   <section class="tela" id="t-documentos" hidden></section>
   <section class="tela" id="t-equipe" hidden></section>
-  <section class="tela" id="t-avisos" hidden></section>
+  <section class="tela" id="t-metas" hidden></section>
+  <section class="tela" id="t-cobranca" hidden></section>
+  <section class="tela" id="t-prazos" hidden></section>
 </main>
+<button class="flutua" id="flutua" data-a="mais" hidden></button>
 <nav class="barra-fixa" aria-label="Principal" data-nav></nav>
 
 <dialog id="folha" aria-labelledby="folha-titulo"></dialog>
@@ -402,13 +575,24 @@ const CICLO=(t,p)=>t==='aso'?(FUNCOES[p.funcao]?365:730):{hemo:182,nr20:1095,ben
 const CANAIS={tela:['monitor','Tela','tela'],email:['mail','E-mail','e-mail'],whats:['message-circle','WhatsApp','WhatsApp'],cel:['smartphone','Celular','celular']};
 const VIA={site:['upload','pela plataforma'],whats:['message-circle','pelo WhatsApp'],email:['mail','por e-mail']};
 const MARCOS=[['60','60 dias antes'],['30','30 dias antes'],['7','7 dias antes'],['0','No dia'],['-1','Todo dia depois do prazo, até resolver']];
+/* ---------- prazos livres e metas: vocabulário ---------- */
+const REPETE={'':'Não repete',sem:'Toda semana',mes:'Todo mês',tri:'A cada 3 meses',seis:'A cada 6 meses',ano:'Todo ano'}, EM_MESES={mes:1,tri:3,seis:6,ano:12};
+function avanca(s,r){if(r==='sem')return soma(s,7);const x=deIso(s),dd=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+EM_MESES[r]);x.setDate(Math.min(dd,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return iso(x)}
+const UN={litros:['litro','litros','Litros'],reais:['real','reais','Reais (R$)'],trocas:['troca','trocas','Trocas'],unidades:['unidade','unidades','Unidades'],dias:['dia','dias','Dias'],avaliacoes:['avaliação','avaliações','Avaliações']};
+const dinheiro=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const deQtd=(v,m)=>`${m.un==='reais'?dinheiro(v):v.toLocaleString('pt-BR',{maximumFractionDigits:1})} de ${qtd(m.alvo,m.un)}`;
+const qtd=(v,un)=>un==='reais'?dinheiro(v):`${v.toLocaleString('pt-BR',{maximumFractionDigits:1})} ${UN[un][Math.abs(v)===1?0:1]}`;
+const lerNum=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return t===''?NaN:+t};
+const primeiro=n=>n.split(' ')[0], ddmm=s=>br(s).slice(0,5);
+const MODELOS=[['Gasolina aditivada','litros',9000,'mais','semana'],['Trocas de óleo','trocas',60,'mais','semana'],['Vendas da loja','reais',45000,'mais','semana'],['Quebra de caixa','reais',600,'menos','semana'],['Abertura com checklist','dias',30,'mais','dia'],['Avaliações no Google','avaliacoes',20,'mais','semana']];
 
 /* ---------- dados inventados ---------- */
+const DONA='Regina Salomão', respDe=po=>RESP[po]||DONA, lugar=po=>po?POSTOS[po]:'Todos os postos';
 function semente(){
   seq=1;
-  const S={docs:[],pessoas:[],tarefas:[],chegadas:[],extras:[],feitas:[],
+  const S={docs:[],pessoas:[],tarefas:[],chegadas:[],extras:[],feitas:[],prazos:[],metas:[],pedidos:[],promessas:{},contato:{},zap:{},resumo:'segunda',
     regras:{60:['tela','email'],30:['tela','email','whats'],7:['tela','whats','cel'],0:['tela','email','whats','cel'],'-1':['tela','whats','cel']},
-    quem:[{nome:'Marlene Aoki',papel:'Gerente, Jatobá Centro',posto:'c',quando:'sempre'},{nome:'Cleiton Brandt',papel:'Gerente, Jatobá Rodovia',posto:'r',quando:'sempre'},{nome:'Regina Salomão',papel:'Dona',quando:'atraso'}]};
+    quem:[{nome:'Marlene Aoki',papel:'Gerente, Jatobá Centro',posto:'c',quando:'sempre'},{nome:'Cleiton Brandt',papel:'Gerente, Jatobá Rodovia',posto:'r',quando:'sempre'},{nome:DONA,papel:'Dona',quando:'atraso'}]};
   const num=(t,a,k)=>({alvara:`${1187+k*46}/${a}`,sanitario:`VS ${312+k*17}/${a}`,avcb:`${48210+k*731}`,lo:`${2200+k*418}/${a}`,estanq:`LE ${77+k*9}/${a}`}[t]??'');
   const poe=(t,posto,vs)=>vs.forEach(([a,b,via],k)=>{const de=iso(d(a));S.docs.push({id:id(),tipo:t,posto,numero:num(t,de.slice(0,4),k+(posto==='r'?5:0)),de,ate:iso(d(b)),via:via||'site',por:RESP[posto],em:iso(d(Math.min(a+2,0)))})});
   poe('alvara','c',[[-1472,-1107],[-1107,-742],[-742,-377,'email'],[-353,12,'whats']]);
@@ -424,101 +608,289 @@ function semente(){
   poe('estanq','r',[[-545,-180],[-180,185,'email']]);
   poe('pcmso','r',[[-605,-240],[-240,125]]);
   const gente=(nome,funcao,posto,adm,feitos)=>{const p={id:id(),nome,funcao,posto,adm:iso(d(adm))};S.pessoas.push(p);
-    for(const[t,...ate]of feitos)ate.forEach(b=>{const de=iso(d(b-CICLO(t,p)));S.docs.push({id:id(),tipo:t,posto,pessoa:p.id,numero:'',de,ate:iso(d(b)),via:'email',por:RESP[posto],em:de})})};
+    for(const[t,...ate]of feitos)ate.forEach(b=>{const de=iso(d(b-CICLO(t,p)));S.docs.push({id:id(),tipo:t,posto,pessoa:p.id,numero:'',de,ate:iso(d(b)),via:'email',por:RESP[posto],em:de})});return p.id};
   gente('Edivaldo Nunes','Frentista','c',-1890,[['aso',-200,165],['hemo',-60,122],['nr20',595],['benz',330]]);
-  gente('Rosângela Teles','Frentista','c',-1074,[['aso',-120,245],['hemo',-90,92],['nr20',21],['benz',429]]);
+  const rosangela=gente('Rosângela Teles','Frentista','c',-1040,[['aso',-120,245],['hemo',-90,92],['nr20',21],['benz',429]]);
   gente('Wesley Prado','Frentista','c',-410,[['aso',-45,320],['hemo',-191,-9],['nr20',688],['benz',322]]);
-  gente('Josué Batista','Trocador de óleo','c',-698,[['aso',-332,33],['hemo',-62,120],['nr20',402],['benz',98]]);
+  const josue=gente('Josué Batista','Trocador de óleo','c',-698,[['aso',-332,33],['hemo',-62,120],['nr20',402],['benz',98]]);
   gente('Ivonete Sales','Caixa da loja','c',-1300,[['aso',-480,250]]);
   gente('Talita Moura','Chefe de pista','r',-2204,[['aso',-151,214],['hemo',-135,47],['nr20',713],['benz',366]]);
   gente('Nivaldo Reis','Frentista','r',-903,[['aso',-172,193],['hemo',-79,103],['nr20',196],['benz',551]]);
-  gente('Cauã Ferraz','Frentista','r',-61,[['aso',303],['hemo',121],['nr20',1036],['benz',671]]);
+  const caua=gente('Cauã Ferraz','Frentista','r',-61,[['aso',303],['hemo',121],['nr20',1036],['benz',671]]);
   const laudo=S.docs.find(x=>x.tipo==='estanq'&&x.posto==='c'&&falta(x.ate)>0);
   S.tarefas.push({id:id(),titulo:'Trocar a válvula antitransbordamento do tanque 2',doc:laudo.id,posto:'c',prazo:iso(d(-3))},
                  {id:id(),titulo:'Refazer a vedação da câmara de contenção da bomba 3',doc:laudo.id,posto:'c',prazo:iso(d(9))});
-  const josue=S.pessoas.find(p=>p.nome==='Josué Batista');
-  S.chegadas.push({id:id(),via:'whats',arquivo:'IMG-WA0007.jpg',de:'Marlene Aoki',lido:{tipo:'aso',posto:'c',pessoa:josue.id,numero:'',de:iso(d(-1)),ate:iso(d(364))}},
+  S.chegadas.push({id:id(),via:'whats',arquivo:'IMG-WA0007.jpg',de:'Marlene Aoki',lido:{tipo:'aso',posto:'c',pessoa:josue,numero:'',de:iso(d(-1)),ate:iso(d(364))}},
                   {id:id(),via:'email',arquivo:'alvara_rodovia_novo.pdf',de:'Contabilidade Vértice',lido:{tipo:'alvara',posto:'r',pessoa:'',numero:'1509/'+iso(d(-4)).slice(0,4),de:iso(d(-4)),ate:iso(d(440))}});
+  const prazo=(titulo,po,n,repete,resp,valor,pessoa)=>{const p={id:id(),titulo,posto:po,data:iso(d(n)),repete,resp,valor:valor||0,criado:iso(d(-70))};if(pessoa)p.pessoa=pessoa;S.prazos.push(p);return p.id};
+  prazo('Recarga dos extintores','c',18,'ano','Marlene Aoki',640);
+  prazo('Renovar o seguro dos postos','',27,'ano',DONA,18400);
+  prazo('Verificação anual das bombas','r',41,'ano','Cleiton Brandt');
+  prazo('Dar as férias de Rosângela Teles','c',55,'','Marlene Aoki',0,rosangela);
+  prazo('Decidir a efetivação de Cauã Ferraz','r',19,'','Cleiton Brandt',0,caua);
+  const praga=prazo('Dedetização da loja','r',-2,'tri','Cleiton Brandt',380);
+  const meta=(nome,posto,resp,un,alvo,sentido,...L)=>S.metas.push({id:id(),nome,posto,resp,un,alvo,sentido,cada:'semana',de:iso(d(-20)),fim:iso(d(10)),leituras:L.map(([n,v])=>({em:iso(d(n)),v,por:resp,via:'whats'}))});
+  meta('Gasolina aditivada','c','Marlene Aoki','litros',9000,'mais',[-14,1980],[-8,1650]);
+  meta('Gasolina aditivada','r','Cleiton Brandt','litros',7000,'mais',[-13,1720],[-6,1810]);
+  meta('Trocas de óleo','c','Josué Batista','trocas',60,'mais',[-14,12],[-7,13]);
+  meta('Quebra de caixa','r','Cleiton Brandt','reais',600,'menos',[-13,118],[-6,95.5]);
+  S.pedidos.push({id:id(),ch:'z:'+praga,quem:'Cleiton Brandt',ate:iso(d(3)),motivo:`A empresa só consegue vir em ${ddmm(iso(d(3)))}.`,em:iso(d(-1))});
+  S.contato={'Marlene Aoki':{estado:'visto',quando:'ontem, 8h12'},'Cleiton Brandt':{estado:'respondeu',quando:'ontem, 9h40'}};
+  const feita=(titulo,posto,resp,n,atraso,nota)=>S.feitas.push({titulo,posto,resp,em:iso(d(n)),prazo:iso(d(n-atraso)),nota});
+  feita('Limpar a caixa separadora de água e óleo','c','Marlene Aoki',-11,-2,'Nota fiscal pelo WhatsApp');
+  feita('Trocar o bico da bomba 5','r','Cleiton Brandt',-19,4,'Foto pelo WhatsApp');
+  feita('Renovar o contrato da coleta de óleo usado','c','Marlene Aoki',-33,0,'Contrato por e-mail');
+  feita('Dedetização da loja','r','Cleiton Brandt',-93,1,'Certificado pelo WhatsApp');
+  feita('Comprar uniforme da equipe nova','r','Cleiton Brandt',-47,-1,'Nota fiscal pela plataforma');
   return S;
 }
-let S=semente(), posto='', cursor=iso(HOJE), modo='regua', consulta='', previa='whats';
+
+/* O que a pessoa mexe fica só neste aparelho. Sem mudança, nada é gravado e as datas de exemplo andam com o dia. */
+const COFRE='pg-v2', semArquivo=(k,v)=>k==='url'||k==='img'?undefined:v;
+let S=semente(), posto='', cursor=iso(HOJE), modo='regua', consulta='', previa='whats', cob='aberto', filtro='';
+const ORIGEM=JSON.stringify(S);
+function lembra(){try{const j=JSON.stringify(S,semArquivo);j===ORIGEM?localStorage.removeItem(COFRE):localStorage.setItem(COFRE,JSON.stringify({seq,S:j}))}catch{}}
+try{const g=JSON.parse(localStorage.getItem(COFRE));if(g){const s=JSON.parse(g.S);if(Object.keys(S).every(k=>k in s)){S=s;seq=g.seq}}}catch{}
 
 /* ---------- regras ---------- */
-const doc=i=>S.docs.find(x=>x.id===i), pessoa=i=>S.pessoas.find(x=>x.id===i);
+const doc=i=>S.docs.find(x=>x.id===i), pessoa=i=>S.pessoas.find(x=>x.id===i), metaDe=i=>S.metas.find(m=>m.id===i);
 const versoes=(t,po,pe='')=>S.docs.filter(x=>x.tipo===t&&x.posto===po&&(x.pessoa||'')===pe).sort((a,b)=>a.de<b.de?-1:1);
 const atual=(t,po,pe)=>versoes(t,po,pe).reduce((m,x)=>!m||x.ate>m.ate?x:m,null);
 const nomeDoc=x=>TIPOS[x.tipo].nome+(x.pessoa?', '+pessoa(x.pessoa).nome:'');
 const onde=x=>x.pessoa?`${pessoa(x.pessoa).funcao}, ${POSTOS[x.posto]}`:POSTOS[x.posto];
-const visiveis=a=>a.filter(x=>!posto||x.posto===posto);
+const visiveis=a=>a.filter(x=>!posto||!x.posto||x.posto===posto);
+
+/* metas: a comparação é com o que já deveria ter acontecido até o último número informado */
+const total=m=>m.leituras.reduce((s,l)=>s+l.v,0), ultima=m=>m.leituras.reduce((u,l)=>l.em>u?l.em:u,'');
+const acabou=m=>falta(m.fim)<0;
+function ritmo(m){
+  const tot=total(m),u=ultima(m),dur=(deIso(m.fim)-deIso(m.de))/DIA+1,ate=u?Math.min(dur,Math.max(1,(deIso(u)-deIso(m.de))/DIA+1)):0,esp=m.alvo*ate/dur;
+  const dias=Math.max(1,falta(m.fim)+(u===iso(HOJE)?0:1)),sobra=Math.max(0,m.alvo-tot),porDia=m.un==='litros'||m.un==='reais'?Math.ceil(sobra/dias):Math.ceil(sobra/dias*10)/10,fim=ddmm(m.fim);
+  const r=(cor,icone,t)=>({cor,icone,t,tot,esp,sobra});
+  if(m.sentido==='mais'){
+    if(tot>=m.alvo)return r('bom','circle-check','Meta batida');
+    if(acabou(m))return r('erro','triangle-alert',`Terminou em ${fim} e ${sobra===1?'faltou':'faltaram'} ${qtd(sobra,m.un)}`);
+    if(!u)return r('','clock',`Ainda sem número. Vai até ${fim}`);
+    if(tot>=esp*.97)return r('bom','circle-check',`No ritmo. Faltam ${qtd(sobra,m.un)} até ${fim}`);
+    return r(tot>=esp*.85?'perto':'erro','triangle-alert',`Atrás do ritmo. Até ${fim}, precisa de ${qtd(porDia,m.un)} por dia`);
+  }
+  if(tot>m.alvo)return r('erro','triangle-alert',`Passou do limite em ${qtd(tot-m.alvo,m.un)}`);
+  if(acabou(m))return r('bom','circle-check','Terminou dentro do limite');
+  if(!u)return r('','clock',`Ainda sem número. Vai até ${fim}`);
+  return tot>esp*1.03?r('perto','triangle-alert',`Subindo rápido. Só cabem mais ${qtd(sobra,m.un)} até ${fim}`):r('bom','circle-check',`Dentro do limite. Ainda cabem ${qtd(sobra,m.un)}`);
+}
+const noRitmo=m=>ritmo(m).cor==='bom';
+function pede(m){
+  const u=ultima(m);if(u>=m.fim||(m.sentido==='mais'&&total(m)>=m.alvo))return null;
+  const n=u?soma(u,m.cada==='dia'?1:7):m.cada==='dia'?m.de:soma(m.de,7);return n>m.fim?m.fim:n;
+}
 
 function prazos(){
   const L=[];
   for(const po of Object.keys(POSTOS))for(const t of DA_EMPRESA){
     const x=atual(t,po);if(!x)continue;
     const pedir=TIPOS[t].antec&&!x.protocolo&&falta(x.ate)>=0, data=pedir?soma(x.ate,-TIPOS[t].antec):x.ate;
-    L.push({ch:'d:'+x.id,tipo:'doc',x,posto:po,data,pedir,titulo:pedir?'Pedir renovação da '+TIPOS[t].nome:TIPOS[t].nome,
+    L.push({ch:'d:'+x.id,tipo:'doc',x,posto:po,resp:RESP[po],data,pedir,titulo:pedir?'Pedir renovação da '+TIPOS[t].nome:TIPOS[t].nome,
       sub:pedir?`A licença vence em ${br(x.ate)}. O pedido entra ${TIPOS[t].antec} dias antes.`:falta(data)<0?`Venceu em ${br(data)}.`:`Vence em ${br(data)}.`});
   }
   for(const p of S.pessoas)for(const t of exige(p)){
     const x=atual(t,p.posto,p.id), data=x?x.ate:p.adm;
-    L.push({ch:'p:'+p.id+':'+t,tipo:'pessoa',x,p,t,posto:p.posto,data,titulo:`${TIPOS[t].nome}, ${p.nome}`,curto:`${TIPOS[t].curto} de ${p.nome}`,
+    L.push({ch:'p:'+p.id+':'+t,tipo:'pessoa',x,p,t,posto:p.posto,resp:RESP[p.posto],data,titulo:`${TIPOS[t].nome}, ${p.nome}`,curto:`${TIPOS[t].curto} de ${p.nome}`,
       sub:!x?'Ainda não foi enviado.':falta(data)<0?`Venceu em ${br(data)}.`:`Vence em ${br(data)}.`});
   }
-  for(const t of S.tarefas)L.push({ch:'t:'+t.id,tipo:'tarefa',tarefa:t,posto:t.posto,data:t.prazo,titulo:t.titulo,sub:`Apontado no ${doc(t.doc)?TIPOS[doc(t.doc).tipo].nome.toLowerCase().replace('pgr','PGR'):'laudo'} de ${doc(t.doc)?br(doc(t.doc).de):br(t.prazo)}.`});
+  for(const t of S.tarefas)L.push({ch:'t:'+t.id,tipo:'tarefa',tarefa:t,posto:t.posto,resp:RESP[t.posto],data:t.prazo,titulo:t.titulo,sub:`Apontado no ${doc(t.doc)?TIPOS[doc(t.doc).tipo].nome.toLowerCase().replace('pgr','PGR'):'laudo'} de ${doc(t.doc)?br(doc(t.doc).de):br(t.prazo)}.`});
+  for(const p of S.prazos)L.push({ch:'z:'+p.id,tipo:'prazo',livre:p,posto:p.posto,resp:p.resp,data:p.data,titulo:p.titulo,valor:p.valor,
+    sub:`${falta(p.data)<0?'Era para':'Para'} ${br(p.data)}.${p.repete?` Repete ${REPETE[p.repete].toLowerCase()}.`:''}`});
+  for(const m of S.metas){const data=pede(m);if(!data)continue;const u=ultima(m);
+    L.push({ch:'m:'+m.id,tipo:'meta',m,posto:m.posto,resp:m.resp,data,titulo:`Informar o número de ${m.nome}`,curto:m.nome,sub:u?`Último número em ${br(u)}.`:'Ainda sem nenhum número.'})}
   return L.map(z=>({...z,dias:falta(z.data)})).sort((a,b)=>a.dias-b.dias);
 }
-const pendentes=()=>visiveis(prazos()).filter(z=>z.dias<0||z.tipo==='tarefa'||(z.tipo==='pessoa'&&!z.x));
-const chegando=()=>visiveis(prazos()).filter(z=>z.dias>=0&&z.tipo!=='tarefa'&&!(z.tipo==='pessoa'&&!z.x)&&z.dias<=90);
+const ehPendente=z=>z.dias<0||z.tipo==='tarefa'||(z.tipo==='pessoa'&&!z.x)||(z.tipo==='meta'&&z.dias<=0);
+const pendentes=()=>visiveis(prazos()).filter(ehPendente);
+const chegando=()=>visiveis(prazos()).filter(z=>!ehPendente(z)&&z.tipo!=='meta'&&z.dias<=90);
 const marco=n=>n<0?'-1':n<=0?'0':n<=7?'7':n<=30?'30':'60';
 const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
 const nomesCanais=k=>junta(S.regras[k].filter(c=>c!=='tela').map(c=>CANAIS[c][2]));
-const recebem=(po,atraso)=>junta(S.quem.filter(q=>(!q.posto||q.posto===po)&&(q.quando==='sempre'||atraso>=3)).map(q=>q.nome));
+/* recebe quem responde pelo prazo; os outros entram pela regra de cada um. Meta só sobe para a dona. */
+function recebem(z,atraso){
+  const entra=q=>q.quando==='sempre'||atraso>=3,r=S.quem.find(q=>q.nome===z.resp);
+  return junta([...(!r||entra(r)?[z.resp]:[]),...S.quem.filter(q=>q.nome!==z.resp&&(!q.posto||(q.posto===z.posto&&z.tipo!=='meta'))&&entra(q)).map(q=>q.nome)]);
+}
+const combinado=z=>{const c=S.promessas[z.ch];return c&&falta(c.ate)>=0?c:null};
 function proximo(z){
+  const c=combinado(z);if(c)return`Combinado com ${primeiro(c.quem)} para ${br(c.ate)}. Se passar, a cobrança volta`;
   const cedo=agora.getHours()<8;let n;
-  if(z.dias<=0)n=cedo?0:1;else{const m=[60,30,7,0].find(k=>z.dias>k||(z.dias===k&&cedo));n=z.dias-(m??0)}
-  const canais=nomesCanais(marco(z.dias-n))||'só na tela';
-  const quem=recebem(z.posto,n-z.dias);
+  if(z.dias<=0)n=cedo?0:1;else if(z.tipo==='meta')n=z.dias;else{const m=[60,30,7,0].find(k=>z.dias>k||(z.dias===k&&cedo));n=z.dias-(m??0)}
+  const canais=nomesCanais(marco(z.dias-n))||'só na tela',quem=recebem(z,n-z.dias);
   return quem?`Próximo aviso ${n===0?'hoje':n===1?'amanhã':'em '+br(iso(d(n)))}, 8h: ${canais}, para ${quem}`:'Sem aviso por enquanto: quem recebe só entra com 3 dias de atraso';
 }
 function avisosDados(z){
   const r=[],extras=S.extras.filter(e=>e.ch===z.ch);if(z.tipo==='pessoa'&&!z.x)return extras;
-  for(const k of [60,30,7,0])if(z.dias<=k)r.push([z.dias-k,k]);
+  const desde=z.tarefa?doc(z.tarefa.doc)?.de:z.livre?z.livre.criado:z.m?z.m.de:'';
+  for(const k of z.m?[0]:[60,30,7,0])if(z.dias<=k)r.push([z.dias-k,k]);
   for(let n=1;n<=Math.min(-z.dias,40);n++)r.push([z.dias+n,-1]);
-  const L=r.filter(([n])=>n<=0&&!(z.tipo==='tarefa'&&doc(z.tarefa.doc)&&soma(iso(HOJE),n)<doc(z.tarefa.doc).de)).map(([n,k])=>({em:iso(d(n)),canais:S.regras[k],quem:recebem(z.posto,n-z.dias)})).filter(a=>a.quem);
+  const L=r.filter(([n])=>n<=0&&!(desde&&soma(iso(HOJE),n)<desde)).map(([n,k])=>({em:iso(d(n)),canais:S.regras[k],quem:recebem(z,n-z.dias)})).filter(a=>a.quem);
   return [...extras,...L.sort((a,b)=>a.em<b.em?1:-1)];
 }
+const solta=ch=>{delete S.promessas[ch];S.pedidos=S.pedidos.filter(q=>q.ch!==ch)};
+/* fecha conserto ou prazo. O que repete já nasce de novo na data seguinte. Devolve a próxima data, se houver. */
+function conclui(z,nota,arquivo=''){
+  S.feitas.unshift({titulo:z.titulo,posto:z.posto,resp:z.resp,doc:z.tarefa?.doc,em:iso(HOJE),prazo:z.data,nota,arquivo});solta(z.ch);
+  if(z.tarefa){S.tarefas=S.tarefas.filter(t=>t.id!==z.tarefa.id);return''}
+  const p=S.prazos.find(q=>q.id===z.livre.id);
+  if(!p.repete){S.prazos=S.prazos.filter(q=>q!==p);return''}
+  do p.data=avanca(p.data,p.repete);while(falta(p.data)<=0);p.criado=iso(HOJE);return p.data;
+}
+
 
 /* ---------- navegação e telas ---------- */
-const TELAS={hoje:['list-checks','Hoje'],documentos:['folder-clock','Documentos'],equipe:['users','Equipe'],avisos:['bell','Avisos']};
-const tela=()=>TELAS[location.hash.slice(1)]?location.hash.slice(1):'hoje';
+/* [ícone, nome, tela que fica acesa no menu]. Sem ícone, não entra no menu. */
+const TELAS={hoje:['list-checks','Hoje'],documentos:['folder-clock','Documentos'],equipe:['users','Equipe'],metas:['target','Metas'],cobranca:['bell','Cobrança'],prazos:['','Todos os prazos','hoje']};
+const tela=()=>{const h=location.hash.slice(1),k=h==='avisos'?'cobranca':h;return TELAS[k]?k:'hoje'};
+/* no celular, a ação principal da tela fica ao alcance do polegar */
+const FLUTUA={hoje:['mais','plus','Adicionar'],documentos:['enviar','upload','Enviar documento'],equipe:['nova-pessoa','user-plus','Novo funcionário'],metas:['nova-meta','plus','Nova meta'],cobranca:['cobrar-todos','message-circle','Cobrar todos'],prazos:['novo-prazo','calendar-plus','Novo prazo']};
 function pinta(){
-  const t=tela(),n=pendentes().length;
-  $$('[data-nav]').forEach(v=>v.innerHTML=Object.entries(TELAS).map(([k,[i,r]])=>`<a href="#${k}" ${k===t?'aria-current="page"':''}>${ic(i)}<span>${r}</span>${k==='hoje'&&n?`<span class="conta">${n}<span class="so-leitor"> pendências</span></span>`:''}</a>`).join(''));
+  const t=tela(),n=pendentes().length,q=pedidosAbertos().length,aceso=TELAS[t][2]||t;
+  const conta=(k)=>k==='hoje'&&n?[n,plural(n,'pendência','pendências')]:k==='cobranca'&&q?[q,plural(q,'pedido de prazo','pedidos de prazo')]:null;
+  $$('[data-nav]').forEach(v=>v.innerHTML=Object.entries(TELAS).filter(([,[i]])=>i).map(([k,[i,r]])=>{const c=conta(k);return`<a href="#${k}" ${k===aceso?`aria-current="${k===t?'page':'true'}"`:''}>${ic(i)}<span>${r}</span>${c?`<span class="conta">${c[0]}<span class="so-leitor"> ${c[1]}</span></span>`:''}</a>`}).join(''));
   $('#posto').innerHTML='<option value="">Todos os postos</option>'+Object.entries(POSTOS).map(([k,v])=>`<option value="${k}" ${k===posto?'selected':''}>${v}</option>`).join('');
   Object.keys(TELAS).forEach(k=>$('#t-'+k).hidden=k!==t);
   document.title=(n?`(${n}) `:'')+TELAS[t][1]+' | Produto Gestão';
-  ({hoje:pintaHoje,documentos:pintaDocs,equipe:pintaEquipe,avisos:pintaAvisos})[t]();
+  ({hoje:pintaHoje,documentos:pintaDocs,equipe:pintaEquipe,metas:pintaMetas,cobranca:pintaCobranca,prazos:pintaPrazos})[t]();
+  const f=$('#flutua'),[a,i,r]=FLUTUA[t];f.hidden=t==='cobranca'&&(cob!=='aberto'||!porPessoa().length);
+  f.classList.remove('curta');f.dataset.a=a;f.innerHTML=ic(i)+`<span>${r}</span>`;
+  lembra();
 }
 const blocoDias=z=>z.tipo==='pessoa'&&!z.x?`<div class="dias tarde"><b class="txt">Falta</b>enviar</div>`:z.dias<0?`<div class="dias tarde"><b>${-z.dias}</b>${plural(-z.dias,'dia','dias')} de atraso</div>`:z.dias===0?`<div class="dias tarde"><b class="txt">Hoje</b>é o prazo</div>`:`<div class="dias"><b>${z.dias}</b>${plural(z.dias,'dia','dias')} de prazo</div>`;
+const botaoDe=z=>z.tipo==='meta'?`<button class="bt" data-a="informar" data-id="${z.m.id}" aria-label="${esc(z.titulo)}, ${lugar(z.posto)}">Informar</button>`:`<button class="bt" data-a="resolver" data-ch="${z.ch}" aria-label="Resolver: ${esc(z.titulo)}">Resolver</button>`;
+/* dinheiro previsto: só os prazos em que alguém pôs o valor */
+const custo=n=>visiveis(S.prazos).filter(p=>p.valor&&falta(p.data)<=n).reduce((s,p)=>s+p.valor,0);
 
+function quadroPostos(){
+  const T=prazos(),caixinha=(v,t,ruim)=>`<span class="num ${ruim?'ruim':''}"><b>${v}</b> ${t}</span>`;
+  return`<section class="secao"><h2>Como está cada posto</h2><ul class="fila postos">${Object.entries(POSTOS).map(([k,v])=>{
+    const L=T.filter(z=>z.posto===k),tarde=L.filter(z=>z.dias<0||(z.tipo==='pessoa'&&!z.x)).length,perto=L.filter(z=>z.tipo!=='meta'&&z.dias>=0&&z.dias<=30).length,M=S.metas.filter(m=>m.posto===k&&!acabou(m)),ok=M.filter(noRitmo).length;
+    return`<li><button data-a="filtra-posto" data-p="${k}" aria-pressed="${posto===k}"><span class="quem"><b>${v}</b><span>${RESP[k]}</span></span>${caixinha(tarde,'fora do prazo',tarde)}${caixinha(perto,plural(perto,'vence em 30 dias','vencem em 30 dias'))}${M.length?caixinha(`${ok} de ${M.length}`,plural(M.length,'meta no ritmo','metas no ritmo')):caixinha('0','metas criadas')}</button></li>`}).join('')}</ul></section>`;
+}
 function pintaHoje(){
-  const P=pendentes(),C=chegando(),Q=S.chegadas.filter(q=>!posto||q.lido.posto===posto),tarde=P.filter(z=>z.dias<0).length;
+  const P=pendentes(),C=chegando(),Q=S.chegadas.filter(q=>!posto||q.lido.posto===posto),tarde=P.filter(z=>z.dias<0).length,gasto=custo(90);
   const dia=HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   $('#t-hoje').innerHTML=`<div class="cabeca"><div>
-    <h1>${P.length?`${P.length} ${plural(P.length,'pendência aberta','pendências abertas')}${tarde?`, ${tarde} fora do prazo`:''}`:'Nenhuma pendência aberta'}</h1>
-    <p>${dia[0].toUpperCase()+dia.slice(1)}. ${P.length?'Cada uma continua cobrando até alguém mandar o comprovante.':'A placa mostra o que vem pela frente.'}</p></div></div>
+    <h1>${P.length?`${P.length} ${plural(P.length,'pendência aberta','pendências abertas')}${tarde?`, ${tarde}\u00a0fora do\u00a0prazo`:''}`:'Nenhuma pendência aberta'}</h1>
+    <p>${dia[0].toUpperCase()+dia.slice(1)}. ${P.length?'Cada uma continua cobrando até alguém resolver.':'A placa mostra o que vem pela frente.'}</p></div>
+    <button class="bt" data-a="resumo">${ic('share-2')}Resumo da semana</button></div>
   <div class="hoje"><div class="col">
     <section class="secao"><h2 class="so-leitor">Pendências</h2>${P.length?`<ul class="fila">${P.map(z=>`<li class="pend">${blocoDias(z)}<div>
       <button class="titulo" data-a="ver" data-ch="${z.ch}">${esc(z.titulo)}</button>
-      <p>${esc(z.sub)} ${z.tipo==='pessoa'?'':POSTOS[z.posto]+'.'}</p>
-      <div class="aviso-prox">${ic('bell')}<span>${proximo(z)}</span></div></div>
-      <button class="bt" data-a="resolver" data-ch="${z.ch}" aria-label="Resolver: ${esc(z.titulo)}">Resolver</button></li>`).join('')}</ul>`
-      :`<div class="fila vazio">${ic('circle-check')}<h3>Tudo resolvido${posto?' neste posto':''}</h3><p class="apoio">Quando um documento vencer ou um laudo apontar conserto, aparece aqui.</p></div>`}</section>
+      <p>${esc(z.sub)} ${z.tipo==='pessoa'?'':lugar(z.posto)+'.'}</p>
+      <div class="aviso-prox">${ic(combinado(z)?'calendar-days':'bell')}<span>${esc(proximo(z)).replace(/^(Próximo aviso [^:]+)(:.+)$/,'$1<span class="so-largo">$2</span>')}</span></div></div>
+      ${botaoDe(z)}</li>`).join('')}</ul>`
+      :`<div class="fila vazio">${ic('circle-check')}<h3>Tudo resolvido${posto?' neste posto':''}</h3><p class="apoio">Quando um documento vencer, um laudo apontar conserto ou uma meta ficar sem número, aparece aqui.</p></div>`}</section>
     ${Q.length?`<section class="secao"><h2>Chegou e falta você conferir</h2><ul class="fila">${Q.map(q=>`<li class="chegou">${ic(VIA[q.via][0])}<div><b>${esc(nomeDoc(q.lido))}</b><p class="menor apoio quebra">${esc(q.arquivo)}, ${VIA[q.via][1]}, de ${esc(q.de)}</p></div><button class="bt" data-a="conferir" data-id="${q.id}" aria-label="Conferir ${esc(nomeDoc(q.lido))}">Conferir</button></li>`).join('')}</ul></section>`:''}
+    ${quadroPostos()}
   </div>
   <aside class="placa" aria-labelledby="placa-t"><div class="placa-in"><h2 id="placa-t">Próximos prazos</h2>
-    ${C.length?`<ol>${C.slice(0,7).map(z=>`<li><button data-a="ver" data-ch="${z.ch}"><span><span class="nome">${esc(z.curto||z.titulo)}</span><span class="onde">${POSTOS[z.posto]}, ${br(z.data)}</span></span><span class="km">${z.dias===0?'hoje':`${z.dias}<small>${plural(z.dias,'dia','dias')}</small>`}</span></button></li>`).join('')}</ol>`:'<p class="vazio-placa">Nada vence nos próximos 90 dias.</p>'}
+    ${C.length?`<ol>${C.slice(0,7).map(z=>`<li><button data-a="ver" data-ch="${z.ch}"><span><span class="nome">${esc(z.curto||z.titulo)}</span><span class="onde">${lugar(z.posto)}, ${br(z.data)}</span></span><span class="km">${z.dias===0?'hoje':`${z.dias}<small>${plural(z.dias,'dia','dias')}</small>`}</span></button></li>`).join('')}</ol>`:'<p class="vazio-placa">Nada vence nos próximos 90 dias.</p>'}
+    <div class="placa-fim">${gasto?`<p>${dinheiro(gasto)} previstos em 90 dias</p>`:''}<a href="#prazos">Ver todos os prazos</a></div>
   </div></aside></div>`;
+}
+
+/* ---------- todos os prazos ---------- */
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const FILTROS={'':['Tudo',()=>true],docs:['Documentos',z=>z.tipo==='doc'],equipe:['Equipe',z=>z.tipo==='pessoa'||!!z.livre?.pessoa],outros:['Outros',z=>z.tipo==='tarefa'||(z.tipo==='prazo'&&!z.livre.pessoa)]};
+const listaPrazos=()=>visiveis(prazos()).filter(z=>z.tipo!=='meta'&&FILTROS[filtro][1](z));
+const textoPrazo=z=>[z.titulo,br(z.data),z.livre?.repete?REPETE[z.livre.repete].toLowerCase():'',z.posto?POSTOS[z.posto]:'todos os postos',z.resp,z.valor?dinheiro(z.valor):''].filter(Boolean).join('; ');
+const linhaPrazo=z=>`<li><button class="linha" data-a="ver" data-ch="${z.ch}"><span class="data">${ddmm(z.data)}</span><span class="oque"><b>${esc(z.titulo)}</b><span>${lugar(z.posto)}, ${esc(z.resp)}${z.valor?`, ${dinheiro(z.valor)}`:''}${z.livre?.repete?`, ${REPETE[z.livre.repete].toLowerCase()}`:''}</span></span><span class="em ${z.dias<=0?'tarde':z.dias<=30?'perto':''}">${z.tipo==='pessoa'&&!z.x?'falta enviar':z.dias<0?`${-z.dias} ${plural(-z.dias,'dia','dias')} de atraso`:z.dias===0?'hoje':`em ${z.dias} ${plural(z.dias,'dia','dias')}`}</span></button></li>`;
+function pintaPrazos(){
+  const L=listaPrazos(),tarde=L.filter(z=>z.dias<0),gasto=custo(90);
+  const grupos=A=>{const G=new Map();A.forEach(z=>{const x=deIso(z.data),m=MESES[x.getMonth()],k=`${m[0].toUpperCase()+m.slice(1)} de ${x.getFullYear()}`;G.set(k,[...(G.get(k)||[]),z])});return[...G].map(([k,a])=>`<section class="secao"><h2>${k}</h2><ul class="fila">${a.map(linhaPrazo).join('')}</ul></section>`).join('')};
+  const perto=L.filter(z=>z.dias>=0&&z.dias<=365),longe=L.filter(z=>z.dias>365);
+  $('#t-prazos').innerHTML=`<a class="volta" href="#hoje">${ic('chevron-left')}Hoje</a><div class="cabeca"><div>
+    <h1>${L.length} ${plural(L.length,'prazo','prazos')}${tarde.length?`, ${tarde.length}\u00a0fora do\u00a0prazo`:''}</h1>
+    <p>Documentos, exames e o que você cadastrar entram na mesma fila de cobrança.${gasto?` Previsto para os próximos 90 dias: ${dinheiro(gasto)}.`:''}</p></div>
+    <div class="acoes-tela"><button class="bt" data-a="colar">${ic('clipboard-list')}Colar vários</button><button class="bt forte so-mesa" data-a="novo-prazo">${ic('calendar-plus')}Novo prazo</button></div></div>
+  <div class="filtros" role="group" aria-label="Mostrar">${Object.entries(FILTROS).map(([k,[r]])=>`<button data-a="filtro" data-k="${k}" aria-pressed="${filtro===k}">${r}</button>`).join('')}<button class="copia" data-a="copiar-prazos">${ic('copy')}Copiar lista</button></div>
+  <div class="meses">${L.length?`${tarde.length?`<section class="secao"><h2>Fora do prazo</h2><ul class="fila">${tarde.map(linhaPrazo).join('')}</ul></section>`:''}${grupos(perto)}${longe.length?`<details class="depois"><summary>Mais ${longe.length} ${plural(longe.length,'prazo','prazos')} depois de ${ddmm(iso(d(365)))}/${d(365).getFullYear()}</summary><div class="meses">${grupos(longe)}</div></details>`:''}`:`<div class="fila vazio">${ic('calendar-days')}<h3>Nenhum prazo aqui</h3><p class="apoio">Cadastre um prazo ou cole a sua lista.</p></div>`}</div>`;
+}
+
+/* ---------- novo prazo ---------- */
+const pessoas=()=>[...new Set([...S.quem.map(q=>q.nome),...S.pessoas.map(p=>p.nome)])];
+const opcoesQuem=v=>pessoas().map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('');
+const opcoesPosto=(v,todos)=>(todos?`<option value="">Todos os postos</option>`:'')+Object.entries(POSTOS).map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
+const SUGESTOES=['Recarga dos extintores','Seguro do posto','Verificação das bombas','Dedetização','Limpeza da caixa separadora','Aluguel do ponto','Contrato com a distribuidora','Limpeza dos tanques','Calibração do medidor de tanque','Certificado digital'];
+function prazoPessoa(i){const p=pessoa(i),tem=prazosDe(i).some(z=>z.titulo.startsWith('Dar as férias'));formPrazo('',{titulo:`${tem?'Renovar o contrato de':'Dar as férias de'} ${p.nome}`,posto:p.posto,resp:RESP[p.posto],pessoa:i})}
+function formPrazo(i,base={}){
+  const p=S.prazos.find(q=>q.id===i)||{titulo:'',posto,data:'',repete:'',resp:respDe(posto),valor:0,...base};
+  abre(p.id?'Mudar prazo':'Novo prazo',`<form id="f-prazo" novalidate data-id="${p.id||''}" data-pessoa="${p.pessoa||''}">
+    <label class="campo"><span>O que vence ou precisa ser feito</span><input name="titulo" list="sugestoes-prazo" value="${esc(p.titulo)}" autocomplete="off" enterkeyhint="next"><span class="falta">Escreva o nome do prazo.</span></label>
+    <datalist id="sugestoes-prazo">${SUGESTOES.map(s=>`<option value="${s}">`).join('')}</datalist>
+    <div class="dupla"><label class="campo"><span>Data</span><input type="date" name="data" value="${p.data}"><span class="falta">Escolha a data.</span></label>
+    <label class="campo"><span>Repete</span><select name="repete">${Object.entries(REPETE).map(([k,r])=>`<option value="${k}" ${k===p.repete?'selected':''}>${r}</option>`).join('')}</select></label></div>
+    <div class="dupla"><label class="campo"><span>Posto</span><select name="posto">${opcoesPosto(p.posto,true)}</select></label>
+    <label class="campo"><span>Quem é cobrado</span><select name="resp">${opcoesQuem(p.resp)}</select></label></div>
+    <label class="campo"><span>Valor previsto (opcional)</span><input name="valor" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${p.valor?p.valor.toLocaleString('pt-BR'):''}" placeholder="R$"></label>
+    <p class="previa-aviso" id="previa-prazo" role="status"></p>
+    <div class="acoes"><button class="bt forte" type="submit">Salvar prazo</button>${p.id?`<button class="bt nu" type="button" data-a="apagar-prazo" data-id="${p.id}">Apagar</button>`:`<button class="bt nu" type="button" data-a="colar">Colar vários</button>`}</div></form>`);
+  previaPrazo();
+}
+function previaPrazo(){
+  const f=$('#f-prazo'),el=$('#previa-prazo');if(!f)return;
+  if(!f.data.value){el.textContent='Escolha a data para ver quando sai o primeiro aviso.';return}
+  el.innerHTML=ic('bell')+`<span>${esc(proximo({ch:'novo',tipo:'prazo',posto:f.posto.value,resp:f.resp.value,dias:falta(f.data.value)}))}.</span>`;
+}
+function guardaPrazo(f){
+  const ruimT=!f.titulo.value.trim(),ruimD=!f.data.value;marca(f.titulo,ruimT);marca(f.data,ruimD);
+  if(ruimT||ruimD)return(ruimT?f.titulo:f.data).focus();
+  const antes=structuredClone(S),v=lerNum(f.valor.value),novo={titulo:f.titulo.value.trim(),posto:f.posto.value,data:f.data.value,repete:f.repete.value,resp:f.resp.value,valor:v>0?v:0};if(f.dataset.pessoa)novo.pessoa=f.dataset.pessoa;
+  const p=S.prazos.find(q=>q.id===f.dataset.id);
+  if(p){if(p.data!==novo.data)solta('z:'+p.id);Object.assign(p,novo)}else S.prazos.push({id:id(),criado:iso(HOJE),...novo});
+  folha.close();torra(p?'Prazo alterado':`Prazo salvo para ${br(novo.data)}`,antes);
+}
+function apagaPrazo(i){const antes=structuredClone(S);S.prazos=S.prazos.filter(p=>p.id!==i);solta('z:'+i);folha.close();torra('Prazo apagado',antes)}
+
+/* ---------- colar vários ---------- */
+const EXEMPLO_LISTA=()=>[`Seguro do caminhão-tanque, ${ddmm(iso(d(45)))}, todo ano, R$ 2.300`,`Aluguel da loja, todo mês dia 10, Rodovia, R$ 4.500`,`Limpeza dos tanques ${br(iso(d(120)))} Centro`,`Contrato com a distribuidora, Regina, ${br(iso(d(210)))}`,'Conferir a câmera da pista'].join('\n');
+const SOBRA=/(?:^|\s)(?:em|no|na|do|da|dos|das|de|para|ate|dia|vence|vencimento|venc|resp|responsavel|posto|com|e|a|o|por|valor|custa)\s*[:.]?$/;
+function leLinha(l){
+  let t=l.normalize('NFC').trim().replace(/^(?:[-*•–]\s*|\d{1,2}[.)]\s+)/,''),n=limpo(t);
+  const r={titulo:'',data:'',repete:'',posto,resp:'',valor:0,erro:''};
+  const tira=re=>{const m=n.match(re);if(!m)return null;const corta=s=>s.slice(0,m.index)+'|'+s.slice(m.index+m[0].length);t=corta(t);n=corta(n);return m};
+  let m=tira(/r\$\s*(\d[\d.,]*)|\b(\d[\d.,]*)\s*reais\b/);if(m)r.valor=lerNum((m[1]||m[2]).replace(/[.,]+$/,''))||0;
+  for(const[k,re]of[['ano',/\b(?:todo ano|todos os anos|anual(?:mente)?|uma vez por ano)\b/],['seis',/\b(?:semestral(?:mente)?|(?:a )?cada (?:6|seis) meses)\b/],['tri',/\b(?:trimestral(?:mente)?|(?:a )?cada (?:3|tres) meses)\b/],['mes',/\b(?:todo mes|todos os meses|mensal(?:mente)?)\b/],['sem',/\b(?:toda semana|semanal(?:mente)?)\b/]])if(!r.repete&&tira(re))r.repete=k;
+  const monta=(a,mm,dd)=>{const x=new Date(a,mm-1,dd,12);return x.getMonth()===mm-1&&x.getDate()===dd?iso(x):''};
+  /* sem ano, vale a próxima vez que a data acontece */
+  const proxima=(mm,dd)=>{const a=HOJE.getFullYear(),x=monta(a,mm,dd);return x&&falta(x)<0?monta(a+1,mm,dd):x};
+  if(m=tira(/\b(\d{4})-(\d{2})-(\d{2})\b/))r.data=monta(+m[1],+m[2],+m[3]);
+  else if(m=tira(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{4}|\d{2}))?\b/))r.data=m[3]?monta(+m[3]<100?2000+ +m[3]:+m[3],+m[2],+m[1]):proxima(+m[2],+m[1]);
+  else if(m=tira(/\b(\d{1,2})[ºo]?\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(?:\s+(?:de\s+)?(\d{4}))?\b/)){const mm=MESES.map(limpo).indexOf(m[2])+1;r.data=m[3]?monta(+m[3],mm,+m[1]):proxima(mm,+m[1])}
+  else if(m=tira(/\bdia\s+(\d{1,2})\b/)){const dd=+m[1],x=monta(HOJE.getFullYear(),HOJE.getMonth()+1,dd);if(dd>=1&&dd<=31)r.data=x&&falta(x)>=0?x:avanca(x||iso(HOJE).slice(0,8)+'28','mes')}
+  if(tira(/\b(?:todos os postos|os dois postos|ambos os postos)\b/))r.posto='';
+  else if(m=tira(/\b(?:posto\s+)?(?:jatoba\s+)?(centro|rodovia)\b/))r.posto=m[1]==='centro'?'c':'r';
+  for(const nome of pessoas()){const x=limpo(nome).replace(/[^a-z0-9 ]/g,'.'),so=S.quem.some(q=>q.nome===nome);if(tira(new RegExp('\\b(?:'+x+(so?'|'+x.split(' ')[0]:'')+')\\b'))){r.resp=nome;break}}
+  r.resp=r.resp||respDe(r.posto);
+  r.titulo=t.split('|').map(s=>{s=s.replace(/^[\s,;:.\t–-]+|[\s,;:\t–-]+$/g,'');for(let a='';a!==s;){a=s;const c=limpo(s).match(SOBRA);if(c)s=s.slice(0,c.index).replace(/[\s,;:–-]+$/,'')}return s}).filter(Boolean).join(' ');
+  r.erro=!r.titulo?'Faltou o nome':!r.data?'Faltou a data':'';
+  return r;
+}
+const leLista=t=>t.split(/\n+/).filter(l=>l.trim()).map(leLinha);
+function colar(){
+  abre('Colar vários prazos',`<form id="f-lista" novalidate>
+    <label class="campo"><span>Um prazo por linha</span><textarea name="lista" rows="7" spellcheck="false" autocapitalize="sentences"></textarea>
+    <span class="dica">Pode copiar da planilha ou do WhatsApp. Escreva o nome e a data; posto, responsável, valor e “todo ano” entram se estiverem na linha.</span></label>
+    <button class="bt nu" type="button" data-a="exemplo-lista">Usar um exemplo</button>
+    <div id="lista-lida" aria-live="polite"></div>
+    <div class="acoes"><button class="bt forte" type="submit" disabled>Salvar prazos</button></div></form>`);
+}
+function previaLista(){
+  const f=$('#f-lista');if(!f)return;
+  const L=leLista(f.lista.value),ok=L.filter(r=>!r.erro),b=$('[type=submit]',f);
+  b.disabled=!ok.length;b.textContent=ok.length?`Salvar ${ok.length} ${plural(ok.length,'prazo','prazos')}`:'Salvar prazos';
+  $('#lista-lida').innerHTML=L.length?`<h3>Entendi assim</h3><ul class="lida">${L.map(r=>`<li class="${r.erro?'ruim':''}">${ic(r.erro?'triangle-alert':'check')}<div><b>${esc(r.titulo||'Sem nome')}</b><span>${r.erro?`${r.erro}. Esta linha não entra.`:`${br(r.data)}${falta(r.data)<0?' (já passou)':''}, ${r.repete?REPETE[r.repete].toLowerCase()+', ':''}${lugar(r.posto)}, ${esc(r.resp)}${r.valor?', '+dinheiro(r.valor):''}`}</span></div></li>`).join('')}</ul>`:'';
+}
+function guardaLista(f){
+  const ok=leLista(f.lista.value).filter(r=>!r.erro);if(!ok.length)return;
+  const antes=structuredClone(S);ok.forEach(({erro,...r})=>S.prazos.push({id:id(),criado:iso(HOJE),...r}));
+  folha.close();torra(`${ok.length} ${plural(ok.length,'prazo salvo','prazos salvos')}`,antes);if(tela()!=='prazos')location.hash='prazos';
 }
 
 /* ---------- documentos ---------- */
@@ -549,7 +921,7 @@ const T0=d(-4*365),TOTAL=6*365,pos=s=>Math.max(0,Math.min(100,(deIso(s)-T0)/DIA/
 
 function pintaDocs(){
   const y=HOJE.getFullYear();
-  $('#t-documentos').innerHTML=`<div class="cabeca"><h1>Documentos</h1></div>
+  $('#t-documentos').innerHTML=`<div class="cabeca"><h1>Documentos</h1><div class="acoes-tela"><button class="bt" data-a="pasta">${ic('folder-check')}Pasta da fiscalização</button><button class="bt forte so-mesa" data-a="enviar">${ic('upload')}Enviar documento</button></div></div>
   <div class="busca"><label for="q">Qual documento, e de quando?</label>
     <div class="busca-linha">${ic('search')}<input class="solto" id="q" type="search" autocomplete="off" placeholder="alvará de março de ${y-2}" value="${esc(consulta)}"><button data-a="limpar" aria-label="Limpar busca" ${consulta?'':'hidden'}>${ic('x')}</button></div>
     <div class="sugestoes"><span class="apoio">Tente:</span>${[`alvará ${y-1}`,`bombeiros 10/05/${y-2}`,`hemograma Wesley`].map(s=>`<button data-a="sugerir" data-q="${s}">${s}</button>`).join('')}</div>
@@ -596,34 +968,158 @@ function moveCursor(s){
 function celula(p,t){
   if(!exige(p).includes(t))return`<td class="na apoio" data-nome="${TIPOS[t].curto}">não se aplica</td>`;
   const x=atual(t,p.posto,p.id),n=x?falta(x.ate):-1,c=!x||n<0?'tarde':n<=60?'perto':'';
-  return`<td data-nome="${TIPOS[t].curto}"><span class="cel ${c}">${c?ic(c==='tarde'?'triangle-alert':'clock'):''}<span>${x?br(x.ate):'Falta enviar'}${x&&c?`<small>${n<0?`venceu há ${-n} ${plural(-n,'dia','dias')}`:`faltam ${n} ${plural(n,'dia','dias')}`}</small>`:''}</span></span></td>`;
+  return`<td class="${c||'bom'}" data-nome="${TIPOS[t].curto}"><span class="cel ${c}">${c?ic(c==='tarde'?'triangle-alert':'clock'):''}<span>${x?br(x.ate):'Falta enviar'}${x&&c?`<small>${n<0?`venceu há ${-n} ${plural(-n,'dia','dias')}`:`faltam ${n} ${plural(n,'dia','dias')}`}</small>`:''}</span></span></td>`;
+}
+const contrato=t=>t.startsWith('Dar as férias')?'Férias':t.startsWith('Decidir a efetivação')?'Efetivação':t;
+function celulaContrato(p){
+  const L=prazosDe(p.id);if(!L.length)return'<td class="bom apoio" data-nome="Férias e contrato">nada marcado</td>';
+  const c=L[0].dias<0?'tarde':L[0].dias<=60?'perto':'';
+  return`<td class="${c||'bom'}" data-nome="Férias e contrato">${L.map(z=>{const c=z.dias<0?'tarde':z.dias<=60?'perto':'';return`<span class="cel ${c}">${c?ic(c==='tarde'?'triangle-alert':'clock'):''}<span>${esc(contrato(z.titulo))}<small>até ${br(z.data)}</small></span></span>`}).join('')}</td>`;
+}
+function emDia(p){
+  return exige(p).every(t=>{const x=atual(t,p.posto,p.id);return x&&falta(x.ate)>60})&&prazosDe(p.id).every(z=>z.dias>60);
 }
 function pintaEquipe(){
   const G=visiveis(S.pessoas),fora=G.flatMap(p=>exige(p).filter(t=>{const x=atual(t,p.posto,p.id);return!x||falta(x.ate)<0}).map(t=>[p,t]));
-  $('#t-equipe').innerHTML=`<div class="cabeca"><div><h1>${fora.length?(fora.length===1?`${TIPOS[fora[0][1]].curto} de ${esc(fora[0][0].nome)} fora do prazo`:`${fora.length} exames e treinamentos a resolver`):'Equipe em dia'}</h1><p>As datas mostram até quando cada exame e treinamento vale.</p></div><button class="bt" data-a="nova-pessoa">${ic('user-plus')}Cadastrar funcionário</button></div>
-  <div class="moldura"><table class="quadro equipe-tab"><thead><tr><th scope="col">Funcionário</th><th scope="col">Admissão</th>${DA_PESSOA.map(t=>`<th scope="col">${TIPOS[t].curto}</th>`).join('')}</tr></thead><tbody>
-  ${G.map(p=>`<tr><th scope="row"><button class="titulo" data-a="pessoa" data-id="${p.id}">${esc(p.nome)}</button><p class="menor apoio">${esc(p.funcao)}${posto?'':', '+POSTOS[p.posto]}</p></th><td data-nome="Admissão">${br(p.adm)}</td>${DA_PESSOA.map(t=>celula(p,t)).join('')}</tr>`).join('')}</tbody></table></div>
+  $('#t-equipe').innerHTML=`<div class="cabeca"><div><h1>${fora.length?(fora.length===1?`${TIPOS[fora[0][1]].curto} de ${esc(fora[0][0].nome)} fora do prazo`:`${fora.length} exames e treinamentos a resolver`):'Equipe em dia'}</h1><p>As datas mostram até quando cada exame e treinamento vale.</p></div><button class="bt so-mesa" data-a="nova-pessoa">${ic('user-plus')}Cadastrar funcionário</button></div>
+  <div class="moldura"><table class="quadro equipe-tab"><thead><tr><th scope="col">Funcionário</th><th scope="col">Admissão</th>${DA_PESSOA.map(t=>`<th scope="col">${TIPOS[t].curto}</th>`).join('')}<th scope="col">Férias e contrato</th></tr></thead><tbody>
+  ${G.map(p=>`<tr><th scope="row"><button class="titulo" data-a="pessoa" data-id="${p.id}">${esc(p.nome)}</button><p class="menor apoio">${esc(p.funcao)}${posto?'':', '+POSTOS[p.posto]}</p></th><td class="bom" data-nome="Admissão">${br(p.adm)}</td>${DA_PESSOA.map(t=>celula(p,t)).join('')}${celulaContrato(p)}${emDia(p)?`<td class="tudo-bem">${ic('circle-check')}Tudo em dia</td>`:''}</tr>`).join('')}</tbody></table></div>
   <p class="nota">O resultado do exame fica com o médico do PCMSO. Aqui entram só as datas e o ASO, porque resultado de exame é dado de saúde do funcionário.</p>`;
 }
 
-/* ---------- avisos ---------- */
-function pintaAvisos(){
-  const Z=pendentes().find(z=>z.dias<0)||chegando()[0];
-  const recentes=pendentes().flatMap(z=>avisosDados(z).slice(0,3).map(a=>({...a,z}))).sort((a,b)=>a.em<b.em?1:-1).slice(0,6);
-  $('#t-avisos').innerHTML=`<div class="cabeca"><div><h1>A cobrança só para quando resolve</h1><p>Escolha quando e por onde avisar. Vale para documentos, exames e consertos de laudo.</p></div></div>
-  <div class="avisos"><div class="col">
+/* ---------- metas ---------- */
+const parte=(v,m)=>Math.max(0,Math.min(100,v/m.alvo*100));
+function viaMeta(m){const r=ritmo(m),u=ultima(m);return`<div class="via ${r.cor}" role="img" aria-label="${deQtd(r.tot,m)}${u?`. Para o ritmo certo em ${ddmm(u)}, seriam ${qtd(Math.round(r.esp),m.un)}`:''}"><i style="width:${parte(r.tot,m)}%"></i>${u&&!acabou(m)?`<s style="left:${parte(r.esp,m)}%"></s>`:''}</div>`}
+const numMeta=m=>`<p class="meta-num"><b>${m.un==='reais'?dinheiro(total(m)):total(m).toLocaleString('pt-BR')}</b> ${m.sentido==='menos'?'de no máximo':'de'} ${qtd(m.alvo,m.un)}</p>`;
+const situacao=m=>{const r=ritmo(m);return`<p class="sit ${r.cor}">${ic(r.icone)}<span>${r.t}</span></p>`};
+function linhaMeta(m){
+  const p=pede(m),n=p?falta(p):1;
+  return`<li class="meta"><div class="meta-topo"><button class="titulo" data-a="ver-meta" data-id="${m.id}">${esc(m.nome)}</button><span class="menor apoio">${lugar(m.posto)}, ${esc(m.resp)}</span></div>
+    ${numMeta(m)}${viaMeta(m)}${situacao(m)}
+    <div class="meta-pe"><span class="menor ${p&&n<0?'tarde':'apoio'}">${!p?acabou(m)?`Terminou em ${br(m.fim)}`:'Não precisa de mais números':n<0?`Número atrasado há ${-n} ${plural(-n,'dia','dias')}`:n===0?'Número de hoje ainda não chegou':`Próximo número em ${ddmm(p)}`}</span>
+    ${p?`<button class="bt" data-a="informar" data-id="${m.id}" aria-label="Informar número de ${esc(m.nome)}, ${lugar(m.posto)}">Informar número</button>`:`<button class="bt" data-a="repetir-meta" data-id="${m.id}">Repetir a meta</button>`}</div></li>`;
+}
+function pintaMetas(){
+  const L=visiveis(S.metas),vivas=L.filter(m=>!acabou(m)),fim=L.filter(acabou),ok=vivas.filter(noRitmo).length;
+  $('#t-metas').innerHTML=`<div class="cabeca"><div><h1>${vivas.length?`${ok} de ${vivas.length} ${plural(vivas.length,'meta','metas')} no ritmo`:'Nenhuma meta em andamento'}</h1>
+    <p>${vivas.length?'O número é pedido pelo WhatsApp a quem cuida da meta. O traço escuro na barra mostra onde ela deveria estar.':'Escolha o que quer acompanhar e quem informa o número.'}</p></div>
+    <button class="bt forte so-mesa" data-a="nova-meta">${ic('plus')}Nova meta</button></div>
+  ${vivas.length?`<ul class="metas">${vivas.map(linhaMeta).join('')}</ul>`:`<div class="fila vazio">${ic('target')}<h3>Comece por uma</h3><p class="apoio">Litros de aditivada, trocas de óleo, venda da loja ou quebra de caixa.</p><button class="bt" data-a="nova-meta">Criar meta</button></div>`}
+  ${fim.length?`<section class="secao depois-meta"><h2>Terminadas</h2><ul class="metas">${fim.map(linhaMeta).join('')}</ul></section>`:''}`;
+}
+function verMeta(i){
+  const m=metaDe(i);if(!m)return;const L=[...m.leituras].sort((a,b)=>a.em<b.em?1:-1);
+  abre(m.nome,`<p class="apoio">${lugar(m.posto)}, ${br(m.de)} a ${br(m.fim)}</p>
+    <div class="meta avulsa">${numMeta(m)}${viaMeta(m)}${situacao(m)}</div>
+    <dl class="fatos"><dt>Quem informa</dt><dd>${esc(m.resp)}</dd><dt>Pedido do número</dt><dd>${m.cada==='dia'?'Todo dia':'Toda semana'}, pelo WhatsApp</dd></dl>
+    <h3>Números informados</h3>${L.length?`<ul class="log">${L.map(l=>`<li>${ic(l.via==='whats'?'message-circle':'monitor')}<div><b>${qtd(l.v,m.un)}</b><span>${br(l.em)}, ${esc(l.por)}, ${l.via==='whats'?'pelo WhatsApp':'pela plataforma'}</span></div></li>`).join('')}</ul>`:'<p class="apoio">Nenhum ainda.</p>'}
+    <div class="acoes">${pede(m)?`<button class="bt forte" data-a="informar" data-id="${m.id}">Informar número</button>`:`<button class="bt forte" data-a="repetir-meta" data-id="${m.id}">Repetir a meta</button>`}<button class="bt" data-a="mudar-meta" data-id="${m.id}">Mudar</button><button class="bt nu" data-a="apagar-meta" data-id="${m.id}">Apagar</button></div>`);
+}
+const desdeMeta=m=>{const u=ultima(m);return!u?m.de:u>=iso(HOJE)?iso(HOJE):soma(u,1)};
+const perguntaMeta=m=>{const a=desdeMeta(m),h=iso(HOJE);return m.un==='dias'?(a===h?`Teve ${m.nome.toLowerCase()} hoje? Responda 1 para sim ou 0 para não.`:`Em quantos dias houve ${m.nome.toLowerCase()} de ${ddmm(a)} até hoje?`):m.un==='reais'?`Quanto deu ${m.nome.toLowerCase()} ${a===h?'hoje':`de ${ddmm(a)} até hoje`}?`:`Quant${['trocas','unidades','avaliacoes'].includes(m.un)?'as':'os'} ${UN[m.un][1]} em ${m.nome} ${a===h?'hoje':`de ${ddmm(a)} até hoje`}?`};
+function informar(i){
+  const m=metaDe(i);if(!m)return;
+  abre('Informar número',`<form id="f-numero" novalidate data-id="${m.id}"><p class="apoio">${esc(m.nome)}, ${lugar(m.posto)}</p>
+    <label class="campo grande"><span>${esc(perguntaMeta(m))}</span><input name="v" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span class="falta">Escreva só o número, por exemplo 1.250.</span><span class="dica">Só o que entrou neste período. O sistema soma com o que já foi informado (${qtd(total(m),m.un)}).</span></label>
+    <div id="previa-numero" aria-live="polite"></div>
+    <div class="acoes"><button class="bt forte" type="submit">Salvar número</button></div></form>`);
+  $('#f-numero input').focus();
+}
+function previaNumero(){const f=$('#f-numero'),m=metaDe(f.dataset.id),v=lerNum(f.v.value),el=$('#previa-numero');if(!(v>=0)){el.innerHTML='';return}
+  const c={...m,leituras:[...m.leituras,{em:iso(HOJE),v}]};el.innerHTML=`<div class="meta avulsa">${numMeta(c)}${viaMeta(c)}${situacao(c)}</div>`}
+/* devolve a frase que a pessoa lê depois de mandar o número */
+function anota(m,v,via){m.leituras.push({em:iso(HOJE),v,por:m.resp,via});solta('m:'+m.id);return ritmo(m).t}
+function guardaNumero(f){
+  const v=lerNum(f.v.value),ruim=!(v>=0);marca(f.v,ruim);if(ruim)return f.v.focus();
+  const antes=structuredClone(S);folha.close();torra(anota(metaDe(f.dataset.id),v,'site'),antes);
+}
+function formMeta(i,novo){
+  const m=novo||metaDe(i)||{nome:'',posto:posto||'c',resp:respDe(posto||'c'),un:'litros',alvo:'',sentido:'mais',cada:'semana',de:iso(HOJE),fim:iso(d(29))};
+  const op=(o,v)=>Object.entries(o).map(([k,r])=>`<option value="${k}" ${k===v?'selected':''}>${r}</option>`).join('');
+  abre(m.id?'Mudar meta':'Nova meta',`<form id="f-meta" novalidate data-id="${m.id||''}">
+    ${m.id||novo?'':`<fieldset class="modelos"><legend>Comece por um modelo</legend>${MODELOS.map(([n],k)=>`<button type="button" data-a="modelo" data-k="${k}">${n}</button>`).join('')}</fieldset>`}
+    <label class="campo"><span>Nome da meta</span><input name="nome" value="${esc(m.nome)}" autocomplete="off" enterkeyhint="next"><span class="falta">Dê um nome para a meta.</span></label>
+    <div class="dupla"><label class="campo"><span>Objetivo</span><select name="sentido">${op({mais:'Chegar a',menos:'Não passar de'},m.sentido)}</select></label>
+    <label class="campo"><span>Quanto</span><input name="alvo" inputmode="decimal" autocomplete="off" value="${m.alvo?m.alvo.toLocaleString('pt-BR'):''}"><span class="falta">Escreva um número maior que zero.</span></label></div>
+    <div class="dupla"><label class="campo"><span>Contado em</span><select name="un">${op(Object.fromEntries(Object.entries(UN).map(([k,u])=>[k,u[2]])),m.un)}</select></label>
+    <label class="campo"><span>Posto</span><select name="posto">${opcoesPosto(m.posto)}</select></label></div>
+    <div class="dupla"><label class="campo"><span>Começa</span><input type="date" name="de" value="${m.de}"><span class="falta">Escolha a data.</span></label>
+    <label class="campo"><span>Termina</span><input type="date" name="fim" value="${m.fim}"><span class="falta">Precisa ser depois do começo.</span></label></div>
+    <div class="dupla"><label class="campo"><span>Quem informa</span><select name="resp">${opcoesQuem(m.resp)}</select></label>
+    <label class="campo"><span>Pedir o número</span><select name="cada">${op({semana:'Toda semana',dia:'Todo dia'},m.cada)}</select></label></div>
+    <div class="balao-previa"><span class="menor apoio">Mensagem que chega no WhatsApp</span><p id="previa-meta"></p></div>
+    <div class="acoes"><button class="bt forte" type="submit">Salvar meta</button></div></form>`);
+  previaMeta();
+}
+function previaMeta(){const f=$('#f-meta');if(!f)return;const n=f.nome.value.trim()||'…',v=lerNum(f.alvo.value);
+  $('#previa-meta').textContent=`Oi, ${primeiro(f.resp.value)}. ${f.sentido.value==='mais'?'Meta':'Limite'} de ${n} no ${POSTOS[f.posto.value]}${v>0?`: ${qtd(v,f.un.value)}${f.fim.value?` até ${ddmm(f.fim.value)}`:''}`:''}. Me responda só com o número d${f.cada.value==='dia'?'e hoje':'esta semana'}.`}
+function usaModelo(k){const f=$('#f-meta'),[n,un,alvo,sentido,cada]=MODELOS[k];f.nome.value=n;f.un.value=un;f.alvo.value=alvo.toLocaleString('pt-BR');f.sentido.value=sentido;f.cada.value=cada;[f.nome,f.alvo].forEach(e=>marca(e,false));$$('.modelos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===+k));previaMeta()}
+function guardaMeta(f){
+  const v=lerNum(f.alvo.value),ruins=[[f.nome,!f.nome.value.trim()],[f.alvo,!(v>0)],[f.de,!f.de.value],[f.fim,!f.fim.value||f.fim.value<=f.de.value]];
+  ruins.forEach(([e,r])=>marca(e,r));const r=ruins.find(x=>x[1]);if(r)return r[0].focus();
+  const antes=structuredClone(S),m=metaDe(f.dataset.id),novo={nome:f.nome.value.trim(),posto:f.posto.value,resp:f.resp.value,un:f.un.value,alvo:v,sentido:f.sentido.value,cada:f.cada.value,de:f.de.value,fim:f.fim.value};
+  if(m)Object.assign(m,novo);else S.metas.push({id:id(),leituras:[],...novo});
+  folha.close();torra(m?'Meta alterada':'Meta criada',antes);if(tela()!=='metas')location.hash='metas';
+}
+function repeteMeta(i){const m=metaDe(i),n=Math.round((deIso(m.fim)-deIso(m.de))/DIA),de=acabou(m)?iso(HOJE):soma(m.fim,1);formMeta('',{...m,id:'',leituras:[],de,fim:soma(de,n)})}
+function apagaMeta(i){const antes=structuredClone(S);S.metas=S.metas.filter(m=>m.id!==i);solta('m:'+i);folha.close();torra('Meta apagada',antes)}
+
+/* ---------- cobrança ---------- */
+const pedidosAbertos=()=>{const T=prazos();return S.pedidos.map(q=>({...q,z:T.find(z=>z.ch===q.ch)})).filter(q=>q.z&&visiveis([q.z]).length)};
+/* um grupo por pessoa: uma mensagem com tudo, em vez de uma por pendência */
+function grupos(){const G=new Map();pendentes().forEach(z=>G.set(z.resp,[...(G.get(z.resp)||[]),z]));return[...G].map(([nome,itens])=>({nome,itens,cobrar:itens.filter(z=>!combinado(z))}))}
+const porPessoa=()=>grupos().filter(g=>g.cobrar.length);
+const atraso=z=>z.tipo==='pessoa'&&!z.x?'falta enviar':z.dias<0?`${-z.dias} ${plural(-z.dias,'dia','dias')} de atraso`:z.dias===0?'é para hoje':`até ${ddmm(z.data)}`;
+const itemTexto=z=>z.tipo==='meta'?perguntaMeta(z.m):`${z.titulo}: ${atraso(z)}`;
+function textoCobranca(nome,L){
+  const postos=[...new Set(L.map(z=>lugar(z.posto)))],so=L.length===1;
+  return`Oi, ${primeiro(nome)}. ${so?`Falta uma coisa (${postos[0]}):`:`Faltam ${L.length} coisas${postos.length===1?` (${postos[0]})`:''}:`}\n\n${L.map((z,i)=>`${so?'':`${i+1}. `}${itemTexto(z)}${postos.length>1?` (${lugar(z.posto)})`:''}`).join('\n')}\n\n${L.every(z=>z.tipo==='meta')?'Me responda só com o número.':'Responda aqui com a foto ou o PDF. Se precisar de mais prazo, me diga a data.'}`;
+}
+const soDigitos=t=>String(t||'').replace(/\D/g,'');
+const linkZap=(texto,nome)=>{const n=soDigitos(S.zap[nome]);return`https://wa.me/${n?(n.length<=11?'55':'')+n:''}?text=${encodeURIComponent(texto)}`};
+function recibo(nome){
+  const c=S.contato[nome];if(!c)return`<span class="recibo">${ic('message-circle')}Nenhuma mensagem ainda</span>`;
+  const[i,t]={enviado:['check',`Enviada ${c.quando}`],visto:['check-check',`Viu ${c.quando}, ainda não respondeu`],respondeu:['message-circle',`Respondeu ${c.quando}`]}[c.estado];
+  return`<span class="recibo ${c.estado}">${ic(i)}${t}</span>`;
+}
+const ABAS_COB={aberto:'Em aberto',regras:'Regras',historico:'Histórico'};
+function pintaCobranca(){
+  const G=grupos(),n=porPessoa(),itens=n.reduce((s,g)=>s+g.cobrar.length,0),F=visiveis(S.feitas),noPrazo=F.filter(f=>f.em<=f.prazo).length;
+  const cab={aberto:[itens?`${itens} ${plural(itens,'item','itens')} para cobrar de ${n.length} ${plural(n.length,'pessoa','pessoas')}`:'Ninguém para cobrar agora','Cada pessoa recebe uma mensagem só, com tudo o que falta. O aviso das 8h sai sozinho.'],
+    regras:['Quando e por onde cobrar','Vale para documentos, exames, prazos e consertos. O número da meta é pedido no dia combinado.'],
+    historico:[F.length?`${noPrazo} de ${F.length} ${plural(F.length,'resolvida','resolvidas')} no prazo`:'Nada resolvido ainda','O que já foi feito, quando e com qual comprovante.']}[cob];
+  $('#t-cobranca').innerHTML=`<div class="cabeca"><div><h1>${cab[0]}</h1><p>${cab[1]}</p></div>${cob==='aberto'&&n.length?`<button class="bt forte so-mesa" data-a="cobrar-todos">${ic('message-circle')}Cobrar todos</button>`:''}</div>
+  <div class="abinhas" role="tablist" aria-label="Cobrança">${Object.entries(ABAS_COB).map(([k,r])=>`<button role="tab" id="cob-${k}" aria-controls="painel-cob" aria-selected="${cob===k}" ${cob===k?'':'tabindex="-1"'} data-a="cob" data-k="${k}">${r}</button>`).join('')}</div>
+  <div id="painel-cob" role="tabpanel" aria-labelledby="cob-${cob}">${{aberto:abertoHtml,regras:regrasHtml,historico:historicoHtml}[cob](G,F)}</div>`;
+}
+function abertoHtml(G){
+  const Q=pedidosAbertos();
+  return`${Q.length?`<section class="secao"><h2>Pediram mais prazo</h2><ul class="fila">${Q.map(q=>`<li class="pedido"><div><b>${esc(q.quem)} pede até ${br(q.ate)}</b><p>${esc(q.z.titulo)}, ${lugar(q.z.posto)}. ${esc(q.motivo)}</p></div><div class="acoes"><button class="bt forte" data-a="aceitar" data-id="${q.id}">Aceitar</button><button class="bt" data-a="manter" data-id="${q.id}">Manter o prazo</button></div></li>`).join('')}</ul></section>`:''}
+  ${G.length?`<div class="devedores">${G.map(g=>`<section class="secao"><div class="devedor"><div><h2>${esc(g.nome)}</h2>${recibo(g.nome)}</div>${g.cobrar.length?`<button class="bt" data-a="cobrar" data-nome="${esc(g.nome)}" aria-label="Cobrar ${esc(primeiro(g.nome))}">${ic("message-circle")}<span>Cobrar<span class="so-largo"> ${esc(primeiro(g.nome))}</span></span></button>`:''}</div>
+    <ul class="fila">${g.itens.map(z=>{const c=combinado(z);return`<li><button class="linha" data-a="ver" data-ch="${z.ch}"><span class="oque"><b>${esc(z.titulo)}</b><span>${lugar(z.posto)}</span></span><span class="em ${c?'':z.dias<=0||(z.tipo==='pessoa'&&!z.x)?'tarde':'perto'}">${c?`combinado para ${ddmm(c.ate)}`:atraso(z)}</span></button></li>`}).join('')}</ul></section>`).join('')}</div>`
+    :`<div class="fila vazio">${ic('circle-check')}<h3>Tudo respondido</h3><p class="apoio">Quando um prazo passar ou uma meta ficar sem número, a pessoa responsável aparece aqui.</p></div>`}`;
+}
+function regrasHtml(){
+  const Z=pendentes().find(z=>z.dias<0&&z.tipo!=='meta')||chegando()[0];
+  return`<div class="avisos"><div class="col">
     <section class="secao"><h2>Quando e por onde</h2><div class="moldura"><table class="quadro regras"><thead><tr><th scope="col">Momento</th>${Object.values(CANAIS).map(c=>`<th scope="col">${c[1]}</th>`).join('')}</tr></thead><tbody>
-      ${MARCOS.map(([k,n])=>`<tr><th scope="row">${n}</th>${Object.entries(CANAIS).map(([c,v])=>`<td><label><input type="checkbox" data-regra="${k}" data-canal="${c}" ${S.regras[k].includes(c)?'checked':''} ${c==='tela'?'disabled':''}><span class="so-leitor">${v[1]}, ${n}</span></label></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="menor apoio" style="margin-top:10px">Na tela sempre aparece.</p></section>
-    <section class="secao"><h2>Quem recebe</h2><ul class="fila gente">${S.quem.map((q,i)=>`<li><div><b>${esc(q.nome)}</b><p class="menor apoio">${esc(q.papel)}</p></div><div><label class="so-leitor" for="qm${i}">Quando ${esc(q.nome)} recebe</label><select class="solto" id="qm${i}" data-quem="${i}"><option value="sempre" ${q.quando==='sempre'?'selected':''}>Desde o primeiro aviso</option><option value="atraso" ${q.quando==='atraso'?'selected':''}>Com 3 dias de atraso</option></select></div></li>`).join('')}</ul></section>
+      ${MARCOS.map(([k,n])=>`<tr><th scope="row">${n}</th>${Object.entries(CANAIS).map(([c,v])=>`<td><label><input type="checkbox" data-regra="${k}" data-canal="${c}" ${S.regras[k].includes(c)?'checked':''} ${c==='tela'?'disabled':''}><span class="so-leitor">${v[1]}, ${n}</span></label></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="menor apoio rodape">Na tela sempre aparece.</p></section>
+    <section class="secao"><h2>Quem recebe</h2><ul class="fila gente">${S.quem.map((q,i)=>`<li><div class="quem"><b>${esc(q.nome)}</b><p class="menor apoio">${esc(q.papel)}</p></div><label class="campo"><span>Recebe</span><select data-quem="${i}" aria-label="Quando ${esc(q.nome)} recebe"><option value="sempre" ${q.quando==='sempre'?'selected':''}>Desde o primeiro aviso</option><option value="atraso" ${q.quando==='atraso'?'selected':''}>Com 3 dias de atraso</option></select></label><label class="campo"><span>WhatsApp</span><input type="tel" inputmode="tel" autocomplete="off" data-zap="${esc(q.nome)}" value="${esc(S.zap[q.nome]||'')}" placeholder="(00) 00000-0000" aria-label="WhatsApp de ${esc(q.nome)}"></label></li>`).join('')}</ul></section>
   </div><div class="col">
+    <section class="secao"><h2>Resumo para ${primeiro(DONA)}</h2><label class="campo"><span>Quando mandar</span><select data-resumo>${Object.entries(QUANDO_RESUMO).map(([k,r])=>`<option value="${k}" ${k===S.resumo?'selected':''}>${r}</option>`).join('')}</select></label><button class="bt" data-a="resumo">${ic('message-circle')}Ver o resumo de hoje</button></section>
     <section class="secao"><h2>Como a mensagem chega</h2><div class="abinhas" role="tablist" aria-label="Canal">${['whats','email','cel'].map(c=>`<button role="tab" id="tab-${c}" aria-controls="msg" aria-selected="${previa===c}" ${previa===c?'':'tabindex="-1"'} data-a="previa" data-c="${c}">${CANAIS[c][1]}</button>`).join('')}</div><div id="msg" role="tabpanel" aria-labelledby="tab-${previa}">${Z?mensagem(Z):'<p class="apoio">Sem prazo por perto para mostrar.</p>'}</div></section>
-    <section class="secao"><h2>Últimos avisos</h2>${recentes.length?`<ul class="log">${recentes.map(a=>`<li>${ic('bell')}<div><b>${esc(a.z.titulo)}</b><p class="menor apoio">${a.agora?'Agora há pouco':br(a.em)}, para ${esc(a.quem)}: ${junta(a.canais.map(c=>CANAIS[c][2]))}</p></div></li>`).join('')}</ul>`:'<p class="apoio">Nenhum aviso em andamento.</p>'}</section>
   </div></div>`;
 }
+function historicoHtml(G,F){
+  const avisos=pendentes().flatMap(z=>avisosDados(z).slice(0,3).map(a=>({...a,z}))).sort((a,b)=>a.em<b.em?1:-1).slice(0,8);
+  return`<div class="avisos"><section class="secao"><h2>Resolvidas</h2>${F.length?`<ul class="log">${[...F].sort((a,b)=>a.em<b.em?1:-1).map(f=>{const n=Math.round((deIso(f.em)-deIso(f.prazo))/DIA);return`<li>${ic(n>0?'clock':'check')}<div><b>${esc(f.titulo)}</b><p class="menor apoio">${br(f.em)}, ${n>0?`${n} ${plural(n,'dia','dias')} depois do prazo`:'no prazo'}. ${lugar(f.posto)}, ${esc(f.resp)}.</p>${f.nota||f.arquivo?`<p class="menor apoio quebra">${esc(f.nota||f.arquivo)}</p>`:''}</div></li>`}).join('')}</ul>`:'<p class="apoio">O que for resolvido fica guardado aqui.</p>'}</section>
+  <section class="secao"><h2>Últimos avisos</h2>${avisos.length?`<ul class="log">${avisos.map(a=>`<li>${ic('bell')}<div><b>${esc(a.z.titulo)}</b><p class="menor apoio">${quandoAviso(a)}, para ${esc(a.quem)}: ${junta(a.canais.map(c=>CANAIS[c][2]))}</p></div></li>`).join('')}</ul>`:'<p class="apoio">Nenhum aviso em andamento.</p>'}</section></div>`;
+}
+const quandoAviso=a=>a.agora&&a.em===iso(HOJE)?'Agora há pouco':br(a.em);
 function mensagem(z){
-  const nome=RESP[z.posto].split(' ')[0],o=esc(z.titulo),q=z.dias<0?`passou do prazo há ${-z.dias} ${plural(-z.dias,'dia','dias')} (${br(z.data)})`:`vence em ${z.dias} ${plural(z.dias,'dia','dias')} (${br(z.data)})`;
-  if(previa==='whats')return`<div class="mensagem"><p>${nome}, tem uma pendência no ${POSTOS[z.posto]}: <b>${o}</b>. Ela ${q}.</p><p>Já resolveu? Responda aqui com a foto ou o PDF que eu guardo e paro de avisar.</p></div>`;
-  if(previa==='email')return`<div class="mensagem"><p class="assunto">Assunto: ${o}, ${POSTOS[z.posto]}</p><p>Bom dia, ${nome}.</p><p>${o} ${q}. Responda este e-mail com o documento em anexo e a pendência sai da lista.</p></div>`;
+  const nome=primeiro(z.resp),o=esc(z.titulo),q=z.dias<0?`passou do prazo há ${-z.dias} ${plural(-z.dias,'dia','dias')} (${br(z.data)})`:`vence em ${z.dias} ${plural(z.dias,'dia','dias')} (${br(z.data)})`;
+  if(previa==='whats')return`<div class="mensagem"><p>${nome}, tem uma pendência no ${lugar(z.posto)}: <b>${o}</b>. Ela ${q}.</p><p>Já resolveu? Responda aqui com a foto ou o PDF que eu guardo e paro de avisar.</p></div>`;
+  if(previa==='email')return`<div class="mensagem"><p class="assunto">Assunto: ${o}, ${lugar(z.posto)}</p><p>Bom dia, ${nome}.</p><p>${o} ${q}. Responda este e-mail com o documento em anexo e a pendência sai da lista.</p></div>`;
   return`<div class="mensagem"><p class="assunto">${o}</p><p>${q[0].toUpperCase()+q.slice(1)}. Toque para enviar o comprovante.</p></div><div class="acoes" style="margin-top:14px"><button class="bt" data-a="testar-aviso" data-ch="${z.ch}">${ic('smartphone')}Testar neste aparelho</button></div><p class="menor apoio" id="teste-aviso" role="status" style="margin-top:10px"></p>`;
 }
 async function testarAviso(z){
@@ -638,23 +1134,96 @@ async function testarAviso(z){
   }catch{s.textContent='Este navegador não deixou mostrar a notificação a partir deste arquivo. Pelo link publicado funciona.'}
 }
 
+/* ---------- pedir e aceitar prazo ---------- */
+function decide(i,aceita){
+  const q=S.pedidos.find(q=>q.id===i);if(!q)return;const antes=structuredClone(S);solta(q.ch);
+  if(aceita)S.promessas[q.ch]={ate:q.ate,quem:q.quem};
+  pinta();torra(aceita?`Combinado até ${ddmm(q.ate)}. ${primeiro(q.quem)} recebe a confirmação`:'Prazo mantido. A cobrança continua',antes);
+}
+
+/* ---------- cobrar uma pessoa ou todas ---------- */
+const CANAIS_ENVIO=['whats','email','cel'];
+const camposCanais=`<fieldset class="canais"><legend>Por onde</legend>${CANAIS_ENVIO.map(c=>`<label><input type="checkbox" name="canal" value="${c}" ${c==='whats'?'checked':''}><span>${CANAIS[c][1]}</span></label>`).join('')}</fieldset>`;
+function cobrar(nome,chs){
+  const L=chs?prazos().filter(z=>chs.includes(z.ch)):grupos().find(g=>g.nome===nome)?.cobrar||[];if(!L.length)return;
+  const texto=textoCobranca(nome,L);
+  abre(`Cobrar ${esc(primeiro(nome))}`,`<form id="f-cobrar" novalidate data-nome="${esc(nome)}" data-chs="${L.map(z=>z.ch).join(' ')}">
+    <label class="campo"><span>Mensagem</span><textarea name="texto" rows="${Math.min(12,L.length+6)}">${esc(texto)}</textarea><span class="falta">Escreva a mensagem.</span></label>
+    ${camposCanais}
+    <div class="acoes"><button class="bt forte" type="submit">Enviar</button><button class="bt nu" type="button" data-a="fechar">Cancelar</button></div>
+    <p class="menor apoio">Aqui o envio é de exemplo e abre a conversa para você responder como ${esc(primeiro(nome))}.</p>
+    <section class="de-verdade"><h3>Mandar de verdade agora</h3><p class="apoio">Abre o seu WhatsApp com esta mensagem pronta.</p><label class="campo"><span>WhatsApp de ${esc(primeiro(nome))}, com DDD (opcional)</span><input type="tel" inputmode="tel" autocomplete="off" data-zap="${esc(nome)}" value="${esc(S.zap[nome]||'')}"></label>
+    <a class="bt" id="no-zap" href="${linkZap(texto,nome)}" target="_blank" rel="noopener" data-a="abriu-zap">${ic('message-circle')}Abrir no meu WhatsApp</a></section></form>`);
+}
+function religaZap(){const f=$('#f-cobrar');if(f)$('#no-zap').href=linkZap(f.texto.value,f.dataset.nome)}
+function registra(nome,chs,canais,quando='agora há pouco'){
+  chs.forEach(ch=>S.extras.unshift({ch,em:iso(HOJE),agora:true,quem:nome,canais}));S.contato[nome]={estado:'enviado',quando};
+}
+const canaisDe=f=>{const L=$$('[name=canal]:checked',f).map(e=>e.value);return L.length?L:['whats']};
+function enviaCobranca(f){
+  if(marca(f.texto,!f.texto.value.trim()))return f.texto.focus();
+  const nome=f.dataset.nome,chs=f.dataset.chs.split(' '),canais=canaisDe(f);registra(nome,chs,canais);pinta();
+  if(!canais.includes('whats')){folha.close();return torra(`Aviso de exemplo para ${primeiro(nome)}: ${junta(canais.map(c=>CANAIS[c][2]))}`)}
+  papo(nome,chs,f.texto.value.trim());
+}
+function cobrarTodos(){
+  const G=porPessoa();if(!G.length)return;if(G.length===1)return cobrar(G[0].nome);
+  abre('Cobrar todos',`<form id="f-todos" novalidate><p class="apoio">Uma mensagem para cada pessoa, com o que falta dela.</p>
+    <ul class="fila escolhe">${G.map(g=>`<li><label><input type="checkbox" name="quem" value="${esc(g.nome)}" checked><span><b>${esc(g.nome)}</b><span>${g.cobrar.length} ${plural(g.cobrar.length,'item','itens')}</span></span></label><details><summary>Ver a mensagem</summary><p class="texto-msg">${esc(textoCobranca(g.nome,g.cobrar))}</p></details></li>`).join('')}</ul>
+    ${camposCanais}<div class="acoes"><button class="bt forte" type="submit">Enviar para ${G.length} pessoas</button></div><p class="menor apoio">Envio de exemplo: nenhuma mensagem sai daqui.</p></form>`);
+}
+function contaTodos(f){const n=$$('[name=quem]:checked',f).length,b=$('[type=submit]',f);b.disabled=!n;b.textContent=n?`Enviar para ${n} ${plural(n,'pessoa','pessoas')}`:'Escolha quem cobrar'}
+function enviaTodos(f){
+  const nomes=$$('[name=quem]:checked',f).map(e=>e.value),G=porPessoa().filter(g=>nomes.includes(g.nome)),antes=structuredClone(S),canais=canaisDe(f);
+  G.forEach(g=>registra(g.nome,g.cobrar.map(z=>z.ch),canais));folha.close();torra(`Cobrança de exemplo enviada para ${junta(G.map(g=>primeiro(g.nome)))}`,antes);
+}
+
+/* ---------- resumo da dona ---------- */
+const QUANDO_RESUMO={segunda:'Toda segunda, 7h',dia:'Todo dia, 7h',nao:'Não mandar'};
+function textoResumo(){
+  const T=prazos(),tarde=z=>z.dias<0||(z.tipo==='pessoa'&&!z.x),L=[`Resumo de ${br(iso(HOJE))}`];
+  for(const[k,v]of Object.entries(POSTOS)){const A=T.filter(z=>z.posto===k&&tarde(z));L.push('',`*${v}*`,A.length?`${A.length} fora do prazo. O mais antigo: ${A[0].titulo}, ${atraso(A[0])}.`:'Nada fora do prazo.');
+    for(const m of S.metas.filter(m=>m.posto===k&&!acabou(m)))L.push(`${m.nome}: ${deQtd(total(m),m)}. ${ritmo(m).t}.`)}
+  const P=T.filter(z=>z.tipo!=='meta'&&z.dias>=0&&z.dias<=30),v=P.reduce((s,z)=>s+(z.valor||0),0),Q=pedidosAbertos().length,C=S.chegadas.length;
+  L.push('','*Próximos 30 dias*',`${P.length} ${plural(P.length,'prazo','prazos')}${v?`, ${dinheiro(v)} previstos`:''}.`);
+  if(Q||C)L.push('','*Esperando você*',junta([Q&&`${Q} ${plural(Q,'pedido de prazo','pedidos de prazo')}`,C&&`${C} ${plural(C,'documento para conferir','documentos para conferir')}`].filter(Boolean))+'.');
+  return L.join('\n');
+}
+function verResumo(){
+  const guardadoPosto=posto;posto='';const t=textoResumo();posto=guardadoPosto;
+  abre('Resumo da semana',`<p class="apoio">${S.resumo==='nao'?'O envio automático está desligado.':`${primeiro(DONA)} recebe este texto pelo WhatsApp ${S.resumo==='dia'?'todo dia':'toda segunda'}, às 7h.`} Mude em Cobrança, Regras.</p>
+    <div class="mensagem texto-msg">${esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>')}</div>
+    <div class="acoes"><a class="bt forte" href="${linkZap(t,DONA)}" target="_blank" rel="noopener">${ic('message-circle')}Abrir no meu WhatsApp</a><button class="bt" data-a="copiar-resumo">${ic('copy')}Copiar texto</button></div>`);
+  folha.dataset.texto=t;
+}
+
 /* ---------- folha lateral ---------- */
-const folha=$('#folha');let aberta=null,gatilho=null;
+const folha=$('#folha');let aberta=null,gatilho=null,mexeu=false;
 function abre(titulo,html){
+  mexeu=false;
   folha.innerHTML=`<div class="folha-topo"><h2 id="folha-titulo" tabindex="-1">${titulo}</h2><button class="fechar" data-a="fechar" aria-label="Fechar">${ic('x')}</button></div><div class="folha-corpo">${html}</div>`;
   if(!folha.open)folha.showModal();$('#folha-titulo').focus({preventScroll:true});$('.folha-corpo',folha).scrollTop=0;
 }
 const caixa=(tipo,i,t)=>`<div class="caixa ${tipo}" ${tipo==='erro'?'role="alert"':''}>${ic(i)}<div>${t}</div></div>`;
 const acha=ch=>prazos().find(z=>z.ch===ch);
 
+/* ---------- adicionar ---------- */
+const NOVOS=[['enviar','upload','Documento','Foto ou PDF. A validade é lida do arquivo.'],['novo-prazo','calendar-plus','Prazo','Conta, contrato, manutenção ou qualquer data.'],
+  ['colar','clipboard-list','Vários prazos de uma vez','Cole a lista do caderno ou da planilha.'],['nova-meta','target','Meta','Um número para acompanhar e cobrar toda semana.'],['nova-pessoa','user-plus','Funcionário','Exames e treinamentos entram sozinhos.']];
+function mais(){abre('Adicionar',`<ul class="escolhas">${NOVOS.map(([a,i,t,s])=>`<li><button data-a="${a}">${ic(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chevron-right')}</button></li>`).join('')}</ul>`)}
+
+/* ---------- prazo ---------- */
+const FEITO={tarefa:['upload','Mandar comprovante'],prazo:['check','Marcar como feito'],pedir:['check','Já pedi a renovação'],doc:['upload','Enviar documento novo'],pessoa:['upload','Enviar documento novo']};
 function verPrazo(ch){
-  const z=acha(ch);if(!z)return;const A=avisosDados(z),t=z.dias<0;
-  const cor=t?'erro':z.dias<=30?'perto':'';
-  abre(esc(z.titulo),`${caixa(cor==='erro'?'erro':cor,t?'triangle-alert':'clock',z.tipo==='pessoa'&&!z.x?'Ainda falta enviar.':t?`Passou do prazo há ${-z.dias} ${plural(-z.dias,'dia','dias')}.`:z.dias===0?'O prazo é hoje.':`Faltam ${z.dias} ${plural(z.dias,'dia','dias')}.`)}
-  <dl class="fatos"><dt>Prazo</dt><dd>${br(z.data)}</dd><dt>Motivo</dt><dd>${esc(z.sub)}</dd><dt>Posto</dt><dd>${POSTOS[z.posto]}</dd><dt>Responsável</dt><dd>${RESP[z.posto]}</dd></dl>
-  <div class="acoes"><button class="bt forte" data-a="resolver" data-ch="${ch}">${ic('upload')}${z.tipo==='tarefa'?'Mandar comprovante':z.pedir?'Já pedi a renovação':'Enviar documento novo'}</button><button class="bt" data-a="cobrar" data-ch="${ch}">${ic('bell')}Cobrar agora</button></div>
-  ${z.x||z.tarefa&&doc(z.tarefa.doc)?`<div><button class="bt nu" data-a="doc" data-id="${z.x?z.x.id:z.tarefa.doc}">${ic('file-text')}${z.x?'Ver o documento atual':'Ver o laudo que apontou'}</button></div>`:''}
-  <section><h3>Avisos já feitos</h3>${A.length?`<ul class="log">${A.slice(0,6).map(a=>`<li>${ic('bell')}<div>${a.agora?'Agora há pouco':br(a.em)}, para ${esc(a.quem)}<p class="menor apoio">Por ${junta(a.canais.map(c=>CANAIS[c][2]))}</p></div></li>`).join('')}</ul>${A.length>6?`<p class="menor apoio">E mais ${A.length-6} antes desses.</p>`:''}`:'<p class="apoio">Nenhum ainda.</p>'}<p class="menor apoio" style="margin-top:8px">${proximo(z)}.</p></section>`);
+  const z=acha(ch);if(!z)return;if(z.m)return verMeta(z.m.id);
+  const A=avisosDados(z),t=z.dias<0,c=combinado(z),L=z.livre,cor=t?'erro':z.dias<=30?'perto':'',[icone,rotulo]=FEITO[z.pedir?'pedir':z.tipo],liga=z.x?z.x.id:z.tarefa&&doc(z.tarefa.doc)?z.tarefa.doc:'';
+  const de=L?.pessoa&&pessoa(L.pessoa)||z.p;
+  abre(esc(z.titulo),`${caixa(cor,t?'triangle-alert':'clock',z.tipo==='pessoa'&&!z.x?'Ainda falta enviar.':t?`Passou do prazo há ${-z.dias} ${plural(-z.dias,'dia','dias')}.`:z.dias===0?'O prazo é hoje.':`Faltam ${z.dias} ${plural(z.dias,'dia','dias')}.`)}
+  ${c?caixa('','calendar-days',`${esc(primeiro(c.quem))} combinou resolver até ${br(c.ate)}. A cobrança espera até lá.`):''}
+  <dl class="fatos"><dt>Prazo</dt><dd>${br(z.data)}</dd>${z.valor?`<dt>Valor</dt><dd>${dinheiro(z.valor)}</dd>`:''}${L?`<dt>Repete</dt><dd>${REPETE[L.repete]}</dd>`:`<dt>Motivo</dt><dd>${esc(z.sub)}</dd>`}<dt>Posto</dt><dd>${lugar(z.posto)}</dd><dt>Responsável</dt><dd>${esc(z.resp)}</dd></dl>
+  <div class="acoes"><button class="bt forte" data-a="resolver" data-ch="${ch}">${ic(icone)}${rotulo}</button><button class="bt" data-a="cobrar" data-ch="${ch}">${ic('message-circle')}Cobrar ${esc(primeiro(z.resp))}</button></div>
+  ${liga||L||de?`<div class="acoes juntas">${liga?`<button class="bt nu" data-a="doc" data-id="${liga}">${ic('file-text')}${z.x?'Ver o documento atual':'Ver o laudo que apontou'}</button>`:''}${de?`<button class="bt nu" data-a="pessoa" data-id="${de.id}">${ic('users')}Ver a ficha de ${esc(primeiro(de.nome))}</button>`:''}${L?`<button class="bt nu" data-a="mudar-prazo" data-id="${L.id}">${ic('pencil')}Mudar</button><button class="bt nu" data-a="apagar-prazo" data-id="${L.id}">${ic('x')}Apagar</button>`:''}</div>`:''}
+  <section><h3>Avisos já feitos</h3>${A.length?`<ul class="log">${A.slice(0,6).map(a=>`<li>${ic('bell')}<div>${quandoAviso(a)}, para ${esc(a.quem)}<p class="menor apoio">Por ${junta(a.canais.map(c=>CANAIS[c][2]))}</p></div></li>`).join('')}</ul>${A.length>6?`<p class="menor apoio">E mais ${A.length-6} antes desses.</p>`:''}`:'<p class="apoio">Nenhum ainda.</p>'}<p class="menor apoio" style="margin-top:8px">${proximo(z)}.</p></section>`);
 }
 function verDoc(i){
   const x=doc(i);if(!x)return;const V=versoes(x.tipo,x.posto,x.pessoa||'').reverse(),n=falta(x.ate),ligadas=S.feitas.filter(f=>f.doc===i),abertas=S.tarefas.filter(t=>t.doc===i);
@@ -663,24 +1232,56 @@ function verDoc(i){
   ${x.url&&x.img?`<img class="previa" src="${x.url}" alt="Arquivo enviado: ${esc(x.arquivo)}">`:''}
   <div class="acoes">${x.url?`<a class="bt forte" href="${x.url}" target="_blank" rel="noopener">${ic('file-text')}Abrir arquivo</a>`:''}<button class="bt ${x.url?'':'forte'}" data-a="enviar" data-tipo="${x.tipo}" data-posto="${x.posto}" data-pessoa="${x.pessoa||''}">${ic('upload')}Enviar versão nova</button><button class="bt" data-a="copiar" data-id="${i}">${ic('copy')}Copiar dados</button></div>
   ${x.url?'':'<p class="menor apoio">Documento de exemplo, sem arquivo. Os que você enviar abrem aqui.</p>'}
-  ${abertas.length||ligadas.length?`<section><h3>Consertos que este laudo pediu</h3><ul class="log">${abertas.map(t=>`<li>${ic('clock')}<div><button class="titulo" style="font-size:17px;padding:0" data-a="ver" data-ch="t:${t.id}">${esc(t.titulo)}</button><p class="menor apoio">Aberto, prazo ${br(t.prazo)}</p></div></li>`).join('')}${ligadas.map(f=>`<li>${ic('check')}<div>${esc(f.titulo)}<p class="menor apoio">Resolvido em ${br(f.em)}. ${esc(f.nota||f.arquivo)}</p></div></li>`).join('')}</ul></section>`:''}
-  <section><h3>Histórico</h3><ul class="log">${V.map(v=>`<li>${ic(v===x?'check':'file-text')}<div>${v===x?`<b>${br(v.de)} a ${br(v.ate)}</b>`:`<button class="titulo" style="font-size:17px;padding:0;font-weight:600" data-a="doc" data-id="${v.id}">${br(v.de)} a ${br(v.ate)}</button>`}<p class="menor apoio">${v.numero?'Nº '+esc(v.numero):VIA[v.via][1][0].toUpperCase()+VIA[v.via][1].slice(1)}${v===x?', aberto agora':''}</p></div></li>`).join('')}</ul></section>`);
+  ${abertas.length||ligadas.length?`<section><h3>Consertos que este laudo pediu</h3><ul class="log">${abertas.map(t=>`<li>${ic('clock')}<div><button class="titulo" data-a="ver" data-ch="t:${t.id}">${esc(t.titulo)}</button><p class="menor apoio">Aberto, prazo ${br(t.prazo)}</p></div></li>`).join('')}${ligadas.map(f=>`<li>${ic('check')}<div>${esc(f.titulo)}<p class="menor apoio">Resolvido em ${br(f.em)}. ${esc(f.nota||f.arquivo)}</p></div></li>`).join('')}</ul></section>`:''}
+  <section><h3>Histórico</h3><ul class="log">${V.map(v=>`<li>${ic(v===x?'check':'file-text')}<div>${v===x?`<b>${br(v.de)} a ${br(v.ate)}</b>`:`<button class="titulo" data-a="doc" data-id="${v.id}">${br(v.de)} a ${br(v.ate)}</button>`}<p class="menor apoio">${v.numero?'Nº '+esc(v.numero):VIA[v.via][1][0].toUpperCase()+VIA[v.via][1].slice(1)}${v===x?', aberto agora':''}</p></div></li>`).join('')}</ul></section>`);
 }
+
+/* ---------- funcionário ---------- */
+const prazosDe=i=>S.prazos.filter(p=>p.pessoa===i).map(p=>acha('z:'+p.id)).filter(Boolean);
 function verPessoa(i){
   const p=pessoa(i);if(!p)return;
+  const M=S.metas.filter(m=>m.resp===p.nome),C=prazos().filter(z=>z.resp===p.nome&&ehPendente(z)),F=prazosDe(i);
   abre(esc(p.nome),`<dl class="fatos"><dt>Função</dt><dd>${esc(p.funcao)}</dd><dt>Posto</dt><dd>${POSTOS[p.posto]}</dd><dt>Admissão</dt><dd>${br(p.adm)}</dd><dt>Benzeno</dt><dd>${FUNCOES[p.funcao]?'Trabalha exposto':'Não trabalha exposto'}</dd></dl>
+  <label class="campo"><span>WhatsApp, com DDD</span><input type="tel" inputmode="tel" autocomplete="off" data-zap="${esc(p.nome)}" value="${esc(S.zap[p.nome]||'')}" placeholder="11 90000-0000"></label>
+  ${C.length?`<section><h3>Em aberto com ${esc(primeiro(p.nome))}</h3><ul class="log">${C.map(z=>`<li>${ic(z.dias<0?'triangle-alert':'clock')}<div><button class="titulo" data-a="ver" data-ch="${z.ch}">${esc(z.titulo)}</button><p class="menor apoio">${esc(z.sub)}</p></div></li>`).join('')}</ul><div class="acoes" style="margin-top:12px"><button class="bt" data-a="cobrar" data-nome="${esc(p.nome)}">${ic('message-circle')}Cobrar pelo WhatsApp</button></div></section>`:''}
+  <section><h3>Férias e contrato</h3>${F.length?`<ul class="log">${F.map(z=>`<li>${ic('calendar-days')}<div><button class="titulo" data-a="ver" data-ch="${z.ch}">${esc(z.titulo)}</button><p class="menor apoio">${esc(z.sub)}</p></div></li>`).join('')}</ul>`:`<p class="apoio">Nenhum prazo marcado.</p>`}<div class="acoes" style="margin-top:8px"><button class="bt" data-a="prazo-pessoa" data-id="${p.id}">${ic('calendar-plus')}Marcar férias ou contrato</button></div></section>
+  ${M.length?`<section><h3>Metas</h3><ul class="log">${M.map(m=>`<li>${ic('target')}<div><button class="titulo" data-a="ver-meta" data-id="${m.id}">${esc(m.nome)}</button><p class="menor apoio">${ritmo(m).t}</p></div></li>`).join('')}</ul></section>`:''}
   ${exige(p).map(t=>{const V=versoes(t,p.posto,p.id).reverse(),x=V[0],n=x?falta(x.ate):-1;return`<section><h3>${TIPOS[t].nome}</h3><p class="${n<0?'sem':'apoio'}">${n<0?ic('triangle-alert'):''}${!x?'Falta enviar':n<0?`Venceu em ${br(x.ate)}`:`Vale até ${br(x.ate)}`}</p><div class="acoes" style="margin-top:4px"><button class="bt" data-a="enviar" data-tipo="${t}" data-posto="${p.posto}" data-pessoa="${p.id}">Enviar novo</button>${x?`<button class="bt nu" data-a="doc" data-id="${x.id}">Ver ${V.length>1?`histórico (${V.length})`:'documento'}</button>`:''}</div></section>`}).join('')}`);
 }
 function novaPessoa(){
   abre('Cadastrar funcionário',`<form id="f-pessoa" novalidate>
-  <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="off" required><span class="falta">Escreva o nome.</span></label>
+  <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="off" autocapitalize="words" enterkeyhint="next" required><span class="falta">Escreva o nome.</span></label>
   <label class="campo"><span>Função</span><select name="funcao">${Object.keys(FUNCOES).map(f=>`<option>${f}</option>`).join('')}</select></label>
   <div class="dupla"><label class="campo"><span>Admissão</span><input type="date" name="adm" value="${iso(HOJE)}" required><span class="falta">Informe a data.</span></label>
   <label class="campo"><span>Posto</span><select name="posto">${Object.entries(POSTOS).map(([k,v])=>`<option value="${k}" ${k===posto?'selected':''}>${v}</option>`).join('')}</select></label></div>
+  <label class="campo"><span>WhatsApp, com DDD (opcional)</span><input type="tel" inputmode="tel" name="zap" autocomplete="off" placeholder="11 90000-0000"></label>
+  <label class="escolhe"><input type="checkbox" name="exp" checked><span><b>Contrato de experiência de 90 dias</b><small>Dez dias antes do fim, a cobrança pede a decisão de efetivar ou não.</small></span></label>
   <div id="gera"></div><div class="acoes"><button class="bt forte">Cadastrar</button></div></form>`);
   mostraGerados();$('[name=nome]',folha).focus();
 }
+function guardaPessoa(f){
+  const r=[[f.nome,!f.nome.value.trim()],[f.adm,!f.adm.value]].filter(([x,y])=>marca(x,y));if(r.length)return r[0][0].focus();
+  const antes=structuredClone(S),p={id:id(),nome:f.nome.value.trim(),funcao:f.funcao.value,posto:f.posto.value,adm:f.adm.value},decide=soma(p.adm,80);S.pessoas.push(p);
+  if(f.zap.value.trim())S.zap[p.nome]=f.zap.value.trim();
+  if(f.exp.checked&&falta(decide)>=0)S.prazos.push({id:id(),criado:iso(HOJE),titulo:'Decidir a efetivação de '+p.nome,posto:p.posto,data:decide,repete:'',resp:RESP[p.posto],valor:0,pessoa:p.id});
+  pinta();verPessoa(p.id);torra('Funcionário cadastrado',antes);
+}
 function mostraGerados(){const f=$('#f-pessoa');if(!f)return;const L=exige({funcao:f.funcao.value});$('#gera').innerHTML=caixa('','list-checks',`${L.length>1?`${L.length} controles entram sozinhos`:'1 controle entra sozinho'} para esta função: ${junta(L.map(t=>TIPOS[t].nome))}.`)}
+
+/* ---------- pasta da fiscalização ---------- */
+const naPasta=po=>DA_EMPRESA.map(t=>[t,atual(t,po)]);
+const textoPasta=po=>`*${POSTOS[po]}*, documentos em ${br(iso(HOJE))}\n`+naPasta(po).map(([t,x])=>`${TIPOS[t].nome}${x?.numero?', nº '+x.numero:''}: ${!x?'falta':falta(x.ate)<0?'VENCIDO em '+br(x.ate):'vale até '+br(x.ate)}`).join('\n');
+function pasta(){
+  const P=Object.keys(POSTOS).filter(k=>!posto||k===posto);
+  abre('Pasta da fiscalização',`<p class="apoio">O fiscal chegou? Tudo o que o posto precisa mostrar, na mesma tela.</p>
+  ${P.map(po=>{const L=naPasta(po),ruins=L.filter(([,x])=>!x||falta(x.ate)<0).length;return`<section><h3>${POSTOS[po]}</h3><p class="${ruins?'sem':'apoio'}">${ruins?ic('triangle-alert')+(ruins===1?'1 documento fora da validade':`${ruins} documentos fora da validade`):'Tudo na validade'}</p>
+  <ul class="log">${L.map(([t,x])=>{const n=x?falta(x.ate):-1;return`<li class="${n<0?'ruim':''}">${ic(n<0?'triangle-alert':'check')}<div>${x?`<button class="titulo" data-a="doc" data-id="${x.id}">${TIPOS[t].nome}</button>`:`<b>${TIPOS[t].nome}</b>`}<p class="menor apoio">${!x?'Falta enviar':`${x.numero?'Nº '+esc(x.numero)+'. ':''}${n<0?'Venceu':'Vale até'} ${n<0?'em ':''}${br(x.ate)}`}</p></div></li>`}).join('')}</ul>
+  <div class="acoes" style="margin-top:12px"><button class="bt" data-a="mandar-pasta" data-p="${po}">${ic('share-2')}Mandar a lista</button></div></section>`}).join('')}`);
+}
+async function manda(texto,ok){
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:texto})}catch(e){if(e.name!=='AbortError')copia(texto,ok)}return}
+  copia(texto,ok);
+}
 
 /* ---------- enviar documento ---------- */
 let pre={};
@@ -692,7 +1293,7 @@ function enviar(o={},aba='site'){
     site:()=>`${alvo?`<p>Vai para: <b>${esc(alvo)}</b></p>`:''}<label class="solta" id="solta">${ic('camera')}<b>Escolher arquivo ou tirar foto</b><span class="apoio menor">PDF ou foto, até 20 MB. No computador dá para arrastar.</span><input class="so-leitor" type="file" id="arquivo" accept="application/pdf,image/*"></label><div id="erro-arq"></div>
       <div class="exemplos"><p class="menor apoio">Sem arquivo à mão? Use um de exemplo:</p>
       <button class="bt" data-a="exemplo" data-e="bom">${ic('file-text')}${o.tipo?'Documento legível':'alvara_sanitario.pdf'}</button><button class="bt" data-a="exemplo" data-e="ruim">${ic('image-off')}Foto tremida, que não dá para ler</button>${o.tipo?'':`<button class="bt" data-a="exemplo" data-e="laudo">${ic('file-text')}laudo_estanqueidade_rodovia.pdf, com conserto a fazer</button>`}</div>`,
-    whats:()=>`<p>O gerente manda a foto para o número do posto, como manda para qualquer contato. Sem aplicativo novo e sem senha.</p><p class="menor apoio">Simulação da conversa. Toque nas opções.</p><div class="conversa" id="conversa" aria-live="polite"></div><div class="respostas" id="respostas"></div>`,
+    whats:()=>`<p>O gerente manda a foto para o número do posto, como manda para qualquer contato. Sem aplicativo novo e sem senha.</p><p class="menor apoio">Simulação da conversa. Toque nas opções.</p><div class="conversa" id="conversa" tabindex="0" aria-live="polite"></div><div class="respostas" id="respostas"></div>`,
     email:()=>`<p>Encaminhe o e-mail do contador, da clínica ou do laboratório. O anexo entra na lista para conferir.</p><div class="caixa">${ic('mail')}<div><b class="quebra">jatoba@documentos.exemplo</b></div></div><div class="acoes"><button class="bt" data-a="copiar-email">${ic('copy')}Copiar endereço</button></div>
       <section><h3>Chegou por e-mail</h3>${S.chegadas.filter(q=>q.via==='email').map(q=>`<div class="chegou" style="padding-inline:0">${ic('paperclip')}<div><b class="quebra">${esc(q.arquivo)}</b><p class="menor apoio">De ${esc(q.de)}</p></div><button class="bt" data-a="conferir" data-id="${q.id}">Conferir</button></div>`).join('')||'<p class="apoio">Nada esperando conferência.</p>'}</section>`
   }[aba]();
@@ -751,6 +1352,7 @@ function guarda(x,ach=[],chegada,quieto){
   S.docs.push(x);ach.forEach(([t,p])=>S.tarefas.push({id:id(),titulo:t,doc:x.id,posto:x.posto,prazo:p}));
   if(chegada)S.chegadas=S.chegadas.filter(q=>q.id!==chegada);
   const ainda=new Set(prazos().filter(z=>z.dias<0).map(z=>z.ch.startsWith('d:')?z.x.tipo+z.posto:z.ch)),fechou=[...abertasAntes].filter(([k])=>!ainda.has(k)).map(([,t])=>t);
+  fechou.forEach(t=>S.feitas.unshift({titulo:t,posto:x.posto,resp:RESP[x.posto],em:iso(HOJE),nota:'Documento novo guardado',arquivo:x.arquivo||'',guardado:x.id}));
   pinta();torra('Documento guardado',antes);
   if(quieto)return fechou;
   const T=TIPOS[x.tipo],base=T.antec?soma(x.ate,-T.antec):x.ate,prox=[60,30,7,0].map(k=>soma(base,-k)).find(s=>falta(s)>0);
@@ -762,30 +1364,30 @@ function guarda(x,ach=[],chegada,quieto){
   <div class="acoes"><button class="bt forte" data-a="fechar">Pronto</button><button class="bt" data-a="doc" data-id="${x.id}">Ver documento</button><button class="bt nu" data-a="enviar">Enviar outro</button></div></div>`);
 }
 function resolver(ch){
-  const z=acha(ch);if(!z)return;
-  if(z.tipo!=='tarefa'&&!z.pedir)return enviar({tipo:z.tipo==='pessoa'?z.t:z.x.tipo,posto:z.posto,pessoa:z.p?.id||''});
+  const z=acha(ch);if(!z)return;if(z.m)return informar(z.m.id);const livre=z.tipo==='prazo';
+  if(z.tipo!=='tarefa'&&!livre&&!z.pedir)return enviar({tipo:z.tipo==='pessoa'?z.t:z.x.tipo,posto:z.posto,pessoa:z.p?.id||''});
   aberta='resolver';
-  abre(z.pedir?'Renovação pedida':'Resolver pendência',`<p><b>${esc(z.titulo)}</b><br><span class="apoio">${POSTOS[z.posto]}</span></p>
-  <form id="f-resolve" data-ch="${ch}" novalidate><label class="campo"><span>${z.pedir?'Protocolo do pedido':'Foto do conserto ou nota fiscal'}</span><input type="file" name="arq" accept="application/pdf,image/*"></label>
+  abre(z.pedir?'Renovação pedida':livre?'Marcar como feito':'Resolver pendência',`<p><b>${esc(z.titulo)}</b><br><span class="apoio">${lugar(z.posto)}${livre&&z.livre.repete?`. Repete ${REPETE[z.livre.repete].toLowerCase()}`:''}</span></p>
+  <form id="f-resolve" data-ch="${ch}" novalidate><label class="campo"><span>${z.pedir?'Protocolo do pedido':livre?'Comprovante, foto ou nota fiscal':'Foto do conserto ou nota fiscal'}</span><input type="file" name="arq" accept="application/pdf,image/*"></label>
   <label class="campo"><span>${z.pedir?'Número do protocolo':'Sem comprovante? Escreva o que foi feito'}</span><textarea name="nota"></textarea><span class="falta">Anexe um arquivo ou escreva o que foi feito. Sem isso a cobrança continua.</span></label>
-  <div class="acoes"><button class="bt forte">${z.pedir?'Registrar pedido':'Marcar como resolvida'}</button></div></form>`);
+  <div class="acoes"><button class="bt forte">${z.pedir?'Registrar pedido':livre?'Marcar como feito':'Marcar como resolvida'}</button></div></form>`);
 }
 function fechaResolve(f){
   const z=acha(f.dataset.ch),arq=f.arq.files[0],nota=f.nota.value.trim();
   if(marca(f.nota,!arq&&!nota)){f.nota.focus();return}
-  const antes=structuredClone(S);
-  if(z.pedir)doc(z.x.id).protocolo={em:iso(HOJE),nota:nota||arq.name};
-  else{S.tarefas=S.tarefas.filter(t=>t.id!==z.tarefa.id);S.feitas.push({titulo:z.titulo,doc:z.tarefa.doc,em:iso(HOJE),nota,arquivo:arq?.name||''})}
-  folha.close();pinta();torra(z.pedir?'Pedido registrado':'Resolvida. A cobrança parou',antes);
+  const antes=structuredClone(S);let volta='';
+  if(z.pedir){doc(z.x.id).protocolo={em:iso(HOJE),nota:nota||arq.name};solta(z.ch)}else volta=conclui(z,nota,arq?.name);
+  folha.close();torra(z.pedir?'Pedido registrado':volta?`Feito. O próximo ficou para ${br(volta)}`:z.livre?'Feito. A cobrança parou':'Resolvida. A cobrança parou',antes);
 }
 
 /* ---------- conversa simulada do WhatsApp ---------- */
 let guardado=null;
 function fala(t,minha){const c=$('#conversa');if(!c)return;const p=document.createElement('div');p.className='fala'+(minha?' minha':'');p.innerHTML=t;c.append(p);c.scrollTop=c.scrollHeight}
 function opcoes(L){const r=$('#respostas');if(r)r.innerHTML=L.map(([k,t])=>`<button class="bt" data-a="falar" data-k="${k}">${t}</button>`).join('')}
-function responde(t,ops){opcoes([]);setTimeout(()=>{fala(t);opcoes(ops)},500)}
+function responde(t,ops,depois){opcoes([]);const c=$('#conversa');setTimeout(()=>{if(c!==$('#conversa'))return;fala(t);opcoes(ops);depois?.()},500)}
 const MENU=[['foto',`${ic('camera')}Mandar foto do alvará sanitário`],['pergunta','Perguntar até quando vale o AVCB']];
 function conversa(k){
+  if(k.startsWith('c:'))return conversaCobranca(k.slice(2));
   if(k==='inicio'){fala('Oi, Marlene. Mande a foto ou o PDF de um documento, ou pergunte por um que já está guardado.');opcoes(MENU)}
   if(k==='foto'){fala(`${ic('paperclip')} IMG-WA0012.jpg`,true);guardado={tipo:'sanitario',posto:'c',numero:'VS 1604/'+HOJE.getFullYear(),de:iso(d(-1)),ate:iso(d(364)),arquivo:'IMG-WA0012.jpg'};responde(`Recebi. É o <b>Alvará Sanitário</b> do Jatobá Centro, válido até <b>${br(guardado.ate)}</b>?`,[['sim','Sim, pode guardar'],['nao','Não, a data está errada']])}
   if(k==='sim'){fala('Sim, pode guardar',true);const f=guarda({...guardado,id:id(),via:'whats',por:'Marlene Aoki',em:iso(HOJE)},[],null,true);responde(`Guardado.${f.length?' Paro de cobrar esse alvará.':''} Volto a avisar em ${br(soma(guardado.ate,-60))}.`,[MENU[1]])}
@@ -793,6 +1395,49 @@ function conversa(k){
   if(k==='data'){guardado.ate=iso(d(340));fala(`Vale até ${br(guardado.ate)}`,true);responde(`Certo, <b>${br(guardado.ate)}</b>. Posso guardar?`,[['sim','Sim, pode guardar']])}
   if(k==='pergunta'){fala('Até quando vale o AVCB?',true);const x=atual('avcb','c');responde(`O AVCB do Jatobá Centro vale até <b>${br(x.ate)}</b>, nº ${esc(x.numero)}. Quer que eu mande o PDF?`,[['pdf','Quero'],MENU[0]])}
   if(k==='pdf'){fala('Quero',true);responde(`${ic('paperclip')} avcb_jatoba_centro.pdf`,[MENU[0]])}
+}
+
+/* ---------- a mesma conversa, do lado de quem é cobrado ---------- */
+let P=null;
+function papo(nome,chs,texto){
+  P={nome,chs,z:null};S.contato[nome]={estado:'visto',quando:'agora há pouco'};
+  abre(`Conversa com ${esc(primeiro(nome))}`,`<p class="menor apoio">Simulação. Toque nas opções para responder como ${esc(primeiro(nome))}: os dados do protótipo mudam junto.</p><div class="conversa" id="conversa" tabindex="0" aria-live="polite"></div><div class="respostas" id="respostas"></div>`);
+  fala(esc(texto).replace(/\n/g,'<br>'));opcoes(itensDoPapo());
+}
+const restam=()=>{const T=prazos();return P.chs.map(ch=>T.find(z=>z.ch===ch)).filter(z=>z&&ehPendente(z)&&!combinado(z)&&!S.pedidos.some(q=>q.ch===z.ch))};
+const itensDoPapo=()=>restam().map(z=>['c:item:'+z.ch,`${ic(z.tipo==='meta'?'target':'camera')}${z.tipo==='meta'?'Informar ':'Responder sobre '}${esc(z.curto||z.titulo)}`]);
+const fimDoPapo=()=>{const L=itensDoPapo();return L.length?L:[['c:fim','Fechar conversa']]};
+function falou(t){fala(t,true);S.contato[P.nome]={estado:'respondeu',quando:'agora há pouco'}}
+function conversaCobranca(k){
+  if(k==='fim')return folha.close();
+  if(k.startsWith('item:')){
+    const z=P.z=acha(k.slice(5));if(!z)return;
+    if(z.tipo==='meta'){falou(`Vou mandar o número de ${esc(z.m.nome)}`);return responde(esc(perguntaMeta(z.m)),[],()=>{$('#respostas').innerHTML=`<form id="f-papo" novalidate><label class="campo"><span>Número</span><input name="v" inputmode="decimal" autocomplete="off" enterkeyhint="send"><span class="falta">Escreva só o número.</span></label><button class="bt forte">Mandar</button></form>`;$('#f-papo input').focus()})}
+    falou(`Sobre: ${esc(z.titulo)}`);
+    return responde('Pode mandar a foto ou me dizer até quando resolve.',[['c:foto',`${ic('camera')}Mandar a foto`],['c:prazo',`${ic('calendar-plus')}Pedir mais prazo`],['c:semfoto','Dizer que já fez, sem foto']]);
+  }
+  const z=P.z;
+  if(k==='semfoto'){falou('Já fiz');return responde('Boa. Para eu parar de cobrar, preciso da foto, da nota ou do PDF.',[['c:foto',`${ic('camera')}Mandar a foto`],['c:prazo',`${ic('calendar-plus')}Pedir mais prazo`]])}
+  if(k==='prazo'){falou('Preciso de mais prazo');return responde('Até quando?',[3,7,15].map(n=>['c:ate:'+iso(d(n)),`${br(iso(d(n)))}`]))}
+  if(k.startsWith('ate:')){
+    const ate=k.slice(4);falou(`Até ${br(ate)}`);S.pedidos=S.pedidos.filter(q=>q.ch!==z.ch);S.pedidos.push({id:id(),ch:z.ch,quem:P.nome,ate,motivo:'Pediu pelo WhatsApp.',em:iso(HOJE)});pinta();
+    return responde(`Anotei e mandei para ${primeiro(DONA)} aprovar. Assim que tiver resposta, eu aviso.`,fimDoPapo());
+  }
+  if(k==='foto'){
+    falou(`${ic('paperclip')} IMG-WA0031.jpg`);
+    if(z.tipo==='tarefa'||z.tipo==='prazo'){const prox=conclui(z,'Foto pelo WhatsApp','IMG-WA0031.jpg');pinta();return responde(`Recebi e guardei. Parei de cobrar este.${prox?` O próximo ficou para ${br(prox)}.`:''}`,fimDoPapo())}
+    if(z.pedir){doc(z.x.id).protocolo={em:iso(HOJE),nota:'Protocolo pelo WhatsApp'};pinta();return responde('Recebi o protocolo. Parei de cobrar este.',fimDoPapo())}
+    const t=z.tipo==='pessoa'?z.t:z.x.tipo,n=z.p?CICLO(t,z.p):t==='lo'?1825:t==='avcb'?1095:365;
+    P.novo={tipo:t,posto:z.posto,pessoa:z.p?.id,numero:'',de:iso(d(-1)),ate:iso(d(n-1)),arquivo:'IMG-WA0031.jpg'};
+    return responde(`Li assim: <b>${esc(z.titulo)}</b>, válido até <b>${br(P.novo.ate)}</b>. Está certo?`,[['c:certo','Está certo'],['c:foto2','Não, vou mandar outra']]);
+  }
+  if(k==='foto2'){falou('Não, vou mandar outra');return responde('Sem problema. Mande quando puder.',[['c:foto',`${ic('camera')}Mandar outra foto`]])}
+  if(k==='certo'){falou('Está certo');guarda({...P.novo,id:id(),via:'whats',por:P.nome,em:iso(HOJE)},[],null,true);return responde(`Guardado. Volto a avisar em ${br(soma(P.novo.ate,-60))}.`,fimDoPapo())}
+}
+function numeroNoPapo(f){
+  const v=lerNum(f.v.value);if(marca(f.v,!(v>=0)))return f.v.focus();
+  const m=metaDe(P.z.m.id);falou(v.toLocaleString('pt-BR'));const t=anota(m,v,'whats');pinta();
+  responde(`Anotado: ${qtd(v,m.un)}. No total, ${deQtd(total(m),m)}. ${t}.`,fimDoPapo());
 }
 
 /* ---------- avisos rápidos ---------- */
@@ -804,40 +1449,63 @@ async function copia(t,ok){try{await navigator.clipboard.writeText(t);torra(ok)}
 const AC={
   enviar:e=>enviar({tipo:e.dataset.tipo,posto:e.dataset.posto,pessoa:e.dataset.pessoa}),
   trocar:()=>enviar(pre),aba:e=>enviar(pre,e.dataset.k),exemplo:e=>exemplo(e.dataset.e),fechar:()=>folha.close(),
+  mais,pasta,'mandar-pasta':e=>manda(textoPasta(e.dataset.p),'Lista copiada'),
+  'filtra-posto':e=>{posto=posto===e.dataset.p?'':e.dataset.p;pinta();$(`[data-a="filtra-posto"][data-p="${e.dataset.p}"]`)?.focus()},
+  resumo:verResumo,'copiar-resumo':()=>copia(folha.dataset.texto,'Resumo copiado'),
+  'novo-prazo':()=>formPrazo(),'mudar-prazo':e=>formPrazo(e.dataset.id),'apagar-prazo':e=>apagaPrazo(e.dataset.id),'prazo-pessoa':e=>prazoPessoa(e.dataset.id),
+  colar,'exemplo-lista':()=>{const t=$('[name=lista]',folha);t.value=EXEMPLO_LISTA();mexeu=true;previaLista();t.focus()},
+  filtro:e=>{filtro=e.dataset.k;pintaPrazos();$(`[data-a=filtro][data-k="${filtro}"]`)?.focus()},'copiar-prazos':()=>copia(listaPrazos().map(textoPrazo).join('\n'),'Lista copiada'),
+  'ver-meta':e=>verMeta(e.dataset.id),informar:e=>informar(e.dataset.id),'nova-meta':()=>formMeta(),'mudar-meta':e=>formMeta(e.dataset.id),'repetir-meta':e=>repeteMeta(e.dataset.id),'apagar-meta':e=>apagaMeta(e.dataset.id),
+  modelo:e=>{mexeu=true;usaModelo(e.dataset.k)},cob:e=>{cob=e.dataset.k;pinta();$(`#t-cobranca [data-k="${cob}"]`)?.focus()},
+  aceitar:e=>decide(e.dataset.id,true),manter:e=>decide(e.dataset.id,false),
+  'cobrar-todos':cobrarTodos,'abriu-zap':()=>{const f=$('#f-cobrar');registra(f.dataset.nome,f.dataset.chs.split(' '),['whats'],'agora há pouco, pelo seu WhatsApp');lembra()},
   ver:e=>verPrazo(e.dataset.ch),resolver:e=>resolver(e.dataset.ch),doc:e=>verDoc(e.dataset.id),pessoa:e=>verPessoa(e.dataset.id),'nova-pessoa':novaPessoa,
   conferir:e=>{const q=S.chegadas.find(q=>q.id===e.dataset.id);if(q){pre={};confere({...q.lido,arquivo:q.arquivo},'pronto',q)}},
-  cobrar:e=>{const z=acha(e.dataset.ch),k=marco(z.dias);S.extras.unshift({ch:z.ch,em:iso(HOJE),agora:true,quem:RESP[z.posto],canais:S.regras[k]});verPrazo(z.ch);torra(`Aviso de exemplo para ${RESP[z.posto].split(' ')[0]}: ${nomesCanais(k)||'só na tela'}`)},
+  cobrar:e=>{if(e.dataset.nome)return cobrar(e.dataset.nome);const z=acha(e.dataset.ch);if(z)cobrar(z.resp,[z.ch])},
   limpar:()=>{consulta='';$('#q').value='';pintaAchados();$('#q').focus()},sugerir:e=>{$('#q').value=e.dataset.q;procura(e.dataset.q)},
   hoje:()=>moveCursor(iso(HOJE)),modo:e=>{modo=e.dataset.m;$$('.modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));pintaColecao()},
-  previa:e=>{previa=e.dataset.c;pintaAvisos();$('#tab-'+previa).focus()},'testar-aviso':e=>testarAviso(acha(e.dataset.ch)),
+  previa:e=>{previa=e.dataset.c;pintaCobranca();$('#tab-'+previa)?.focus()},'testar-aviso':e=>testarAviso(acha(e.dataset.ch)),
   'mais-achado':()=>$('input',maisAchado()).focus(),'menos-achado':e=>e.closest('.achado').remove(),
   copiar:e=>{const x=doc(e.dataset.id);copia(`${nomeDoc(x)}, ${POSTOS[x.posto]}${x.numero?', nº '+x.numero:''}, de ${br(x.de)} a ${br(x.ate)}`,'Dados copiados')},
   'copiar-email':()=>copia('jatoba@documentos.exemplo','Endereço copiado'),
-  falar:e=>conversa(e.dataset.k),desfazer:()=>{if(desfaz){S=desfaz;desfaz=null;if(folha.open)folha.close();pinta();torra('Desfeito')}},
-  recomecar:()=>{S=semente();posto='';cursor=iso(HOJE);consulta='';if(folha.open)folha.close();pinta();torra('Dados de exemplo de volta')}
+  falar:e=>conversa(e.dataset.k),desfazer:()=>{if(desfaz){S=desfaz;desfaz=null;if(folha.open)folha.close();else pinta();torra('Desfeito')}},
+  recomecar:()=>{const antes=JSON.stringify(S,semArquivo)===ORIGEM?null:structuredClone(S);S=semente();posto=consulta=filtro='';cob='aberto';cursor=iso(HOJE);if(folha.open)folha.close();else pinta();torra('Dados de exemplo de volta',antes)}
 };
 function procura(q){consulta=q;const{a,b}=interpreta(q);if(a){const alvo=a===b?a:a.slice(0,4)===b.slice(0,4)&&a.slice(5,7)!==b.slice(5,7)?a.slice(0,4)+'-07-01':a;if(deIso(alvo)>=T0&&deIso(alvo)<=d(730))moveCursor(alvo)}pintaAchados()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){if(!folha.open)gatilho={...b.dataset};AC[b.dataset.a]?.(b);return}if(e.target===folha){const r=folha.getBoundingClientRect();if(e.clientX<r.left)folha.close()}});
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  if(f.id==='f-doc')guardaForm(f);if(f.id==='f-resolve')fechaResolve(f);
-  if(f.id==='f-pessoa'){const r=[[f.nome,!f.nome.value.trim()],[f.adm,!f.adm.value]].filter(([x,y])=>marca(x,y));if(r.length)return r[0][0].focus();
-    const antes=structuredClone(S),p={id:id(),nome:f.nome.value.trim(),funcao:f.funcao.value,posto:f.posto.value,adm:f.adm.value};S.pessoas.push(p);pinta();verPessoa(p.id);torra('Funcionário cadastrado',antes)}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')procura(t.value);if(t.id==='desliza')moveCursor(iso(new Date(+T0+t.value*DIA)));if(t.closest('.campo[data-erro]')&&t.value)marca(t,false)});
-document.addEventListener('change',e=>{const t=e.target;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){if(!folha.open)gatilho={...b.dataset};AC[b.dataset.a]?.(b);return}if(e.target===folha&&!mexeu){const r=folha.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top)folha.close()}});
+const ENVIOS={'f-doc':guardaForm,'f-resolve':fechaResolve,'f-pessoa':guardaPessoa,'f-prazo':guardaPrazo,'f-lista':guardaLista,'f-numero':guardaNumero,'f-meta':guardaMeta,'f-cobrar':enviaCobranca,'f-todos':enviaTodos,'f-papo':numeroNoPapo};
+/* o que muda enquanto a pessoa preenche */
+const AO_VIVO={'f-prazo':previaPrazo,'f-lista':previaLista,'f-numero':previaNumero,'f-meta':previaMeta,'f-cobrar':religaZap,'f-todos':contaTodos};
+function vivo(t){const f=t.closest?.('form');if(f&&folha.contains(f)&&f.id!=='f-papo')mexeu=true;if(f)AO_VIVO[f.id]?.(f)}
+document.addEventListener('submit',e=>{e.preventDefault();ENVIOS[e.target.id]?.(e.target);lembra()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.zap){S.zap[t.dataset.zap]=t.value;religaZap();lembra()}vivo(t);if(t.id==='q')procura(t.value);if(t.id==='desliza')moveCursor(iso(new Date(+T0+t.value*DIA)));if(t.closest('.campo[data-erro]')&&t.value)marca(t,false)});
+document.addEventListener('change',e=>{const t=e.target;vivo(t);if('resumo'in t.dataset)S.resumo=t.value;
   if(t.id==='posto'){posto=t.value;pinta()}
   if(t.id==='quando'&&t.value){if(deIso(t.value)>=T0&&deIso(t.value)<=d(730))moveCursor(t.value);else t.value=cursor}
   if(t.id==='arquivo')recebe(t.files[0]);if(t.name==='tipo')ajustaForm();if(t.name==='funcao')mostraGerados();
   if(t.dataset.regra){const r=S.regras[t.dataset.regra],c=t.dataset.canal;S.regras[t.dataset.regra]=Object.keys(CANAIS).filter(k=>k===c?t.checked:r.includes(k))}
-  if(t.dataset.quem)S.quem[t.dataset.quem].quando=t.value});
-document.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(t&&/^Arrow(Left|Right)$/.test(e.key)){const L=$$('[role=tab]',t.parentElement),n=L[(L.indexOf(t)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length],k=n.dataset.k;n.click();if(k)$(`[data-k="${k}"]`,folha)?.focus()}});
+  if(t.dataset.quem)S.quem[t.dataset.quem].quando=t.value;lembra()});
+document.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(t&&/^Arrow(Left|Right)$/.test(e.key)){const L=$$('[role=tab]',t.parentElement),n=L[(L.indexOf(t)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length],k=n.dataset.k;const casa=t.closest('#folha')?folha:document;n.click();if(k)$(`[role=tab][data-k="${k}"]`,casa)?.focus()}});
 const dica=$('#dica');
 function mostraDica(b){const x=doc(b.dataset.id);if(!x)return;dica.innerHTML=`<b>${br(x.de)} a ${br(x.ate)}</b>${esc(TIPOS[x.tipo].nome)}${x.numero?', nº '+esc(x.numero):''}`;dica.hidden=false;const r=b.getBoundingClientRect(),w=dica.offsetWidth;dica.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';dica.style.top=(r.top-dica.offsetHeight+4)+'px'}
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('.barra');b&&e.pointerType==='mouse'?mostraDica(b):dica.hidden=true});
 document.addEventListener('focusin',e=>{e.target.classList?.contains('barra')&&e.target.matches(':focus-visible')?mostraDica(e.target):dica.hidden=true});
 addEventListener('scroll',()=>dica.hidden=true,{passive:true});
-folha.addEventListener('close',()=>{aberta=null;rasc=null;pinta();const g=gatilho;gatilho=null;const v=g&&$$('[data-a="'+g.a+'"]').find(b=>Object.keys(g).every(k=>b.dataset[k]===g[k])&&b.offsetParent);(v||$('#principal')).focus({preventScroll:true})});
+folha.addEventListener('close',()=>{aberta=null;rasc=null;P=null;mexeu=false;folha.style.transform='';pinta();const g=gatilho;gatilho=null;const v=g&&$$('[data-a="'+g.a+'"]').find(b=>Object.keys(g).every(k=>b.dataset[k]===g[k])&&b.offsetParent);(v||$('#principal')).focus({preventScroll:true})});
+/* no celular a folha sobe de baixo: puxar o topo para baixo fecha */
+let puxa=null;
+folha.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||innerWidth>760||!e.target.closest('.folha-topo')||e.target.closest('button'))return;puxa={y:e.clientY,t:e.timeStamp};folha.setPointerCapture(e.pointerId);folha.classList.add('puxando')});
+folha.addEventListener('pointermove',e=>{if(puxa){const n=e.clientY-puxa.y;folha.style.transform=`translateY(${n<0?0:mexeu?n*.15:n}px)`}});
+for(const fim of['pointerup','pointercancel'])folha.addEventListener(fim,e=>{if(!puxa)return;const n=e.clientY-puxa.y,v=n/Math.max(1,e.timeStamp-puxa.t);puxa=null;folha.classList.remove('puxando');folha.style.transform='';if(fim==='pointerup'&&!mexeu&&n>24&&(n>120||v>.6))folha.close()});
 addEventListener('hashchange',()=>{if(folha.open)folha.close();pinta();scrollTo(0,0);$('#principal').focus({preventScroll:true})});
 pinta();
+/* no celular o botão de adicionar encolhe ao descer a página, para não cobrir o texto */
+let rolou=scrollY;
+addEventListener('scroll',()=>{const d=scrollY-rolou;if(Math.abs(d)<10)return;rolou=scrollY;$('#flutua').classList.toggle('curta',d>0&&scrollY>60)},{passive:true});
+/* instalado na tela de início: só no site publicado, porque o arquivo aberto do WhatsApp não tem de onde carregar isto */
+if(location.protocol==='https:'){
+  document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gestão">');
+}
 </script>
 </body>
 </html>
