@@ -2,7 +2,7 @@
 
 Uma plataforma para o dono e o gerente de posto de gasolina cuidarem de documentos, prazos, equipe, pendências, metas e gastos. Abre em https://prezids.github.io/produto-gestao-prototipo/
 
-Ela junta três dos nove layouts estudados: Registro é a base no computador, Um por vez é a abertura no celular do gerente e Relatório é o fechamento do dono.
+Cada área tem a sua aba: Início, Pendências, Cobrança, Prazos, Documentos, Equipe, Metas, Gastos, Rotina e Relatório. Dentro de Pendências e Documentos dá para trocar o jeito de ver a mesma lista (lista, uma por vez, quadro, calendário, desenho do posto, resumo, linha do tempo ou carteira) sem perder o filtro. O endereço guarda a aba e o jeito, por exemplo [`#/pendencias/quadro`](https://prezids.github.io/produto-gestao-prototipo/?como=dona#/pendencias/quadro).
 
 | Abrir como | Quem é | O que vê |
 |---|---|---|
@@ -18,7 +18,7 @@ Em [`mesclas/`](https://prezids.github.io/produto-gestao-prototipo/mesclas/) o R
 
 ## Estudos anteriores
 
-Os nove layouts estão em [`layouts/`](layouts/), e a primeira versão em [`anterior/`](anterior/).
+O visual anterior da plataforma, só com o Registro, está em [`registro/`](registro/). Os nove layouts estão em [`layouts/`](layouts/), e a primeira versão em [`anterior/`](anterior/).
 
 Todos os postos, pessoas, números e datas são inventados. Nenhuma mensagem é enviada de verdade, e recarregar a página volta ao começo.
 
