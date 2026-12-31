@@ -395,6 +395,100 @@ ul.escolhe .texto-msg{margin:0 0 10px 33px;padding:12px 14px 11px;border-radius:
 .de-verdade{border-top:1px solid var(--linha);padding-top:20px;display:grid;gap:12px;justify-items:start}
 .de-verdade .campo{width:100%}
 #f-cobrar textarea{min-height:170px;line-height:1.42}
+
+/* ---------- atalhos do Hoje ---------- */
+.atalhos{display:grid;grid-template-columns:1fr 1fr;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r)}
+.atalhos a{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;gap:0 14px;align-items:center;min-height:68px;padding:12px 16px 11px 20px;text-decoration:none;color:var(--tinta);line-height:1.3}
+.atalhos a+a{border-left:1px solid var(--linha)}
+.atalhos a:hover{background:#F8FAFC}
+.atalhos a:focus-visible{outline-offset:-3px}
+.atalhos svg{color:var(--placa)}
+.atalhos b,.atalhos span span{display:block}
+.atalhos b{font-weight:600}
+.atalhos span span{font-size:15px;color:var(--apoio)}
+.falta-fazer{color:var(--erro);font-weight:600}
+.atalhos .falta-fazer{color:var(--erro);font-weight:600}
+/* ---------- gastos e rotina ---------- */
+.gastos,.rotinas{display:grid;gap:34px}
+.gastos h2,.rotinas h2{margin-bottom:12px}
+.painel-g{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:18px 20px 16px;position:relative}
+.gastos .legenda{margin:0 0 12px}
+.gastos .legenda i,.trilho i{background:var(--placa)}
+.gastos .legenda i.vem,.trilho i.vem{background:var(--placa-clara);box-shadow:inset 0 0 0 1.5px var(--placa)}
+.barras{display:grid;gap:4px}
+.barras li,.barras button{display:grid;grid-template-columns:128px minmax(0,1fr) 92px;gap:0 14px;align-items:center;min-height:36px;width:100%}
+.barras.toca li{display:block}
+.barras button{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;background:none;border:0;padding:7px 10px 9px;margin:0 -10px;width:calc(100% + 20px);text-align:left;border-radius:var(--r);line-height:1.3}
+.barras button:hover{background:#F8FAFC}
+.barras button[aria-pressed=true]{background:var(--placa-clara)}
+.barras button .trilho{grid-row:2;grid-column:1/-1}
+.barras .nome small{display:block;font-size:14px;color:var(--apoio);line-height:1.1}
+.barras b{text-align:right;font-weight:600;white-space:nowrap}
+.barras b.nada{font-weight:400;color:var(--apoio)}
+.barras .parte{grid-column:2/-1;font-size:15px;line-height:1.35;color:var(--apoio);padding-bottom:6px}
+.barras .agora .nome{font-weight:600}.barras .agora .nome small{font-weight:400}
+.trilho{display:flex;gap:2px;height:16px;border-left:1px solid var(--linha-forte)}
+.trilho i{display:block;height:100%}
+.trilho i:last-child{border-radius:0 4px 4px 0}
+.barras button .trilho{height:10px}
+.painel-g>p.menor{margin-top:10px}
+.linha .em.valor{color:var(--tinta);font-variant-numeric:tabular-nums}
+.passou,.linha .oque>span.passou{color:var(--erro);font-weight:600}
+.mais-linhas{margin-top:10px}
+.titulo-lista{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-bottom:8px}
+.gastos .titulo-lista h2{margin:0}
+.titulo-lista>button{margin-block:-8px}
+.numero-folha{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+/* ---------- rotina ---------- */
+.rot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-right:16px}
+.rot+.rot{border-top:1px solid var(--linha)}
+.fila>.rot>.linha{border-top:0}
+.rot .linha{grid-template-columns:64px minmax(0,1fr);padding-right:12px}
+.rot .linha .data.tarde{color:var(--erro)}
+.pronta{width:44px;height:44px;display:grid;place-items:center;color:var(--placa)}
+.rotinas .painel-g{margin-top:12px;padding:14px 12px 10px 20px}
+.semana-rot{width:100%;border-collapse:collapse;line-height:1.25}
+.semana-rot caption{text-align:left;font-weight:600;padding-bottom:8px}
+.semana-rot th,.semana-rot td{padding:8px 2px;text-align:center;font-weight:400}
+.semana-rot thead th{font-size:14px;color:var(--apoio)}
+.semana-rot thead th b{display:block;font-size:16px;color:var(--tinta);font-weight:600}
+.semana-rot thead th.agora,.semana-rot thead th.agora b{color:var(--placa)}
+.semana-rot tbody th{text-align:left;padding-right:10px;font-size:16px}
+.semana-rot tbody tr{border-top:1px solid var(--linha)}
+.semana-rot td svg{width:20px;height:20px;margin:0 auto;display:block;color:var(--placa)}
+.semana-rot td.falta svg{color:var(--erro)}
+.semana-rot td.espera svg{color:var(--apoio)}
+fieldset.confere{display:grid;gap:0;border:1px solid var(--linha);border-radius:var(--r);padding:4px 16px 6px;min-width:0}
+fieldset.confere legend{font-weight:600;padding:0 6px;margin-left:-6px}
+fieldset.confere label+label{border-top:1px solid var(--linha)}
+fieldset.confere label.escolhe{padding:10px 0 9px;min-height:50px;line-height:1.35}
+fieldset.confere label.escolhe small{display:block;font-size:15px;color:var(--apoio)}
+@media (min-width:1100px){
+  .gastos{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:38px 32px;align-items:start}
+  .gastos .g-foi{grid-column:1;grid-row:2}.gastos .g-cat{grid-column:2;grid-row:2}
+  .rotinas{grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:32px;align-items:start}
+}
+@media (max-width:760px){
+  .atalhos a{grid-template-columns:20px minmax(0,1fr);gap:0 9px;padding:11px 6px 10px 12px;min-height:64px}
+  .atalhos a>svg{width:20px;height:20px}
+  .atalhos span span{font-size:14px;letter-spacing:-.005em}
+  .atalhos a>svg:last-child{display:none}
+  .painel-g{padding:16px 16px 14px}
+  .barras li{grid-template-columns:82px minmax(0,1fr) 82px;gap:0 10px}
+  .linha{padding-inline:16px}
+  .rot .linha{grid-template-columns:54px minmax(0,1fr);gap:2px 12px}
+  .rotinas .painel-g{padding:14px 8px 8px 16px}
+  .semana-rot tbody th{font-size:15px;padding-right:6px;overflow-wrap:anywhere}
+}
+@media (max-width:480px){.atalhos{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}}
+@media (max-width:430px){.atalhos a{grid-template-columns:1fr}.atalhos a>svg{display:none}}
+@media (max-width:350px){
+  .rotinas .painel-g{padding-left:10px;padding-right:6px}
+  .semana-rot th,.semana-rot td{padding-inline:0}
+  .semana-rot thead th{font-size:12px;letter-spacing:-.01em}.semana-rot thead th b{font-size:14px}
+  .semana-rot tbody th{font-size:14px;padding-right:4px;overflow-wrap:normal}
+  .semana-rot td svg{width:16px;height:16px}
+}
 @media (max-width:1100px){
   .hoje{grid-template-columns:minmax(0,1fr)}
   .placa{position:static;max-width:640px}
@@ -444,9 +538,14 @@ ul.escolhe .texto-msg{margin:0 0 10px 33px;padding:12px 14px 11px;border-radius:
   .exemplo div{padding-inline:16px}
   main{padding:22px 16px 170px}
   .cabeca{margin-bottom:20px}
-  .pend{grid-template-columns:66px minmax(0,1fr);gap:2px 14px;padding:15px 16px 16px;align-items:start}
-  .pend .titulo{padding-top:0}
-  .pend .bt{grid-column:2;justify-self:start;margin-top:8px}
+  .pend{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 16px 14px;align-items:start}
+  .pend>div:not(.dias){display:contents}
+  .pend .dias{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}
+  .pend .dias b,.pend .dias b.txt{font-size:23px;line-height:1.15}
+  .pend p,.pend .aviso-prox{grid-column:1}
+  .pend .titulo{padding:0 0 1px;grid-column:1/-1}
+  .placa li:nth-child(n+6){display:none}
+  .pend .bt{grid-column:2;grid-row:3/span 2;align-self:end}
   .dias b{font-size:34px}
   .chegou{padding:14px 16px;grid-template-columns:24px minmax(0,1fr)}
   .chegou .bt{grid-column:2;justify-self:start;margin-top:6px}
@@ -505,7 +604,7 @@ ul.escolhe .texto-msg{margin:0 0 10px 33px;padding:12px 14px 11px;border-radius:
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5" /> <path d="m22 10-7.5 7.5L13 16" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-folder-check" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> <path d="m9 13 2 2 4-4" /></symbol><symbol id="i-folder-clock" viewBox="0 0 24 24"><circle cx="16" cy="16" r="6" /> <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" /> <path d="M16 14v2l1 1" /></symbol><symbol id="i-image-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M13.234 20.252 21 12.3" /> <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5" /> <path d="m22 10-7.5 7.5L13 16" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-folder-check" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> <path d="m9 13 2 2 4-4" /></symbol><symbol id="i-folder-clock" viewBox="0 0 24 24"><circle cx="16" cy="16" r="6" /> <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" /> <path d="M16 14v2l1 1" /></symbol><symbol id="i-image-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M13.234 20.252 21 12.3" /> <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
 <a class="pular" href="#principal">Pular para o conteúdo</a>
 
 <header class="topo">
@@ -526,6 +625,8 @@ ul.escolhe .texto-msg{margin:0 0 10px 33px;padding:12px 14px 11px;border-radius:
   <section class="tela" id="t-metas" hidden></section>
   <section class="tela" id="t-cobranca" hidden></section>
   <section class="tela" id="t-prazos" hidden></section>
+<section class="tela" id="t-gastos" hidden></section>
+<section class="tela" id="t-rotina" hidden></section>
 </main>
 <button class="flutua" id="flutua" data-a="mais" hidden></button>
 <nav class="barra-fixa" aria-label="Principal" data-nav></nav>
@@ -590,7 +691,7 @@ const MODELOS=[['Gasolina aditivada','litros',9000,'mais','semana'],['Trocas de 
 const DONA='Regina Salomão', respDe=po=>RESP[po]||DONA, lugar=po=>po?POSTOS[po]:'Todos os postos';
 function semente(){
   seq=1;
-  const S={docs:[],pessoas:[],tarefas:[],chegadas:[],extras:[],feitas:[],prazos:[],metas:[],pedidos:[],promessas:{},contato:{},zap:{},resumo:'segunda',
+  const S={docs:[],pessoas:[],tarefas:[],gastos:[],rotinas:[],chegadas:[],extras:[],feitas:[],prazos:[],metas:[],pedidos:[],promessas:{},contato:{},zap:{},resumo:'segunda',
     regras:{60:['tela','email'],30:['tela','email','whats'],7:['tela','whats','cel'],0:['tela','email','whats','cel'],'-1':['tela','whats','cel']},
     quem:[{nome:'Marlene Aoki',papel:'Gerente, Jatobá Centro',posto:'c',quando:'sempre'},{nome:'Cleiton Brandt',papel:'Gerente, Jatobá Rodovia',posto:'r',quando:'sempre'},{nome:DONA,papel:'Dona',quando:'atraso'}]};
   const num=(t,a,k)=>({alvara:`${1187+k*46}/${a}`,sanitario:`VS ${312+k*17}/${a}`,avcb:`${48210+k*731}`,lo:`${2200+k*418}/${a}`,estanq:`LE ${77+k*9}/${a}`}[t]??'');
@@ -642,12 +743,28 @@ function semente(){
   feita('Renovar o contrato da coleta de óleo usado','c','Marlene Aoki',-33,0,'Contrato por e-mail');
   feita('Dedetização da loja','r','Cleiton Brandt',-93,1,'Certificado pelo WhatsApp');
   feita('Comprar uniforme da equipe nova','r','Cleiton Brandt',-47,-1,'Nota fiscal pela plataforma');
+  for(const[titulo,po,n,valor,cat,arquivo]of[
+    ['Teste de estanqueidade dos tanques','c',28,1450,'docs','nf-estanqueidade.pdf'],['Troca da mangueira da bomba 4','c',12,890,'manut','nf-mangueira.pdf'],['Conserto do ar do caixa','c',37,460,'manut',''],
+    ['Limpeza da caixa separadora','c',11,1200,'servico','nf-caixa-separadora.pdf'],['Troca do bico da bomba 5','r',19,540,'manut','nf-bico.pdf'],['Uniforme da equipe nova','r',47,780,'equipe','nf-uniforme.pdf'],
+    ['Dedetização da loja','r',93,380,'servico',''],['Exames de admissão de Cauã Ferraz','r',61,290,'equipe',''],['Curso de NR-20 de Cauã Ferraz','r',58,350,'equipe','recibo-nr20.pdf'],
+    ['Exame periódico de Wesley Prado','c',45,180,'equipe',''],['Filtro do diesel','r',82,640,'manut','nf-filtro.pdf'],['Coleta do óleo usado','c',33,420,'servico','']])
+    S.gastos.push({id:id(),titulo,posto:po,cat,valor,em:iso(d(-n)),arquivo});
+  /* 21 dias de rotina já feita. O LMC da Rodovia ficou sem ontem, para mostrar a cobrança. */
+  const agoraHM=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
+  const rotina=(nome,po,hora,itens,foto,acumula,quem,horas,furo)=>{
+    const feitas=[];for(let n=-21;n<=0;n++){const h=horas[-n%horas.length];if(n===furo||(!n&&h>agoraHM))continue;feitas.push({em:iso(d(n)),hora:h,quem:quem[-n%quem.length],foto:foto?'foto-do-local.jpg':'',nota:''})}
+    S.rotinas.push({id:id(),nome,posto:po,hora,itens,foto,acumula,resp:RESP[po],de:iso(d(-21)),feitas})};
+  for(const[po,q]of[['c',['Ivonete Sales','Edivaldo Nunes']],['r',['Talita Moura','Nivaldo Reis']]]){
+    rotina('Abertura',po,'06:00',['Preço da placa igual ao da bomba','Extintores no lugar','Canaletas limpas','Banheiro limpo'],true,false,q,['05:52','05:47','05:55']);
+    rotina('Registro do LMC',po,'10:00',['Medir os tanques','Anotar as vendas de cada bico','Conferir a diferença entre estoque e medição'],false,true,[RESP[po]],['09:41','09:28','09:50'],po==='r'?-1:9);
+    rotina('Fechamento',po,'22:00',['Dinheiro recolhido para o cofre','Bombas e letreiro desligados','Loja e escritório trancados'],true,false,[q[1],q[0]],['21:54','21:48']);
+  }
   return S;
 }
 
 /* O que a pessoa mexe fica só neste aparelho. Sem mudança, nada é gravado e as datas de exemplo andam com o dia. */
-const COFRE='pg-v2', semArquivo=(k,v)=>k==='url'||k==='img'?undefined:v;
-let S=semente(), posto='', cursor=iso(HOJE), modo='regua', consulta='', previa='whats', cob='aberto', filtro='';
+const COFRE='pg-v3', semArquivo=(k,v)=>k==='url'||k==='img'?undefined:v;
+let S=semente(), posto='', cursor=iso(HOJE), modo='regua', consulta='', previa='whats', cob='aberto', filtro='', cat='';
 const ORIGEM=JSON.stringify(S);
 function lembra(){try{const j=JSON.stringify(S,semArquivo);j===ORIGEM?localStorage.removeItem(COFRE):localStorage.setItem(COFRE,JSON.stringify({seq,S:j}))}catch{}}
 try{const g=JSON.parse(localStorage.getItem(COFRE));if(g){const s=JSON.parse(g.S);if(Object.keys(S).every(k=>k in s)){S=s;seq=g.seq}}}catch{}
@@ -703,9 +820,10 @@ function prazos(){
     sub:`${falta(p.data)<0?'Era para':'Para'} ${br(p.data)}.${p.repete?` Repete ${REPETE[p.repete].toLowerCase()}.`:''}`});
   for(const m of S.metas){const data=pede(m);if(!data)continue;const u=ultima(m);
     L.push({ch:'m:'+m.id,tipo:'meta',m,posto:m.posto,resp:m.resp,data,titulo:`Informar o número de ${m.nome}`,curto:m.nome,sub:u?`Último número em ${br(u)}.`:'Ainda sem nenhum número.'})}
+  L.push(...rotinasPendentes());
   return L.map(z=>({...z,dias:falta(z.data)})).sort((a,b)=>a.dias-b.dias);
 }
-const ehPendente=z=>z.dias<0||z.tipo==='tarefa'||(z.tipo==='pessoa'&&!z.x)||(z.tipo==='meta'&&z.dias<=0);
+const ehPendente=z=>z.dias<0||z.tipo==='tarefa'||z.tipo==='rotina'||(z.tipo==='pessoa'&&!z.x)||(z.tipo==='meta'&&z.dias<=0);
 const pendentes=()=>visiveis(prazos()).filter(ehPendente);
 const chegando=()=>visiveis(prazos()).filter(z=>!ehPendente(z)&&z.tipo!=='meta'&&z.dias<=90);
 const marco=n=>n<0?'-1':n<=0?'0':n<=7?'7':n<=30?'30':'60';
@@ -719,6 +837,7 @@ function recebem(z,atraso){
 const combinado=z=>{const c=S.promessas[z.ch];return c&&falta(c.ate)>=0?c:null};
 function proximo(z){
   const c=combinado(z);if(c)return`Combinado com ${primeiro(c.quem)} para ${br(c.ate)}. Se passar, a cobrança volta`;
+  if(z.rot&&!z.dias)return`Cobrança enviada às ${horaBr(z.rot.hora)}: ${nomesCanais('0')}, para ${recebem(z,0)}`;
   const cedo=agora.getHours()<8;let n;
   if(z.dias<=0)n=cedo?0:1;else if(z.tipo==='meta')n=z.dias;else{const m=[60,30,7,0].find(k=>z.dias>k||(z.dias===k&&cedo));n=z.dias-(m??0)}
   const canais=nomesCanais(marco(z.dias-n))||'só na tela',quem=recebem(z,n-z.dias);
@@ -726,15 +845,17 @@ function proximo(z){
 }
 function avisosDados(z){
   const r=[],extras=S.extras.filter(e=>e.ch===z.ch);if(z.tipo==='pessoa'&&!z.x)return extras;
-  const desde=z.tarefa?doc(z.tarefa.doc)?.de:z.livre?z.livre.criado:z.m?z.m.de:'';
-  for(const k of z.m?[0]:[60,30,7,0])if(z.dias<=k)r.push([z.dias-k,k]);
+  const desde=z.tarefa?doc(z.tarefa.doc)?.de:z.livre?z.livre.criado:z.m?z.m.de:z.rot?z.data:'';
+  for(const k of z.m||z.rot?[0]:[60,30,7,0])if(z.dias<=k)r.push([z.dias-k,k]);
   for(let n=1;n<=Math.min(-z.dias,40);n++)r.push([z.dias+n,-1]);
   const L=r.filter(([n])=>n<=0&&!(desde&&soma(iso(HOJE),n)<desde)).map(([n,k])=>({em:iso(d(n)),canais:S.regras[k],quem:recebem(z,n-z.dias)})).filter(a=>a.quem);
   return [...extras,...L.sort((a,b)=>a.em<b.em?1:-1)];
 }
 const solta=ch=>{delete S.promessas[ch];S.pedidos=S.pedidos.filter(q=>q.ch!==ch)};
 /* fecha conserto ou prazo. O que repete já nasce de novo na data seguinte. Devolve a próxima data, se houver. */
-function conclui(z,nota,arquivo=''){
+function conclui(z,nota,arquivo='',valor=0){
+  if(z.rot){fechaRotina(z.rot,z.data,z.resp,arquivo);return''}
+  if(valor>0)anotaGasto(z.titulo,z.posto,z.tarefa?'manut':z.livre?.pessoa?'equipe':'servico',valor,arquivo);
   S.feitas.unshift({titulo:z.titulo,posto:z.posto,resp:z.resp,doc:z.tarefa?.doc,em:iso(HOJE),prazo:z.data,nota,arquivo});solta(z.ch);
   if(z.tarefa){S.tarefas=S.tarefas.filter(t=>t.id!==z.tarefa.id);return''}
   const p=S.prazos.find(q=>q.id===z.livre.id);
@@ -745,10 +866,10 @@ function conclui(z,nota,arquivo=''){
 
 /* ---------- navegação e telas ---------- */
 /* [ícone, nome, tela que fica acesa no menu]. Sem ícone, não entra no menu. */
-const TELAS={hoje:['list-checks','Hoje'],documentos:['folder-clock','Documentos'],equipe:['users','Equipe'],metas:['target','Metas'],cobranca:['bell','Cobrança'],prazos:['','Todos os prazos','hoje']};
+const TELAS={hoje:['list-checks','Hoje'],documentos:['folder-clock','Documentos'],equipe:['users','Equipe'],metas:['target','Metas'],cobranca:['bell','Cobrança'],prazos:['','Todos os prazos','hoje'],gastos:['','Gastos','hoje'],rotina:['','Rotina do dia','hoje']};
 const tela=()=>{const h=location.hash.slice(1),k=h==='avisos'?'cobranca':h;return TELAS[k]?k:'hoje'};
 /* no celular, a ação principal da tela fica ao alcance do polegar */
-const FLUTUA={hoje:['mais','plus','Adicionar'],documentos:['enviar','upload','Enviar documento'],equipe:['nova-pessoa','user-plus','Novo funcionário'],metas:['nova-meta','plus','Nova meta'],cobranca:['cobrar-todos','message-circle','Cobrar todos'],prazos:['novo-prazo','calendar-plus','Novo prazo']};
+const FLUTUA={hoje:['mais','plus','Adicionar'],documentos:['enviar','upload','Enviar documento'],equipe:['nova-pessoa','user-plus','Novo funcionário'],metas:['nova-meta','plus','Nova meta'],cobranca:['cobrar-todos','message-circle','Cobrar todos'],prazos:['novo-prazo','calendar-plus','Novo prazo'],gastos:['novo-gasto','wallet','Anotar gasto'],rotina:['nova-rotina','clipboard-check','Nova rotina']};
 function pinta(){
   const t=tela(),n=pendentes().length,q=pedidosAbertos().length,aceso=TELAS[t][2]||t;
   const conta=(k)=>k==='hoje'&&n?[n,plural(n,'pendência','pendências')]:k==='cobranca'&&q?[q,plural(q,'pedido de prazo','pedidos de prazo')]:null;
@@ -756,34 +877,47 @@ function pinta(){
   $('#posto').innerHTML='<option value="">Todos os postos</option>'+Object.entries(POSTOS).map(([k,v])=>`<option value="${k}" ${k===posto?'selected':''}>${v}</option>`).join('');
   Object.keys(TELAS).forEach(k=>$('#t-'+k).hidden=k!==t);
   document.title=(n?`(${n}) `:'')+TELAS[t][1]+' | Produto Gestão';
-  ({hoje:pintaHoje,documentos:pintaDocs,equipe:pintaEquipe,metas:pintaMetas,cobranca:pintaCobranca,prazos:pintaPrazos})[t]();
+  ({hoje:pintaHoje,documentos:pintaDocs,equipe:pintaEquipe,metas:pintaMetas,cobranca:pintaCobranca,prazos:pintaPrazos,gastos:pintaGastos,rotina:pintaRotina})[t]();
   const f=$('#flutua'),[a,i,r]=FLUTUA[t];f.hidden=t==='cobranca'&&(cob!=='aberto'||!porPessoa().length);
   f.classList.remove('curta');f.dataset.a=a;f.innerHTML=ic(i)+`<span>${r}</span>`;
   lembra();
 }
 const blocoDias=z=>z.tipo==='pessoa'&&!z.x?`<div class="dias tarde"><b class="txt">Falta</b>enviar</div>`:z.dias<0?`<div class="dias tarde"><b>${-z.dias}</b>${plural(-z.dias,'dia','dias')} de atraso</div>`:z.dias===0?`<div class="dias tarde"><b class="txt">Hoje</b>é o prazo</div>`:`<div class="dias"><b>${z.dias}</b>${plural(z.dias,'dia','dias')} de prazo</div>`;
-const botaoDe=z=>z.tipo==='meta'?`<button class="bt" data-a="informar" data-id="${z.m.id}" aria-label="${esc(z.titulo)}, ${lugar(z.posto)}">Informar</button>`:`<button class="bt" data-a="resolver" data-ch="${z.ch}" aria-label="Resolver: ${esc(z.titulo)}">Resolver</button>`;
+const botaoDe=z=>z.rot?`<button class="bt" data-a="fazer" data-id="${z.rot.id}" data-dia="${z.data}" aria-label="Fazer: ${esc(z.titulo)}, ${lugar(z.posto)}">Fazer</button>`:z.tipo==='meta'?`<button class="bt" data-a="informar" data-id="${z.m.id}" aria-label="${esc(z.titulo)}, ${lugar(z.posto)}">Informar</button>`:`<button class="bt" data-a="resolver" data-ch="${z.ch}" aria-label="Resolver: ${esc(z.titulo)}">Resolver</button>`;
 /* dinheiro previsto: só os prazos em que alguém pôs o valor */
-const custo=n=>visiveis(S.prazos).filter(p=>p.valor&&falta(p.data)<=n).reduce((s,p)=>s+p.valor,0);
+const custo=n=>previstos(n).reduce((s,z)=>s+z.p.valor,0);
+/* o aviso que vale para quase todas sobe para o cabeçalho; a linha só mostra o que é diferente */
+const curto=z=>/^(Próximo aviso|Cobrança enviada)[^:]*/.exec(proximo(z))?.[0]||'';
+function avisoComum(P){const c={};P.forEach(z=>{const k=curto(z);if(k.startsWith('P'))c[k]=(c[k]||0)+1});const m=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return m&&m[1]>1?m[0]:''}
+function linhaAviso(z,comum){
+  const p=proximo(z),k=curto(z),resto=p.slice(k.length+2);
+  return k&&k===comum?`<div class="aviso-prox so-largo">${ic('bell')}<span>${esc(resto[0].toUpperCase()+resto.slice(1))}</span></div>`
+    :`<div class="aviso-prox">${ic(combinado(z)?'calendar-days':'bell')}<span>${k?`${esc(k)}<span class="so-largo">: ${esc(resto)}</span>`:esc(p)}</span></div>`;
+}
+function atalhos(){
+  const[f,t]=contaRotina(),nao=visiveis(rotinasPendentes()).length,g=somaGastos(listaGastos().filter(g=>falta(g.em)>-30));
+  return`<nav class="atalhos" aria-label="Atalhos"><a href="#rotina">${ic('clipboard-check')}<span><b>Rotina de hoje</b><span class="${nao?'falta-fazer':''}">${nao?`${nao} ${plural(nao,'atrasada','atrasadas')}`:t?`${f} de ${t} ${plural(t,'feita','feitas')}`:'Criar a primeira'}</span></span>${ic('chevron-right')}</a>
+    <a href="#gastos">${ic('wallet')}<span><b>Gastos</b><span>${g?`${cheio(g)} em 30 dias`:'Anotar o primeiro'}</span></span>${ic('chevron-right')}</a></nav>`;
+}
 
 function quadroPostos(){
   const T=prazos(),caixinha=(v,t,ruim)=>`<span class="num ${ruim?'ruim':''}"><b>${v}</b> ${t}</span>`;
   return`<section class="secao"><h2>Como está cada posto</h2><ul class="fila postos">${Object.entries(POSTOS).map(([k,v])=>{
-    const L=T.filter(z=>z.posto===k),tarde=L.filter(z=>z.dias<0||(z.tipo==='pessoa'&&!z.x)).length,perto=L.filter(z=>z.tipo!=='meta'&&z.dias>=0&&z.dias<=30).length,M=S.metas.filter(m=>m.posto===k&&!acabou(m)),ok=M.filter(noRitmo).length;
+    const L=T.filter(z=>z.posto===k),tarde=L.filter(z=>z.dias<0||(z.tipo==='pessoa'&&!z.x)).length,perto=L.filter(z=>z.tipo!=='meta'&&z.tipo!=='rotina'&&z.dias>=0&&z.dias<=30).length,M=S.metas.filter(m=>m.posto===k&&!acabou(m)),ok=M.filter(noRitmo).length;
     return`<li><button data-a="filtra-posto" data-p="${k}" aria-pressed="${posto===k}"><span class="quem"><b>${v}</b><span>${RESP[k]}</span></span>${caixinha(tarde,'fora do prazo',tarde)}${caixinha(perto,plural(perto,'vence em 30 dias','vencem em 30 dias'))}${M.length?caixinha(`${ok} de ${M.length}`,plural(M.length,'meta no ritmo','metas no ritmo')):caixinha('0','metas criadas')}</button></li>`}).join('')}</ul></section>`;
 }
 function pintaHoje(){
-  const P=pendentes(),C=chegando(),Q=S.chegadas.filter(q=>!posto||q.lido.posto===posto),tarde=P.filter(z=>z.dias<0).length,gasto=custo(90);
+  const P=pendentes(),comum=avisoComum(P),C=chegando(),Q=S.chegadas.filter(q=>!posto||q.lido.posto===posto),tarde=P.filter(z=>z.dias<0).length,gasto=custo(90);
   const dia=HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   $('#t-hoje').innerHTML=`<div class="cabeca"><div>
     <h1>${P.length?`${P.length} ${plural(P.length,'pendência aberta','pendências abertas')}${tarde?`, ${tarde}\u00a0fora do\u00a0prazo`:''}`:'Nenhuma pendência aberta'}</h1>
-    <p>${dia[0].toUpperCase()+dia.slice(1)}. ${P.length?'Cada uma continua cobrando até alguém resolver.':'A placa mostra o que vem pela frente.'}</p></div>
+    <p>${dia[0].toUpperCase()+dia.slice(1)}. ${P.length?`Cada uma continua cobrando até alguém resolver.${comum?` ${comum}.`:''}`:'Mais abaixo estão os próximos prazos.'}</p></div>
     <button class="bt" data-a="resumo">${ic('share-2')}Resumo da semana</button></div>
-  <div class="hoje"><div class="col">
+  <div class="hoje"><div class="col">${atalhos()}
     <section class="secao"><h2 class="so-leitor">Pendências</h2>${P.length?`<ul class="fila">${P.map(z=>`<li class="pend">${blocoDias(z)}<div>
       <button class="titulo" data-a="ver" data-ch="${z.ch}">${esc(z.titulo)}</button>
-      <p>${esc(z.sub)} ${z.tipo==='pessoa'?'':lugar(z.posto)+'.'}</p>
-      <div class="aviso-prox">${ic(combinado(z)?'calendar-days':'bell')}<span>${esc(proximo(z)).replace(/^(Próximo aviso [^:]+)(:.+)$/,'$1<span class="so-largo">$2</span>')}</span></div></div>
+      <p>${esc(z.sub)} ${lugar(z.posto)}.</p>
+      ${linhaAviso(z,comum)}</div>
       ${botaoDe(z)}</li>`).join('')}</ul>`
       :`<div class="fila vazio">${ic('circle-check')}<h3>Tudo resolvido${posto?' neste posto':''}</h3><p class="apoio">Quando um documento vencer, um laudo apontar conserto ou uma meta ficar sem número, aparece aqui.</p></div>`}</section>
     ${Q.length?`<section class="secao"><h2>Chegou e falta você conferir</h2><ul class="fila">${Q.map(q=>`<li class="chegou">${ic(VIA[q.via][0])}<div><b>${esc(nomeDoc(q.lido))}</b><p class="menor apoio quebra">${esc(q.arquivo)}, ${VIA[q.via][1]}, de ${esc(q.de)}</p></div><button class="bt" data-a="conferir" data-id="${q.id}" aria-label="Conferir ${esc(nomeDoc(q.lido))}">Conferir</button></li>`).join('')}</ul></section>`:''}
@@ -791,14 +925,14 @@ function pintaHoje(){
   </div>
   <aside class="placa" aria-labelledby="placa-t"><div class="placa-in"><h2 id="placa-t">Próximos prazos</h2>
     ${C.length?`<ol>${C.slice(0,7).map(z=>`<li><button data-a="ver" data-ch="${z.ch}"><span><span class="nome">${esc(z.curto||z.titulo)}</span><span class="onde">${lugar(z.posto)}, ${br(z.data)}</span></span><span class="km">${z.dias===0?'hoje':`${z.dias}<small>${plural(z.dias,'dia','dias')}</small>`}</span></button></li>`).join('')}</ol>`:'<p class="vazio-placa">Nada vence nos próximos 90 dias.</p>'}
-    <div class="placa-fim">${gasto?`<p>${dinheiro(gasto)} previstos em 90 dias</p>`:''}<a href="#prazos">Ver todos os prazos</a></div>
+    <div class="placa-fim">${gasto?`<a href="#gastos">${cheio(gasto)} previstos em 90 dias</a>`:''}<a href="#prazos">Ver todos os prazos</a></div>
   </div></aside></div>`;
 }
 
 /* ---------- todos os prazos ---------- */
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const FILTROS={'':['Tudo',()=>true],docs:['Documentos',z=>z.tipo==='doc'],equipe:['Equipe',z=>z.tipo==='pessoa'||!!z.livre?.pessoa],outros:['Outros',z=>z.tipo==='tarefa'||(z.tipo==='prazo'&&!z.livre.pessoa)]};
-const listaPrazos=()=>visiveis(prazos()).filter(z=>z.tipo!=='meta'&&FILTROS[filtro][1](z));
+const listaPrazos=()=>visiveis(prazos()).filter(z=>z.tipo!=='meta'&&z.tipo!=='rotina'&&FILTROS[filtro][1](z));
 const textoPrazo=z=>[z.titulo,br(z.data),z.livre?.repete?REPETE[z.livre.repete].toLowerCase():'',z.posto?POSTOS[z.posto]:'todos os postos',z.resp,z.valor?dinheiro(z.valor):''].filter(Boolean).join('; ');
 const linhaPrazo=z=>`<li><button class="linha" data-a="ver" data-ch="${z.ch}"><span class="data">${ddmm(z.data)}</span><span class="oque"><b>${esc(z.titulo)}</b><span>${lugar(z.posto)}, ${esc(z.resp)}${z.valor?`, ${dinheiro(z.valor)}`:''}${z.livre?.repete?`, ${REPETE[z.livre.repete].toLowerCase()}`:''}</span></span><span class="em ${z.dias<=0?'tarde':z.dias<=30?'perto':''}">${z.tipo==='pessoa'&&!z.x?'falta enviar':z.dias<0?`${-z.dias} ${plural(-z.dias,'dia','dias')} de atraso`:z.dias===0?'hoje':`em ${z.dias} ${plural(z.dias,'dia','dias')}`}</span></button></li>`;
 function pintaPrazos(){
@@ -892,6 +1026,166 @@ function guardaLista(f){
   const antes=structuredClone(S);ok.forEach(({erro,...r})=>S.prazos.push({id:id(),criado:iso(HOJE),...r}));
   folha.close();torra(`${ok.length} ${plural(ok.length,'prazo salvo','prazos salvos')}`,antes);if(tela()!=='prazos')location.hash='prazos';
 }
+
+/* ---------- gastos: o que já saiu e o que os prazos com valor ainda vão pedir ---------- */
+const CATS={docs:'Documentos e licenças',manut:'Manutenção',servico:'Serviços e contratos',equipe:'Equipe e exames',outro:'Outros'};
+const listaGastos=()=>visiveis(S.gastos).sort((a,b)=>a.em<b.em?1:-1);
+const somaGastos=L=>L.reduce((s,g)=>s+g.valor,0);
+const anotaGasto=(titulo,posto,cat,valor,arquivo='')=>S.gastos.push({id:id(),titulo,posto,cat,valor,em:iso(HOJE),arquivo});
+/* um prazo que repete aparece tantas vezes quantas couber no período */
+function previstos(n){
+  const L=[];
+  for(const p of visiveis(S.prazos)){
+    if(!p.valor)continue;let data=p.data;
+    while(falta(data)<=n){L.push({p,data});if(!p.repete)break;do data=avanca(data,p.repete);while(falta(data)<=0)}
+  }
+  return L.sort((a,b)=>a.data<b.data?-1:1);
+}
+function mesesDeGasto(){
+  const a=HOJE.getFullYear(),n=HOJE.getMonth(),M=[-3,-2,-1,0,1,2,3].map(k=>{const x=new Date(a,n+k,1,12);return{k,ch:iso(x).slice(0,7),nome:MESES[x.getMonth()],ano:x.getFullYear(),foi:0,vem:0}});
+  const soma1=(data,campo,v)=>{const m=M.find(m=>m.ch===data.slice(0,7));if(m)m[campo]+=v},hj=iso(HOJE);
+  visiveis(S.gastos).forEach(g=>soma1(g.em,'foi',g.valor));
+  previstos(falta(iso(new Date(a,n+4,0,12)))).forEach(z=>soma1(z.data<hj?hj:z.data,'vem',z.p.valor));
+  return M;
+}
+const cheio=v=>dinheiro(Math.round(v));
+const trilho=(partes,maior)=>`<span class="trilho">${partes.filter(([v])=>v>0).map(([v,c])=>`<i class="${c}" style="width:${Math.max(1.5,v/maior*100).toFixed(1)}%"></i>`).join('')}</span>`;
+function pintaGastos(){
+  const G=listaGastos(),M=mesesDeGasto(),V=previstos(90),recente=somaGastos(G.filter(g=>falta(g.em)>-30)),vem=V.reduce((s,z)=>s+z.p.valor,0);
+  const maior=Math.max(1,...M.map(m=>m.foi+m.vem)),C=Object.keys(CATS).map(k=>[k,somaGastos(G.filter(g=>g.cat===k))]).filter(c=>c[1]).sort((a,b)=>b[1]-a[1]),maiorC=Math.max(1,...C.map(c=>c[1]));
+  if(cat&&!C.some(c=>c[0]===cat))cat='';
+  const L=cat?G.filter(g=>g.cat===cat):G,linha=g=>`<li><button class="linha" data-a="ver-gasto" data-id="${g.id}"><span class="data">${ddmm(g.em)}</span><span class="oque"><b>${esc(g.titulo)}</b><span>${lugar(g.posto)}. ${CATS[g.cat]}</span></span><span class="em valor">${dinheiro(g.valor)}</span></button></li>`;
+  $('#t-gastos').innerHTML=`<a class="volta" href="#hoje">${ic('chevron-left')}Hoje</a>
+  <div class="cabeca"><div><h1>${cheio(recente)} gastos em 30 dias</h1><p>${vem?`Mais ${cheio(vem)} previstos para os próximos 90 dias, somando os prazos que têm valor.`:'Coloque o valor nos prazos para ver aqui o que vem pela frente.'}</p></div>
+    <div class="acoes-tela so-mesa"><button class="bt forte" data-a="novo-gasto">${ic('plus')}Anotar gasto</button></div></div>
+  <div class="gastos">
+    <section class="g-mes"><h2>Mês a mês</h2><div class="painel-g"><p class="legenda"><span><i></i>Já gasto</span><span><i class="vem"></i>Previsto</span></p>
+      <ul class="barras">${M.map(m=>`<li ${m.k?'':'class="agora"'}><span class="nome">${m.nome}${m.k?'':' <small>este mês</small>'}</span>${trilho([[m.foi,''],[m.vem,'vem']],maior)}<b class="${m.foi+m.vem?'':'nada'}">${cheio(m.foi+m.vem)}</b>${m.foi&&m.vem?`<small class="parte">${cheio(m.foi)} já gastos e ${cheio(m.vem)} previstos</small>`:`<span class="so-leitor">${m.vem?'previstos':'já gastos'}</span>`}</li>`).join('')}</ul></div></section>
+    <section class="g-vem"><h2>Vem pela frente</h2>${V.length?`<ul class="fila">${V.slice(0,6).map(z=>{const n=falta(z.data);return`<li><button class="linha" data-a="ver" data-ch="z:${z.p.id}"><span class="data">${ddmm(z.data)}</span><span class="oque"><b>${esc(z.p.titulo)}</b><span>${lugar(z.p.posto)}. ${n<0?'<span class="passou">Passou do prazo</span>':n?`Em ${n} ${plural(n,'dia','dias')}`:'Hoje'}</span></span><span class="em valor">${dinheiro(z.p.valor)}</span></button></li>`}).join('')}</ul>${V.length>6?`<p class="menor apoio mais-linhas">E mais ${V.length-6} até ${br(iso(d(90)))}.</p>`:''}`
+      :`<div class="fila vazio">${ic('calendar-days')}<h3>Nenhum prazo com valor</h3><p class="apoio">Ao criar um prazo, preencha quanto custa. A soma aparece aqui.</p></div>`}</section>
+    ${C.length>1?`<section class="g-cat"><h2>Para onde foi</h2><div class="painel-g"><ul class="barras toca">${C.map(([k,v])=>`<li><button data-a="cat" data-k="${k}" aria-pressed="${cat===k}"><span class="nome">${CATS[k]}</span>${trilho([[v,'']],maiorC)}<b>${cheio(v)}</b></button></li>`).join('')}</ul><p class="menor apoio">${cat?'Toque de novo para ver todos.':`Desde ${br(G[G.length-1].em)}. Toque em um tipo para ver só os gastos dele.`}</p></div></section>`:''}
+    <section class="g-foi"><div class="titulo-lista"><h2>${cat?CATS[cat]:'Já gasto'}</h2>${cat?`<button class="bt nu" data-a="cat" data-k="${cat}">${ic('x')}Ver todos</button>`:L.length?`<button class="bt nu" data-a="copiar-gastos">${ic('copy')}Copiar para a planilha</button>`:''}</div>
+      ${L.length?`<ul class="fila">${L.slice(0,8).map(linha).join('')}</ul>${L.length>8?`<details class="depois"><summary>Ver mais ${L.length-8}</summary><ul class="fila">${L.slice(8).map(linha).join('')}</ul></details>`:''}`
+      :`<div class="fila vazio">${ic('wallet')}<h3>Nenhum gasto anotado</h3><p class="apoio">Anote o que saiu ou preencha o valor ao resolver um prazo.</p></div>`}</section>
+  </div>`;
+}
+function verGasto(i){
+  const g=S.gastos.find(g=>g.id===i);if(!g)return;
+  abre(esc(g.titulo),`<p class="numero-folha">${dinheiro(g.valor)}</p>
+  <dl class="fatos"><dt>Quando</dt><dd>${br(g.em)}</dd><dt>Posto</dt><dd>${lugar(g.posto)}</dd><dt>Tipo</dt><dd>${CATS[g.cat]}</dd><dt>Comprovante</dt><dd class="quebra">${g.arquivo?esc(g.arquivo):'Sem comprovante'}</dd></dl>
+  <div class="acoes"><button class="bt" data-a="mudar-gasto" data-id="${g.id}">${ic('pencil')}Mudar</button><button class="bt nu" data-a="apagar-gasto" data-id="${g.id}">${ic('x')}Apagar</button></div>`);
+}
+function formGasto(i){
+  const g=S.gastos.find(g=>g.id===i)||{titulo:'',valor:'',em:iso(HOJE),posto:posto||'c',cat:'manut'};
+  abre(g.id?'Mudar gasto':'Anotar gasto',`<form id="f-gasto" novalidate data-id="${g.id||''}">
+    <label class="campo grande"><span>Quanto foi, em reais</span><input name="valor" inputmode="decimal" autocomplete="off" value="${g.valor?dinheiro(g.valor).slice(3):''}"><span class="falta">Escreva o valor.</span></label>
+    <label class="campo"><span>O que foi</span><input name="titulo" autocomplete="off" value="${esc(g.titulo)}"><span class="falta">Escreva o que foi pago.</span></label>
+    <div class="dupla"><label class="campo"><span>Quando</span><input type="date" name="em" max="${iso(HOJE)}" value="${g.em}"><span class="falta" id="m-em">Falta a data.</span></label><label class="campo"><span>Posto</span><select name="posto">${opcoesPosto(g.posto,true)}</select></label></div>
+    <label class="campo"><span>Tipo</span><select name="cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===g.cat?'selected':''}>${v}</option>`).join('')}</select></label>
+    <label class="campo"><span>Nota fiscal ou recibo, se tiver</span><input type="file" name="arq" accept="application/pdf,image/*">${g.arquivo?`<span class="dica quebra">Guardado: ${esc(g.arquivo)}</span>`:''}</label>
+    <div class="acoes"><button class="bt forte">Salvar gasto</button></div></form>`);
+}
+function guardaGasto(f){
+  const v=lerNum(f.valor.value);$('#m-em').textContent=f.em.value?'Essa data ainda não chegou. Para o que vem pela frente, use Novo prazo.':'Falta a data.';
+  const ruins=[[f.valor,!(v>0)],[f.titulo,!f.titulo.value.trim()],[f.em,!f.em.value||falta(f.em.value)>0]].filter(([e,r])=>marca(e,r));if(ruins.length)return ruins[0][0].focus();
+  const antes=structuredClone(S),g=S.gastos.find(g=>g.id===f.dataset.id),novo={titulo:f.titulo.value.trim(),posto:f.posto.value,cat:f.cat.value,valor:v,em:f.em.value,arquivo:f.arq.files[0]?.name||g?.arquivo||''};
+  g?Object.assign(g,novo):S.gastos.push({id:id(),...novo});
+  folha.close();torra(g?'Gasto alterado':`${dinheiro(v)} anotados`,antes);
+}
+function apagaGasto(i){const antes=structuredClone(S);S.gastos=S.gastos.filter(g=>g.id!==i);folha.close();torra('Gasto apagado',antes)}
+const planilhaGastos=()=>['Data\tO que foi\tPosto\tTipo\tValor',...listaGastos().map(g=>[br(g.em),g.titulo,lugar(g.posto),CATS[g.cat],g.valor.toFixed(2).replace('.',',')].join('\t'))].join('\n');
+
+/* ---------- rotina do dia: o que se repete todo dia, com hora marcada ---------- */
+const horaBr=h=>{const[a,b]=h.split(':');return+a+'h'+(b==='00'?'':b)};
+const horaAgora=()=>{const x=new Date();return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+const feitaEm=(r,data)=>r.feitas.find(f=>f.em===data);
+const rotinaDe=i=>S.rotinas.find(r=>r.id===i);
+/* só vira pendência depois da hora. A que acumula, como o LMC, segue cobrando nos dias seguintes.
+   Vários dias em aberto contam como uma pendência só, que se resolve do mais antigo para o mais novo. */
+function rotinasPendentes(){
+  const L=[];
+  for(const r of S.rotinas){
+    const F=[];for(let n=r.acumula?-7:0;n<=0;n++){const x=iso(d(n));if(x>=r.de&&!feitaEm(r,x)&&(n||horaAgora()>=r.hora))F.push(x)}
+    if(!F.length)continue;const data=F[0],n=falta(data),varios=F.length>1;
+    L.push({ch:`r:${r.id}:${data}`,tipo:'rotina',rot:r,posto:r.posto,resp:r.resp,data,titulo:varios?`${r.nome}, ${F.length} dias em aberto`:n?`${r.nome} de ${ddmm(data)}`:r.nome,
+      sub:varios?`O mais antigo é de ${ddmm(data)}.`:n===-1?'Ninguém fez ontem.':n?`Ninguém fez em ${ddmm(data)}.`:`A hora marcada era ${horaBr(r.hora)}.`});
+  }
+  return L;
+}
+const contaRotina=()=>{const R=visiveis(S.rotinas),hj=iso(HOJE);return[R.filter(r=>feitaEm(r,hj)).length,R.length]};
+function estadoRotina(r,data=iso(HOJE)){
+  const f=feitaEm(r,data),hj=data===iso(HOJE);
+  if(f)return{k:'feita',t:`Feita${f.hora?` às ${horaBr(f.hora)}`:''} por ${primeiro(f.quem)}${f.foto?', com foto':''}${f.nota?'. Tinha problema':''}`};
+  if(hj&&horaAgora()<r.hora)return{k:'espera',t:`Até as ${horaBr(r.hora)}`};
+  return{k:'falta',t:hj?`Passou das ${horaBr(r.hora)} e ninguém fez`:'Ninguém fez'};
+}
+const SEMANA=['dom','seg','ter','qua','qui','sex','sáb'];
+function pintaRotina(){
+  const[f,t]=contaRotina(),nao=visiveis(rotinasPendentes()),hj=iso(HOJE),dias=[-6,-5,-4,-3,-2,-1,0].map(n=>iso(d(n)));
+  const marca7={feita:['check','feita'],falta:['x','ninguém fez'],espera:['clock','ainda não chegou a hora'],antes:['','ainda não existia']};
+  $('#t-rotina').innerHTML=`<a class="volta" href="#hoje">${ic('chevron-left')}Hoje</a>
+  <div class="cabeca"><div><h1>${t?`Rotina de hoje: ${f} de ${t} ${plural(t,'feita','feitas')}`:'Rotina do dia'}</h1><p>${nao.length?`<b class="falta-fazer">${nao.length>1?`${nao.length} atrasadas, a começar por`:'Falta fazer:'} ${esc(nao[0].titulo)}, ${esc(POSTOS[nao[0].posto])}.</b> `:''}Cada uma tem hora, lista do que conferir e o nome de quem fez. Passou da hora, vira pendência e cobra.</p></div>
+    <div class="acoes-tela so-mesa"><button class="bt forte" data-a="nova-rotina">${ic('plus')}Nova rotina</button></div></div>
+  ${t?`<div class="rotinas">${Object.entries(POSTOS).filter(([k])=>!posto||posto===k).map(([k,nome])=>{
+    const R=S.rotinas.filter(r=>r.posto===k).sort((a,b)=>a.hora<b.hora?-1:1);if(!R.length)return'';
+    const atrasadas=rotinasPendentes().filter(z=>z.posto===k&&z.data<hj);
+    return`<section><h2>${nome}</h2><ul class="fila">
+      ${atrasadas.map(z=>`<li class="rot"><button class="linha" data-a="ver-rotina" data-id="${z.rot.id}"><span class="data tarde">${ddmm(z.data)}</span><span class="oque"><b>${esc(z.rot.nome)}</b><span class="passou">${z.sub.slice(0,-1)}</span></span></button><button class="bt" data-a="fazer" data-id="${z.rot.id}" data-dia="${z.data}">Fazer<span class="so-leitor"> ${esc(z.rot.nome)} de ${ddmm(z.data)}</span></button></li>`).join('')}
+      ${R.map(r=>{const s=estadoRotina(r);return`<li class="rot"><button class="linha" data-a="ver-rotina" data-id="${r.id}"><span class="data">${horaBr(r.hora)}</span><span class="oque"><b>${esc(r.nome)}</b><span class="${s.k==='falta'?'passou':''}">${esc(s.t)}</span></span></button>${s.k==='feita'?`<span class="pronta">${ic('circle-check')}</span>`:`<button class="bt" data-a="fazer" data-id="${r.id}" data-dia="${hj}">Fazer<span class="so-leitor"> ${esc(r.nome)}</span></button>`}</li>`}).join('')}</ul>
+      <div class="painel-g"><table class="semana-rot"><caption>Últimos 7 dias</caption><thead><tr><td></td>${dias.map(x=>`<th scope="col" ${x===hj?'class="agora"':''}>${SEMANA[deIso(x).getDay()]}<b>${x.slice(8)}</b></th>`).join('')}</tr></thead>
+      <tbody>${R.map(r=>`<tr><th scope="row">${esc(r.nome)}</th>${dias.map(x=>{const k=x<r.de&&!feitaEm(r,x)?'antes':estadoRotina(r,x).k,[i,t]=marca7[k];return`<td class="${k}">${i?ic(i):''}<span class="so-leitor">${t}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`}).join('')}</div>`
+  :`<div class="fila vazio">${ic('clipboard-check')}<h3>Nenhuma rotina ainda</h3><p class="apoio">Abertura, fechamento, registro do LMC: o que o posto faz todo dia entra aqui com hora marcada.</p></div>`}`;
+}
+/* a lista de conferência que a pessoa preenche no celular */
+function fazer(i,data=iso(HOJE)){
+  const r=rotinaDe(i);if(!r)return;if(feitaEm(r,data))return verRotina(i);
+  const n=falta(data),s=estadoRotina(r,data),ch=`r:${r.id}:${data}`;
+  abre(esc(r.nome),`<p class="apoio">${lugar(r.posto)}. ${n?`Dia ${br(data)}`:`Hoje, até as ${horaBr(r.hora)}`}.</p>
+  ${s.k==='falta'?caixa('erro','triangle-alert',n?'Este dia ficou sem registro. Preencha agora e a cobrança para.':`${s.t}. Conclua agora e a cobrança para.`):''}
+  <form id="f-fazer" novalidate data-id="${i}" data-dia="${data}">
+    <fieldset class="confere"><legend>Confira e marque</legend>${r.itens.map((t,k)=>`<label class="escolhe"><input type="checkbox" name="item" value="${k}"><span>${esc(t)}</span></label>`).join('')}</fieldset>
+    <label class="campo"><span>Algo fora do lugar? Escreva aqui</span><textarea name="nota"></textarea><span class="dica">Vira uma pendência para amanhã, no nome de ${esc(primeiro(r.resp))}.</span><span class="falta">Marque todos os itens ou escreva o que está fora do lugar.</span></label>
+    ${r.foto?`<div><label class="campo"><span>Foto do local</span><input type="file" name="arq" accept="image/*"><span class="falta">Esta rotina pede uma foto.</span></label><button class="bt nu" type="button" data-a="foto-exemplo">${ic('camera')}Usar uma foto de exemplo</button></div>`:''}
+    <label class="campo"><span>Quem fez</span><select name="quem">${opcoesQuem(r.resp)}</select></label>
+    <div class="acoes"><button class="bt forte">Concluir</button>${acha(ch)?`<button class="bt" type="button" data-a="cobrar" data-ch="${ch}">${ic('message-circle')}Cobrar ${esc(primeiro(r.resp))}</button>`:''}</div></form>`);
+}
+function guardaFeita(f){
+  const r=rotinaDe(f.dataset.id),data=f.dataset.dia,marcados=$$('[name=item]:checked',f).length,nota=f.nota.value.trim(),foto=f.arq?.files[0]?.name||f.dataset.foto||'';
+  const ruimN=marca(f.nota,marcados<r.itens.length&&!nota),ruimF=!!f.arq&&marca(f.arq,!foto);
+  if(ruimN||ruimF)return(ruimN?f.nota:f.arq).focus();
+  const antes=structuredClone(S);fechaRotina(r,data,f.quem.value,foto,nota);
+  if(nota)S.prazos.push({id:id(),titulo:nota.length>80?nota.slice(0,77)+'...':nota,posto:r.posto,data:iso(d(1)),repete:'',resp:r.resp,valor:0,criado:iso(HOJE)});
+  folha.close();torra(nota?'Rotina concluída. O problema virou pendência para amanhã':'Rotina concluída',antes);
+}
+function fechaRotina(r,data,quem,foto='',nota=''){r.feitas.push({em:data,hora:data===iso(HOJE)?horaAgora():'',quem,foto,nota});solta(`r:${r.id}:${data}`)}
+function verRotina(i){
+  const r=rotinaDe(i);if(!r)return;const s=estadoRotina(r),dias=[0,-1,-2,-3,-4,-5,-6].map(n=>iso(d(n))).filter(x=>x>=r.de);
+  abre(esc(r.nome),`${caixa(s.k==='falta'?'erro':'',s.k==='feita'?'circle-check':s.k==='falta'?'triangle-alert':'clock',`Hoje: ${esc(s.t[0].toLowerCase()+s.t.slice(1))}.`)}
+  ${s.k==='feita'?'':`<div class="acoes"><button class="bt forte" data-a="fazer" data-id="${i}" data-dia="${iso(HOJE)}">Fazer agora</button></div>`}
+  <dl class="fatos"><dt>Posto</dt><dd>${lugar(r.posto)}</dd><dt>Hora</dt><dd>Todo dia, até as ${horaBr(r.hora)}</dd><dt>Responde</dt><dd>${esc(r.resp)}</dd><dt>Foto</dt><dd>${r.foto?'Obrigatória':'Não pede'}</dd><dt>Se ninguém fizer</dt><dd>${r.acumula?'Cobra até alguém preencher, mesmo nos dias seguintes':'Cobra no dia e fica marcado no histórico'}</dd></dl>
+  <section><h3>O que conferir</h3><ul class="lida">${r.itens.map(t=>`<li>${ic('check')}<div>${esc(t)}</div></li>`).join('')}</ul></section>
+  <section><h3>Últimos 7 dias</h3><ul class="log">${dias.map(x=>{const s=estadoRotina(r,x),f=feitaEm(r,x);return`<li class="${s.k==='falta'?'ruim':''}">${ic(s.k==='feita'?'check':s.k==='falta'?'x':'clock')}<div>${x===iso(HOJE)?'Hoje':br(x)}<p class="menor apoio">${esc(s.t)}.${f?.nota?` ${esc(f.nota)}`:''}</p></div></li>`}).join('')}</ul></section>
+  <div class="acoes juntas"><button class="bt nu" data-a="mudar-rotina" data-id="${i}">${ic('pencil')}Mudar</button><button class="bt nu" data-a="apagar-rotina" data-id="${i}">${ic('x')}Apagar</button></div>`);
+}
+function formRotina(i){
+  const r=rotinaDe(i)||{nome:'',posto:posto||'c',hora:'08:00',itens:[],foto:true,acumula:false,resp:RESP[posto||'c']};
+  abre(r.id?'Mudar rotina':'Nova rotina',`<form id="f-rotina" novalidate data-id="${r.id||''}">
+    <label class="campo"><span>Nome</span><input name="nome" autocomplete="off" value="${esc(r.nome)}"><span class="dica">Exemplo: Conferência do caixa da loja.</span><span class="falta">Dê um nome para a rotina.</span></label>
+    <div class="dupla"><label class="campo"><span>Posto</span><select name="posto">${opcoesPosto(r.posto)}</select></label><label class="campo"><span>Até que horas</span><input type="time" name="hora" value="${r.hora}"><span class="falta">Escolha a hora.</span></label></div>
+    <label class="campo"><span>O que conferir, um por linha</span><textarea name="itens" rows="5">${esc(r.itens.join('\n'))}</textarea><span class="falta">Escreva pelo menos um item.</span></label>
+    <label class="campo"><span>Quem responde</span><select name="resp">${opcoesQuem(r.resp)}</select></label>
+    <fieldset class="confere"><legend>Regras</legend>
+      <label class="escolhe"><input type="checkbox" name="foto" ${r.foto?'checked':''}><span><b>Pedir foto</b><small>Só conclui com uma foto do local.</small></span></label>
+      <label class="escolhe"><input type="checkbox" name="acumula" ${r.acumula?'checked':''}><span><b>Cobrar nos dias seguintes</b><small>Para o que não pode ficar em branco, como o LMC.</small></span></label></fieldset>
+    <div class="acoes"><button class="bt forte">Salvar rotina</button></div></form>`);
+}
+function guardaRotina(f){
+  const itens=f.itens.value.split('\n').map(t=>t.trim()).filter(Boolean),ruins=[[f.nome,!f.nome.value.trim()],[f.hora,!f.hora.value],[f.itens,!itens.length]].filter(([e,r])=>marca(e,r));if(ruins.length)return ruins[0][0].focus();
+  const antes=structuredClone(S),r=rotinaDe(f.dataset.id),novo={nome:f.nome.value.trim(),posto:f.posto.value,hora:f.hora.value,itens,foto:f.foto.checked,acumula:f.acumula.checked,resp:f.resp.value};
+  r?Object.assign(r,novo):S.rotinas.push({id:id(),de:iso(HOJE),feitas:[],...novo});
+  folha.close();torra(r?'Rotina alterada':`Rotina salva. Todo dia, até as ${horaBr(novo.hora)}`,antes);
+}
+function apagaRotina(i){const antes=structuredClone(S);S.rotinas=S.rotinas.filter(r=>r.id!==i);folha.close();torra('Rotina apagada',antes)}
 
 /* ---------- documentos ---------- */
 const MES=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -1069,7 +1363,7 @@ const pedidosAbertos=()=>{const T=prazos();return S.pedidos.map(q=>({...q,z:T.fi
 /* um grupo por pessoa: uma mensagem com tudo, em vez de uma por pendência */
 function grupos(){const G=new Map();pendentes().forEach(z=>G.set(z.resp,[...(G.get(z.resp)||[]),z]));return[...G].map(([nome,itens])=>({nome,itens,cobrar:itens.filter(z=>!combinado(z))}))}
 const porPessoa=()=>grupos().filter(g=>g.cobrar.length);
-const atraso=z=>z.tipo==='pessoa'&&!z.x?'falta enviar':z.dias<0?`${-z.dias} ${plural(-z.dias,'dia','dias')} de atraso`:z.dias===0?'é para hoje':`até ${ddmm(z.data)}`;
+const atraso=z=>z.rot&&!z.dias?`era até as ${horaBr(z.rot.hora)}`:z.tipo==='pessoa'&&!z.x?'falta enviar':z.dias<0?`${-z.dias} ${plural(-z.dias,'dia','dias')} de atraso`:z.dias===0?'é para hoje':`até ${ddmm(z.data)}`;
 const itemTexto=z=>z.tipo==='meta'?perguntaMeta(z.m):`${z.titulo}: ${atraso(z)}`;
 function textoCobranca(nome,L){
   const postos=[...new Set(L.map(z=>lugar(z.posto)))],so=L.length===1;
@@ -1184,7 +1478,7 @@ function textoResumo(){
   const T=prazos(),tarde=z=>z.dias<0||(z.tipo==='pessoa'&&!z.x),L=[`Resumo de ${br(iso(HOJE))}`];
   for(const[k,v]of Object.entries(POSTOS)){const A=T.filter(z=>z.posto===k&&tarde(z));L.push('',`*${v}*`,A.length?`${A.length} fora do prazo. O mais antigo: ${A[0].titulo}, ${atraso(A[0])}.`:'Nada fora do prazo.');
     for(const m of S.metas.filter(m=>m.posto===k&&!acabou(m)))L.push(`${m.nome}: ${deQtd(total(m),m)}. ${ritmo(m).t}.`)}
-  const P=T.filter(z=>z.tipo!=='meta'&&z.dias>=0&&z.dias<=30),v=P.reduce((s,z)=>s+(z.valor||0),0),Q=pedidosAbertos().length,C=S.chegadas.length;
+  const P=T.filter(z=>z.tipo!=='meta'&&z.tipo!=='rotina'&&z.dias>=0&&z.dias<=30),v=P.reduce((s,z)=>s+(z.valor||0),0),Q=pedidosAbertos().length,C=S.chegadas.length;
   L.push('','*Próximos 30 dias*',`${P.length} ${plural(P.length,'prazo','prazos')}${v?`, ${dinheiro(v)} previstos`:''}.`);
   if(Q||C)L.push('','*Esperando você*',junta([Q&&`${Q} ${plural(Q,'pedido de prazo','pedidos de prazo')}`,C&&`${C} ${plural(C,'documento para conferir','documentos para conferir')}`].filter(Boolean))+'.');
   return L.join('\n');
@@ -1209,13 +1503,13 @@ const acha=ch=>prazos().find(z=>z.ch===ch);
 
 /* ---------- adicionar ---------- */
 const NOVOS=[['enviar','upload','Documento','Foto ou PDF. A validade é lida do arquivo.'],['novo-prazo','calendar-plus','Prazo','Conta, contrato, manutenção ou qualquer data.'],
-  ['colar','clipboard-list','Vários prazos de uma vez','Cole a lista do caderno ou da planilha.'],['nova-meta','target','Meta','Um número para acompanhar e cobrar toda semana.'],['nova-pessoa','user-plus','Funcionário','Exames e treinamentos entram sozinhos.']];
+  ['colar','clipboard-list','Vários prazos de uma vez','Cole a lista do caderno ou da planilha.'],['nova-meta','target','Meta','Um número para acompanhar e cobrar toda semana.'],['nova-pessoa','user-plus','Funcionário','Exames e treinamentos entram sozinhos.'],['novo-gasto','wallet','Gasto','Quanto saiu, de qual posto, com a nota.'],['nova-rotina','clipboard-check','Rotina do dia','O que conferir todo dia, com hora e foto.']];
 function mais(){abre('Adicionar',`<ul class="escolhas">${NOVOS.map(([a,i,t,s])=>`<li><button data-a="${a}">${ic(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chevron-right')}</button></li>`).join('')}</ul>`)}
 
 /* ---------- prazo ---------- */
 const FEITO={tarefa:['upload','Mandar comprovante'],prazo:['check','Marcar como feito'],pedir:['check','Já pedi a renovação'],doc:['upload','Enviar documento novo'],pessoa:['upload','Enviar documento novo']};
 function verPrazo(ch){
-  const z=acha(ch);if(!z)return;if(z.m)return verMeta(z.m.id);
+  const z=acha(ch);if(!z)return;if(z.rot)return fazer(z.rot.id,z.data);if(z.m)return verMeta(z.m.id);
   const A=avisosDados(z),t=z.dias<0,c=combinado(z),L=z.livre,cor=t?'erro':z.dias<=30?'perto':'',[icone,rotulo]=FEITO[z.pedir?'pedir':z.tipo],liga=z.x?z.x.id:z.tarefa&&doc(z.tarefa.doc)?z.tarefa.doc:'';
   const de=L?.pessoa&&pessoa(L.pessoa)||z.p;
   abre(esc(z.titulo),`${caixa(cor,t?'triangle-alert':'clock',z.tipo==='pessoa'&&!z.x?'Ainda falta enviar.':t?`Passou do prazo há ${-z.dias} ${plural(-z.dias,'dia','dias')}.`:z.dias===0?'O prazo é hoje.':`Faltam ${z.dias} ${plural(z.dias,'dia','dias')}.`)}
@@ -1331,7 +1625,7 @@ function formConfere(m){
   <label class="campo" id="c-pessoa"><span>Funcionário</span><select name="pessoa"><option value="">Escolha</option>${S.pessoas.map(p=>`<option value="${p.id}" ${p.id===x.pessoa?'selected':''}>${esc(p.nome)}</option>`).join('')}</select><span class="falta">Escolha o funcionário.</span></label>
   <div class="dupla"><label class="campo"><span>Emissão</span><input type="date" name="de" value="${x.de}" required><span class="falta">Falta a data.</span></label><label class="campo"><span>Válido até</span><input type="date" name="ate" value="${x.ate}" required><span class="falta" id="m-ate">Falta a data.</span></label></div>
   <label class="campo" id="c-numero"><span>Número, se tiver</span><input name="numero" value="${esc(x.numero)}" autocomplete="off"></label>
-  <fieldset id="c-achados"><legend>O laudo pediu algum conserto?</legend><p class="menor apoio">Cada um vira uma pendência e cobra até alguém mandar o comprovante.</p><div id="achados-l" style="display:grid;gap:14px"></div><div><button type="button" class="bt" data-a="mais-achado">Adicionar conserto</button></div></fieldset>
+  ${campoCusto()}<fieldset id="c-achados"><legend>O laudo pediu algum conserto?</legend><p class="menor apoio">Cada um vira uma pendência e cobra até alguém mandar o comprovante.</p><div id="achados-l" style="display:grid;gap:14px"></div><div><button type="button" class="bt" data-a="mais-achado">Adicionar conserto</button></div></fieldset>
   <div class="acoes"><button class="bt forte">Guardar</button><button type="button" class="bt" data-a="trocar">Trocar arquivo</button></div></form>`);
   (x.achados||[]).forEach(a=>maisAchado(...a));ajustaForm();
 }
@@ -1345,11 +1639,12 @@ function guardaForm(f){
   const p=T.p?pessoa(f.pessoa.value):null;
   const x={id:id(),tipo:f.tipo.value,posto:p?p.posto:f.posto.value,pessoa:p?p.id:undefined,numero:T.p?'':f.numero.value.trim(),de:f.de.value,ate:f.ate.value,via:rasc.via,por:rasc.por,em:iso(HOJE),arquivo:rasc.arquivo,url:rasc.url,img:rasc.img};
   const ach=T.laudo?$$('.achado',f).map(l=>[$('[data-ach]',l).value.trim(),$('[data-achp]',l).value||iso(d(15))]).filter(a=>a[0]):[];
-  guarda(x,ach,rasc.chegada);
+  guarda(x,ach,rasc.chegada,false,lerNum(f.valor?.value||''));
 }
-function guarda(x,ach=[],chegada,quieto){
+const campoCusto=v=>`<label class="campo"><span>Quanto custou, se teve custo</span><input name="valor" inputmode="decimal" autocomplete="off" placeholder="R$" value="${v?dinheiro(v).slice(3):''}"><span class="dica">Entra em Gastos com este comprovante.</span></label>`;
+function guarda(x,ach=[],chegada,quieto,valor=0){
   const antes=structuredClone(S),abertasAntes=new Map(prazos().filter(z=>z.dias<0||(z.tipo==='pessoa'&&!z.x)).map(z=>[z.ch.startsWith('d:')?z.x.tipo+z.posto:z.ch,z.titulo]));
-  S.docs.push(x);ach.forEach(([t,p])=>S.tarefas.push({id:id(),titulo:t,doc:x.id,posto:x.posto,prazo:p}));
+  S.docs.push(x);if(valor>0)anotaGasto(nomeDoc(x),x.posto,x.pessoa?'equipe':'docs',valor,x.arquivo||'');ach.forEach(([t,p])=>S.tarefas.push({id:id(),titulo:t,doc:x.id,posto:x.posto,prazo:p}));
   if(chegada)S.chegadas=S.chegadas.filter(q=>q.id!==chegada);
   const ainda=new Set(prazos().filter(z=>z.dias<0).map(z=>z.ch.startsWith('d:')?z.x.tipo+z.posto:z.ch)),fechou=[...abertasAntes].filter(([k])=>!ainda.has(k)).map(([,t])=>t);
   fechou.forEach(t=>S.feitas.unshift({titulo:t,posto:x.posto,resp:RESP[x.posto],em:iso(HOJE),nota:'Documento novo guardado',arquivo:x.arquivo||'',guardado:x.id}));
@@ -1364,19 +1659,20 @@ function guarda(x,ach=[],chegada,quieto){
   <div class="acoes"><button class="bt forte" data-a="fechar">Pronto</button><button class="bt" data-a="doc" data-id="${x.id}">Ver documento</button><button class="bt nu" data-a="enviar">Enviar outro</button></div></div>`);
 }
 function resolver(ch){
-  const z=acha(ch);if(!z)return;if(z.m)return informar(z.m.id);const livre=z.tipo==='prazo';
+  const z=acha(ch);if(!z)return;if(z.rot)return fazer(z.rot.id,z.data);if(z.m)return informar(z.m.id);const livre=z.tipo==='prazo';
   if(z.tipo!=='tarefa'&&!livre&&!z.pedir)return enviar({tipo:z.tipo==='pessoa'?z.t:z.x.tipo,posto:z.posto,pessoa:z.p?.id||''});
   aberta='resolver';
   abre(z.pedir?'Renovação pedida':livre?'Marcar como feito':'Resolver pendência',`<p><b>${esc(z.titulo)}</b><br><span class="apoio">${lugar(z.posto)}${livre&&z.livre.repete?`. Repete ${REPETE[z.livre.repete].toLowerCase()}`:''}</span></p>
   <form id="f-resolve" data-ch="${ch}" novalidate><label class="campo"><span>${z.pedir?'Protocolo do pedido':livre?'Comprovante, foto ou nota fiscal':'Foto do conserto ou nota fiscal'}</span><input type="file" name="arq" accept="application/pdf,image/*"></label>
   <label class="campo"><span>${z.pedir?'Número do protocolo':'Sem comprovante? Escreva o que foi feito'}</span><textarea name="nota"></textarea><span class="falta">Anexe um arquivo ou escreva o que foi feito. Sem isso a cobrança continua.</span></label>
+  ${z.pedir?'':campoCusto(z.livre?.valor)}
   <div class="acoes"><button class="bt forte">${z.pedir?'Registrar pedido':livre?'Marcar como feito':'Marcar como resolvida'}</button></div></form>`);
 }
 function fechaResolve(f){
   const z=acha(f.dataset.ch),arq=f.arq.files[0],nota=f.nota.value.trim();
   if(marca(f.nota,!arq&&!nota)){f.nota.focus();return}
   const antes=structuredClone(S);let volta='';
-  if(z.pedir){doc(z.x.id).protocolo={em:iso(HOJE),nota:nota||arq.name};solta(z.ch)}else volta=conclui(z,nota,arq?.name);
+  if(z.pedir){doc(z.x.id).protocolo={em:iso(HOJE),nota:nota||arq.name};solta(z.ch)}else volta=conclui(z,nota,arq?.name,lerNum(f.valor?.value||''));
   folha.close();torra(z.pedir?'Pedido registrado':volta?`Feito. O próximo ficou para ${br(volta)}`:z.livre?'Feito. A cobrança parou':'Resolvida. A cobrança parou',antes);
 }
 
@@ -1425,7 +1721,7 @@ function conversaCobranca(k){
   }
   if(k==='foto'){
     falou(`${ic('paperclip')} IMG-WA0031.jpg`);
-    if(z.tipo==='tarefa'||z.tipo==='prazo'){const prox=conclui(z,'Foto pelo WhatsApp','IMG-WA0031.jpg');pinta();return responde(`Recebi e guardei. Parei de cobrar este.${prox?` O próximo ficou para ${br(prox)}.`:''}`,fimDoPapo())}
+    if(z.tipo==='tarefa'||z.tipo==='prazo'||z.rot){const prox=conclui(z,'Foto pelo WhatsApp','IMG-WA0031.jpg');pinta();return responde(`Recebi e guardei. Parei de cobrar este.${prox?` O próximo ficou para ${br(prox)}.`:''}`,fimDoPapo())}
     if(z.pedir){doc(z.x.id).protocolo={em:iso(HOJE),nota:'Protocolo pelo WhatsApp'};pinta();return responde('Recebi o protocolo. Parei de cobrar este.',fimDoPapo())}
     const t=z.tipo==='pessoa'?z.t:z.x.tipo,n=z.p?CICLO(t,z.p):t==='lo'?1825:t==='avcb'?1095:365;
     P.novo={tipo:t,posto:z.posto,pessoa:z.p?.id,numero:'',de:iso(d(-1)),ate:iso(d(n-1)),arquivo:'IMG-WA0031.jpg'};
@@ -1449,6 +1745,12 @@ async function copia(t,ok){try{await navigator.clipboard.writeText(t);torra(ok)}
 const AC={
   enviar:e=>enviar({tipo:e.dataset.tipo,posto:e.dataset.posto,pessoa:e.dataset.pessoa}),
   trocar:()=>enviar(pre),aba:e=>enviar(pre,e.dataset.k),exemplo:e=>exemplo(e.dataset.e),fechar:()=>folha.close(),
+  'novo-gasto':()=>formGasto(),'mudar-gasto':e=>formGasto(e.dataset.id),'ver-gasto':e=>verGasto(e.dataset.id),'apagar-gasto':e=>apagaGasto(e.dataset.id),
+  'copiar-gastos':()=>copia(planilhaGastos(),'Gastos copiados. Cole na planilha'),
+  cat:e=>{const k=e.dataset.k;cat=cat===k?'':k;pintaGastos();$(`.barras [data-k="${k}"]`)?.focus()},
+  'nova-rotina':()=>formRotina(),'mudar-rotina':e=>formRotina(e.dataset.id),'ver-rotina':e=>verRotina(e.dataset.id),'apagar-rotina':e=>apagaRotina(e.dataset.id),
+  fazer:e=>fazer(e.dataset.id,e.dataset.dia),
+  'foto-exemplo':e=>{const f=e.closest('form');f.dataset.foto='foto-do-local.jpg';marca(f.arq,false);e.innerHTML=ic('circle-check')+'Foto de exemplo anexada'},
   mais,pasta,'mandar-pasta':e=>manda(textoPasta(e.dataset.p),'Lista copiada'),
   'filtra-posto':e=>{posto=posto===e.dataset.p?'':e.dataset.p;pinta();$(`[data-a="filtra-posto"][data-p="${e.dataset.p}"]`)?.focus()},
   resumo:verResumo,'copiar-resumo':()=>copia(folha.dataset.texto,'Resumo copiado'),
@@ -1469,11 +1771,11 @@ const AC={
   copiar:e=>{const x=doc(e.dataset.id);copia(`${nomeDoc(x)}, ${POSTOS[x.posto]}${x.numero?', nº '+x.numero:''}, de ${br(x.de)} a ${br(x.ate)}`,'Dados copiados')},
   'copiar-email':()=>copia('jatoba@documentos.exemplo','Endereço copiado'),
   falar:e=>conversa(e.dataset.k),desfazer:()=>{if(desfaz){S=desfaz;desfaz=null;if(folha.open)folha.close();else pinta();torra('Desfeito')}},
-  recomecar:()=>{const antes=JSON.stringify(S,semArquivo)===ORIGEM?null:structuredClone(S);S=semente();posto=consulta=filtro='';cob='aberto';cursor=iso(HOJE);if(folha.open)folha.close();else pinta();torra('Dados de exemplo de volta',antes)}
+  recomecar:()=>{const antes=JSON.stringify(S,semArquivo)===ORIGEM?null:structuredClone(S);S=semente();posto=consulta=filtro=cat='';cob='aberto';cursor=iso(HOJE);if(folha.open)folha.close();else pinta();torra('Dados de exemplo de volta',antes)}
 };
 function procura(q){consulta=q;const{a,b}=interpreta(q);if(a){const alvo=a===b?a:a.slice(0,4)===b.slice(0,4)&&a.slice(5,7)!==b.slice(5,7)?a.slice(0,4)+'-07-01':a;if(deIso(alvo)>=T0&&deIso(alvo)<=d(730))moveCursor(alvo)}pintaAchados()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){if(!folha.open)gatilho={...b.dataset};AC[b.dataset.a]?.(b);return}if(e.target===folha&&!mexeu){const r=folha.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top)folha.close()}});
-const ENVIOS={'f-doc':guardaForm,'f-resolve':fechaResolve,'f-pessoa':guardaPessoa,'f-prazo':guardaPrazo,'f-lista':guardaLista,'f-numero':guardaNumero,'f-meta':guardaMeta,'f-cobrar':enviaCobranca,'f-todos':enviaTodos,'f-papo':numeroNoPapo};
+const ENVIOS={'f-doc':guardaForm,'f-resolve':fechaResolve,'f-pessoa':guardaPessoa,'f-prazo':guardaPrazo,'f-lista':guardaLista,'f-numero':guardaNumero,'f-meta':guardaMeta,'f-cobrar':enviaCobranca,'f-todos':enviaTodos,'f-papo':numeroNoPapo,'f-gasto':guardaGasto,'f-rotina':guardaRotina,'f-fazer':guardaFeita};
 /* o que muda enquanto a pessoa preenche */
 const AO_VIVO={'f-prazo':previaPrazo,'f-lista':previaLista,'f-numero':previaNumero,'f-meta':previaMeta,'f-cobrar':religaZap,'f-todos':contaTodos};
 function vivo(t){const f=t.closest?.('form');if(f&&folha.contains(f)&&f.id!=='f-papo')mexeu=true;if(f)AO_VIVO[f.id]?.(f)}
@@ -1502,6 +1804,8 @@ pinta();
 /* no celular o botão de adicionar encolhe ao descer a página, para não cobrir o texto */
 let rolou=scrollY;
 addEventListener('scroll',()=>{const d=scrollY-rolou;if(Math.abs(d)<10)return;rolou=scrollY;$('#flutua').classList.toggle('curta',d>0&&scrollY>60)},{passive:true});
+/* aberto de um dia para o outro: refaz as contas de prazo quando a pessoa volta, sem perder o que ela está preenchendo */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!folha.open&&iso(new Date())!==iso(HOJE))location.reload()});
 /* instalado na tela de início: só no site publicado, porque o arquivo aberto do WhatsApp não tem de onde carregar isto */
 if(location.protocol==='https:'){
   document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gestão">');
