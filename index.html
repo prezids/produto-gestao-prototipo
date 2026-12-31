@@ -356,7 +356,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--tinta);width:20px;heig
 
 .i-p>header{min-height:44px;margin:-8px 0 6px}
 @media(min-width:861px){[data-s=inicio] .m-area{margin-bottom:-20px}[data-s=inicio] .m-corpo{padding-bottom:20px}}
-@media(max-width:860px){.i-lista span b{white-space:normal}.i-p>header{margin:-4px 0 4px}.i-p [role=rowheader]>button,.i-p li>button{min-height:44px}}
+@media(max-width:860px){.i-lista span b{white-space:normal}.i-atraso p>button{padding-block:11px;margin-block:-11px}.i-p>header{margin:-4px 0 4px}.i-p [role=rowheader]>button,.i-p li>button{min-height:44px}}
 /* Um por vez: a cor é a situação. A mesma carta serve à fila e à ficha do computador. */
 body{transition:background-color .25s ease-out}
 body[data-e=tarde]{--fundo:var(--s-tarde)}body[data-e=perto]{--fundo:var(--s-perto)}body[data-e=ok]{--fundo:var(--s-ok)}body[data-e=fim]{--fundo:var(--s-fim)}
@@ -459,7 +459,7 @@ body[data-e=tarde]{--fundo:var(--s-tarde)}body[data-e=perto]{--fundo:var(--s-per
 /* tabelas do relatório: soltas das regras da tabela de trabalho */
 .m .l table{display:table;width:100%;border-collapse:collapse}.m .l thead{display:table-header-group}.m .l tbody{display:table-row-group}
 .m .l tr,.m .l tbody tr:hover{display:table-row;background:none;cursor:auto;box-shadow:none}
-.m .l thead th{position:static;height:auto;background:none;border:0;text-align:left;font-weight:600;font-size:15px;color:var(--tinta);padding:0 18px 9px 0;white-space:normal;vertical-align:bottom}
+.m .l thead th{position:static;height:auto;background:none;border:0;text-align:left;font-weight:400;font-size:15px;color:var(--suave);padding:0 18px 9px 0;white-space:normal;vertical-align:bottom}
 .m .l tbody th,.m .l tbody td,.m .l tfoot th,.m .l tfoot td{height:auto;text-align:left;font-size:16px;font-weight:400;color:var(--tinta);padding:12px 18px 12px 0;border:0;border-top:1px solid var(--linha);white-space:normal;max-width:none;overflow:visible}
 .m .l tr>:first-child:not(.m-m){padding-left:0}.m .l tr>:last-child{padding-right:0}.m .l tbody tr:hover>*{background:none}.m .l tbody th{min-width:0}
 .m .l-postos td,.m .l-postos th{vertical-align:top}.m .l-postos td b{font-weight:560;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-right:10px}.l-postos td span{color:var(--suave)}
@@ -471,7 +471,7 @@ body[data-e=tarde]{--fundo:var(--s-tarde)}body[data-e=perto]{--fundo:var(--s-per
 .l-mes{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 20px}.l-mes+.l-mes{border-top:1px solid var(--linha);margin-top:10px;padding-top:10px}.l-mes h3{padding-top:8px}
 .l-mes h3::first-letter{text-transform:uppercase}
 .l-mes li{display:grid;grid-template-columns:28px minmax(0,1fr) 72px 168px;gap:4px 12px;align-items:center;min-height:40px;padding:5px 0}.l .l-mes li+li{border:0}
-.l-mes li>b,.l-feito li>b{font-weight:400;text-align:right;color:var(--suave)}.l-mes span,.l-mes em{color:var(--suave)}.l-mes .d-link{justify-self:start}
+.l-mes li>b,.l-feito li>b{font-weight:400;text-align:right;color:var(--suave)}.l-mes span,.l-mes em{color:var(--suave)}.l-mes .d-link{justify-self:start;min-height:30px}
 .l-metas li{display:grid;grid-template-columns:minmax(0,1fr) 72px 150px minmax(0,190px) 140px;gap:6px 16px;align-items:center;padding:12px 0}.l-metas li:first-child{padding-top:0}
 .l-metas span{color:var(--suave)}.l-metas b{font-weight:500}.l-metas em.tarde{color:var(--tarde);font-weight:600}.l-metas em.perto{color:var(--perto);font-weight:600}.l-metas em.ok{color:var(--ok)}
 .l-feito li{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding:9px 0}.l-feito em{color:var(--suave);overflow-wrap:anywhere}
@@ -481,7 +481,7 @@ body[data-e=tarde]{--fundo:var(--s-tarde)}body[data-e=perto]{--fundo:var(--s-per
 @media(max-width:860px){
   .m .l thead tr>:first-child{padding:0 18px 9px 0}.m .l tbody tr>:first-child{border-top:1px solid var(--linha)}
   .m .l .l-postos tbody th{padding:17px 18px 12px 0}.m .l .l-gastos tbody th,.m .l .l-gastos tfoot th,.m .l .l-eq tbody th{padding:12px 18px 12px 0}
-  .l{padding:20px 16px 40px}.l-topo{padding-bottom:28px}.l-tit,.l-alvo,.l .d-forte,.l .d-leve,.l .d-link{min-height:44px}
+  .l{padding:20px 16px 40px}.l-topo{padding-bottom:28px}.l-tit,.l-alvo,.l .d-forte,.l .d-leve,.l .d-link{min-height:44px}.l-tit{min-width:44px}
   .l-dec li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.l-bot{display:grid;grid-template-columns:1fr 1fr}.l-bot button{justify-content:center;padding:0 8px}
 }
 @media(max-width:600px){
@@ -495,13 +495,64 @@ body[data-e=tarde]{--fundo:var(--s-tarde)}body[data-e=perto]{--fundo:var(--s-per
 @media print{
   @page{margin:14mm}
   html,body{height:auto;min-height:0;overflow:visible;background:#fff}
-  .m-topo,.m-indice,.m-baixo,.m-lote,.l-bot,.l-devendo button,.l-mes .d-link,#torrada,#folha{display:none!important}
+  .m-topo,.m-lado,.m-jeitos,.m-filtros,.l-limpa,.m-cab button,.l-ass svg,.m-indice,.m-baixo,.m-lote,.l-bot,.l-devendo button,.l-mes .d-link,.l-toque,#torrada,#folha{display:none!important}
   .m,.m-corpo,.m-rolo,#palco{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;padding-bottom:0!important;overflow:visible!important}
   .m-cab{height:auto;padding:0 0 10pt;border:0}.l{max-width:none;padding:0;font-size:10.5pt}.l-frase{font-size:25pt}.l-lide{font-size:12pt}.l-topo{padding-bottom:14pt}
   .l-sec{grid-template-columns:112pt 1fr;gap:16pt;padding:10pt 0 14pt}.l-dec li,.l-devendo li,.l-mes li,.l tr,.l-metas li{break-inside:avoid}.l-sec:has(.l-gastos),.l-sec:has(.l-postos){break-inside:avoid}
   .l-mes{grid-template-columns:58pt 1fr;gap:0 10pt}.l-mes li{grid-template-columns:18pt minmax(0,1fr) 48pt 74pt;min-height:0;padding:4pt 0}.l-mes h3{padding-top:3pt}
   .l .l-tit,.l .l-alvo{min-height:0}.m .l tfoot{display:table-row-group}
   .l-blocos i,.mt-barra,.mt-barra i,.mt-barra u{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* ---------- abas por área: números que filtram, tabelas e listas ---------- */
+.l-abas button{padding-inline:12px}
+body[data-s=relatorio] .m-filtros{gap:6px 4px}body[data-s=relatorio] .m-filtros button,body[data-s=relatorio] .m-gav summary{padding-inline:10px}
+.l-cap{font-weight:640;font-size:17px;color:var(--forte);margin-bottom:14px}
+.l-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 36px;padding:0;list-style:none}
+.l-nums button{width:100%;height:100%;min-height:84px;padding:13px 15px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:1px solid var(--linha);border-radius:var(--raio);transition:background .15s,border-color .15s}
+.l-nums button:hover{border-color:#9FB2AA}.l-nums button[aria-pressed=true]{background:var(--lima);border-color:#B4CD83}
+.l-nums b{font-weight:560;font-size:28px;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}.l-nums b.tarde{color:var(--tarde)}.l-nums b.perto{color:var(--perto)}
+.l-nums span{font-size:15px;line-height:1.25;color:var(--suave)}.l-nums button[aria-pressed=true] span{color:var(--tinta)}
+.m-indice .l-limpa{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;font-weight:600;color:var(--forte);white-space:nowrap}.m-indice .l-limpa svg{width:16px;height:16px}
+.m .l .l-tab{width:100%;border-collapse:collapse}
+.m .l .l-tab th,.m .l .l-tab td{text-align:left;vertical-align:baseline;padding:11px 16px 11px 0;font-weight:400;height:auto}
+.m .l .l-tab thead th{padding-top:0;color:var(--suave);font-size:15px;white-space:nowrap}.m .l .l-tab tbody th{font-weight:600;min-width:150px}
+.m .l .l-tab tbody tr{border-top:1px solid var(--linha)}.m .l .l-tab tbody tr>*{border:0}.m .l .l-tab td{font-variant-numeric:tabular-nums}
+.m .l .l-tab td.tarde,.l-cel em.tarde,.l-areas b.tarde{color:var(--tarde);font-weight:600}.m .l .l-tab td.perto{color:var(--perto);font-weight:600}.m .l .l-tab td.ok{color:var(--ok)}
+.m .l .l-tab th small,.m .l .l-rot th small{display:block;font-weight:400;font-size:15px;color:var(--suave)}
+.m .l .l-tab.l-valor th:last-child,.m .l .l-tab.l-valor td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.l-cel{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:32px;text-align:left}.l-cel b{font-weight:560;font-size:19px;line-height:1.2;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:4px}.l-cel:hover b{text-decoration-color:currentColor}.l-cel em{font-size:15px}.l-zero{color:var(--suave)}
+.l-ass li+li{border-top:1px solid var(--linha)}
+.l-ass button{display:grid;grid-template-columns:130px 118px minmax(0,1fr) auto 18px;gap:4px 18px;align-items:center;width:100%;min-height:52px;text-align:left}
+.l-ass b{font-weight:600}.l-ass strong{font-weight:560;font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.l-ass span{color:var(--suave)}.l-ass em{color:var(--tarde);font-weight:600}.l-ass svg{width:18px;height:18px;color:var(--suave);transition:transform .15s}.l-ass button:hover svg{transform:translateX(3px)}
+.l-areas li{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:6px 20px;align-items:center;min-height:48px;padding:8px 0}.l-areas .l-blocos{margin:0;flex-wrap:wrap}.l-blocos i.perto{background:var(--s-perto)}
+.l-mes h3 small{display:block;font-weight:400;font-size:15px;color:var(--suave);margin-top:3px}.l-mes.antes h3{color:var(--tarde)}.l-mes.antes li{grid-template-columns:44px minmax(0,1fr) 72px 168px}
+.l-seis li button{display:grid;grid-template-columns:92px minmax(0,1fr) 104px;gap:14px;align-items:center;width:100%;min-height:40px;text-align:left}
+.l-seis i{display:flex;gap:2px;height:18px}.l-seis u,.l-seis s{display:block;height:100%;border-radius:0 4px 4px 0;background:#7FA598;text-decoration:none}.l-seis u:has(+s){border-radius:0}.l-seis li.on u{background:var(--forte)}.l-seis s{background:#C9DDD4}.l-seis b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.l-seis li.on span,.l-seis li.on b{font-weight:640}.l-seis button:hover u{background:var(--forte)}
+.l-leg{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:15px;color:var(--suave)}.l-leg i{width:14px;height:14px;border-radius:3px;background:var(--forte)}.l-leg i.v{background:#C9DDD4;margin-left:12px}
+.l-rola{overflow-x:auto;position:relative}.m .l .l-rot{width:100%;border-collapse:collapse}.m .l .l-rot th,.m .l .l-rot td{padding:10px 6px;height:auto;text-align:center;vertical-align:middle;font-weight:400}.m .l .l-rot thead th{color:var(--suave);font-size:15px;white-space:nowrap;padding-top:0}.m .l .l-rot th:first-child{text-align:left;font-weight:600;padding-left:0;min-width:140px}.m .l .l-rot tbody tr{border-top:1px solid var(--linha)}
+.l-rot svg{width:19px;height:19px;color:var(--ok)}.l-rot .ruim svg,.l-rot .faltou svg{color:var(--tarde)}.l-rot td.faltou,.l-rot td.ruim{background:#FBECE9}
+.l-imp{display:grid;gap:10px;margin-top:18px}.l-imp button{display:grid;gap:3px;text-align:left;padding:15px 16px;border:1px solid var(--linha);border-radius:var(--raio)}.l-imp button:hover{border-color:var(--forte)}.l-imp b{font-weight:620}.l-imp span{color:var(--suave)}
+@media(max-width:860px){.l-nums{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:28px}.l-nums li:first-child:nth-last-child(odd){grid-column:1/-1}.l-nums button{min-height:76px}.l-nums b{font-size:25px}}
+@media(max-width:600px){
+  .m .l .l-tab,.m .l .l-tab tbody{display:block}.m .l .l-tab thead{display:none}
+  .m .l .l-tab tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding:12px 0 14px}
+  .m .l .l-tab tbody th{grid-column:1/-1;padding:0;min-width:0}.m .l .l-tab tbody td{display:block;padding:0;overflow-wrap:anywhere}.m .l .l-tab tbody td::before{content:attr(data-t);display:block;font-size:14px;font-weight:400;color:var(--suave)}
+  .m .l .l-tab.l-valor td:last-child{text-align:left}.l-cel{min-height:44px;min-width:44px}
+  .l-ass button{grid-template-columns:minmax(0,1fr) auto 18px;padding:10px 0}.l-ass strong{grid-column:2;grid-row:1}.l-ass span{grid-column:1;grid-row:2}.l-ass em{grid-column:2;grid-row:2;text-align:right}.l-ass svg{grid-column:3;grid-row:1/3}
+  .l-mes .d-link{min-height:44px}.l-mais{display:flex;width:100%;justify-content:center;margin-top:12px}
+  .l-areas li{grid-template-columns:minmax(0,1fr) auto}.l-areas .l-blocos{grid-column:1/-1;grid-row:2}
+  .l-mes.antes li{grid-template-columns:44px minmax(0,1fr) auto}.l-seis li button{grid-template-columns:82px minmax(0,1fr) 88px;gap:10px;min-height:44px}
+  .m .l .l-rot{table-layout:fixed;min-width:326px}.m .l .l-rot th:first-child{width:110px;min-width:0}.m .l .l-rot th,.m .l .l-rot td{padding-inline:1px}.m .l .l-rot thead th{white-space:normal;font-size:14px;line-height:1.25}.m .l .l-rot th small{font-size:14px}
+}
+.l-mais{display:none}
+/* no celular a lista comprida abre com dez linhas; no papel sai inteira */
+@media screen and (max-width:600px){.l-curta tbody tr:nth-child(n+11){display:none!important}.l-curta .l-mais{display:flex}}
+@media print{
+  .l+.l{break-before:page}.l-cap{font-size:12pt;margin-bottom:8pt}
+  .l-nums{display:flex;gap:18pt;margin-bottom:12pt}.l-nums button{min-height:0;padding:0;border:0;background:none!important}.l-nums b{font-size:17pt}.l-nums span{font-size:9.5pt}
+  .m .l .l-tab th,.m .l .l-tab td{padding:4pt 8pt 4pt 0;font-size:9.5pt}.m .l .l-tab tbody th{min-width:0}.l-ass button{min-height:0;padding:4pt 0;grid-template-columns:90pt 80pt 1fr auto}.l-ass strong{font-size:13pt}.l-areas li,.l-seis li button{min-height:0;padding:3pt 0}
+  .l-seis u,.l-seis s,.l-leg i,.l-rot td{print-color-adjust:exact;-webkit-print-color-adjust:exact}.l-tab tr,.l-areas li,.l-ass li,.l-rot tr{break-inside:avoid}
 }
 /* Peças que as vistas dividem */
 /* ---------- arrastar ---------- */
@@ -1249,7 +1300,7 @@ function pinta(){
 }
 function aoRota(){
   const[k,v]=location.hash.slice(2).split('/'),n=v&&JEITOS[k]?.find(x=>JV[x][0]===v);rota=visiveis().includes(k)?k:'inicio';if(k!==rota)history.replaceState(null,'','#/'+rota);
-  if(n!=null)JEITO[k]=n;PD.marca=[];jeitoVeste();SEC[rota].entra?.();
+  if(n!=null)JEITO[k]=n;PD.marca=[];jeitoVeste();SEC[rota].entra?.(v);
   fechaFolha();pinta();scrollTo(0,0);$$('[data-rola]',stage).forEach(e=>e.scrollTop=0);
 
 }
@@ -1840,93 +1891,303 @@ Object.assign(A,{
     torrada(ruim.length?`Rotina fechada. ${n1(N.length,'problema virou pendência','problemas viraram pendências')} para amanhã.`:'Rotina fechada, tudo certo',()=>{delete r.feito[iso(HOJE)];RM[id]=m;S.pend=S.pend.filter(y=>!N.includes(y))})},
   rtcobra:id=>{const r=rotina(id),p=poePend(`Explicar: ${r.nome.toLowerCase()} de ${rtDia(RT.dia)}`,r.posto,iso(d(1)),r.resp,'pista');cobra([p.id],['whats']);fechaFolha();pinta();torrada(`${primeiro(r.resp)} recebeu a pergunta`,()=>{S.pend=S.pend.filter(y=>y!==p)})}
 });
-/* Relatório: o mês numa página que o dono lê, imprime e manda. Pergunta: como estamos e quem está devendo?
-   As frases saem de roteiro fixo em cima dos dados, sem IA. */
-const RL={mes:0};
+/* Relatório: uma aba por área da plataforma, com os mesmos filtros em todas. Pergunta: como estamos e onde está o problema?
+   As frases saem de roteiro fixo em cima dos dados, sem IA. As abas estão em 71-relatorio-areas.js. */
+const RL={aba:'geral',mes:0,area:'',quem:'',f:{},dev:[],tudo:0,longa:0}; /* área e pessoa valem para todas as abas; f guarda o que é de cada uma */
 const rlFim=m=>m?iso(new Date(HOJE.getFullYear(),HOJE.getMonth()+m+1,0)):iso(HOJE);
-const rlMes=m=>rlFim(m).slice(0,7), rlOnde=()=>F.posto?`do ${POSTOS[F.posto]}`:'dos dois postos';
+const rlMes=m=>rlFim(m).slice(0,7), rlNo=()=>F.posto?`no ${POSTOS[F.posto]}`:'nos dois postos';
 const rlDif=(s,ref)=>Math.round((deIso(s)-deIso(ref))/DIA);
 const rlVale=(ch,ref)=>serie(ch).find(x=>x.de<=ref);
 const rlSit=ref=>[...new Set(S.docs.filter(x=>!F.posto||x.posto===F.posto).map(x=>x.ch))].map(ch=>rlVale(ch,ref)).filter(Boolean).map(x=>{const n=rlDif(x.ate,ref);return{x,n,e:n<0?'tarde':n<=30?'perto':'ok'}});
 
-function rlFrases(ref,sit){
-  const v=sit.filter(s=>s.e==='tarde'),p=sit.filter(s=>s.e==='perto'),ok=sit.length-v.length,mesAnt=rlFim(RL.mes-1),antes=rlSit(mesAnt).filter(s=>s.e==='tarde').length,L=abertas(F.posto).filter(q=>falta(q.prazo)<0),m=maiuscula(MESES[deIso(ref).getMonth()]);
-  const titulo=RL.mes
-    ?(v.length?`${m} fechou com ${n1(v.length,'documento vencido','documentos vencidos')}.`:`${m} fechou com todos os documentos valendo.`)
-    :(v.length||L.length?`${m} tem ${[v.length&&n1(v.length,'documento vencido','documentos vencidos'),L.length&&n1(L.length,'pendência atrasada','pendências atrasadas')].filter(Boolean).join(' e ')}.`:`${m} está em dia.`);
-  const corpo=[`Dos ${sit.length} documentos ${rlOnde()}, ${ok} ${RL.mes?'valiam':'valem'}${p.length?` e ${n1(p.length,'vence','vencem')} nos 30 dias seguintes`:''}. No fim de ${MESES[deIso(mesAnt).getMonth()]}, ${antes===0?'nenhum estava vencido':antes===1?'havia 1 vencido':`eram ${antes} vencidos`}.`];
-  if(!RL.mes&&L.length)corpo.push(`O atraso mais antigo: ${esc(L[0].titulo.replace(/^(.)/,x=>x.toLowerCase()))}, ${dias(-falta(L[0].prazo))}, com ${primeiro(L[0].resp)}.`);
-  return{titulo,corpo};
+/* a que área do posto cada coisa pertence: palavra do título, regra fixa */
+const RLPALAVRA=[['equipe',/exame|curso|férias|uniforme/i],['oleo',/óleo|separadora/i],['tanques',/tanque|estanque|lmc/i],['pista',/pista|bomba|mangueira|aditivada|cobertura|guias|compressor|google|abertura/i],['loja',/loja|caixa|maquininha|fechamento/i]];
+const rlLugar=t=>RLPALAVRA.find(([,r])=>r.test(t))?.[0]||'escritorio';
+const rlTrabalha=p=>/óleo/i.test(p.funcao)?'oleo':/frentista|pista/i.test(p.funcao)?'pista':/caixa|loja|atend/i.test(p.funcao)?'loja':'escritorio';
+
+/* ---------- filtros: o número de cada opção é sempre o tamanho da lista que ela abre ---------- */
+const rlRef=k=>rlFim(RLA[k].mes?RL.mes:0), rlCrus=k=>RLA[k].itens?RLA[k].itens(rlRef(k)):[];
+const rlDe=(C,i)=>[].concat(C.de(i)), rlSits=k=>{const o=RLA[k].campos.sit.ops;return typeof o==='function'?o(!RLA[k].mes||!RL.mes):o};
+function rlVal(k,c,T){
+  const C=RLA[k].campos[c];if(!C)return'';
+  if(c==='area')return RL.area;
+  if(c==='quem')return RL.quem&&T.some(i=>rlDe(C,i).includes(RL.quem))?RL.quem:'';
+  const v=RL.f[k]?.[c]??RLA[k].padrao?.[c]??'';
+  return c==='sit'?(rlSits(k).some(([o])=>o===v)?v:''):v;
 }
+const rlLista=(k,T,menos)=>Object.keys(RLA[k].campos).reduce((L,c)=>{const v=c===menos?'':rlVal(k,c,T);return v?L.filter(i=>rlDe(RLA[k].campos[c],i).includes(v)):L},T);
+const rlDaArea=(k,T)=>RL.area?T.filter(i=>rlDe(RLA[k].campos.area,i).includes(RL.area)):T;
+function rlOps(k,c,T){
+  const C=RLA[k].campos[c],v=rlVal(k,c,T),tem=new Set(T.flatMap(i=>rlDe(C,i)));
+  const O=C.nomes?Object.entries(C.nomes):[...tem].filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(x=>[x,x]);
+  return O.filter(([o])=>o&&(k==='geral'||o===v||tem.has(o)&&!C.fora?.includes(o)));
+}
+const rlMexeu=k=>!!(RL.area||(RLA[k].campos.quem&&rlVal(k,'quem',rlCrus(k)))||Object.entries(RL.f[k]||{}).some(([c,v])=>v!==(RLA[k].padrao?.[c]??'')));
+const rlNomeMes=ref=>{const D=deIso(ref);return`${MESES[D.getMonth()]} de ${D.getFullYear()}`};
+function rlRotulos(k){
+  const T=rlCrus(k);
+  return Object.entries(RLA[k].campos).map(([c,C])=>{const v=rlVal(k,c,T);return!v?'':c==='sit'?rlSits(k).find(([o])=>o===v)[1].toLowerCase():C.nomes?C.nomes[v]:v}).filter(Boolean);
+}
+const rlSub=()=>{const k=RL.aba,R=RLA[k];return RL.tudo?['Relatório inteiro',rlNomeMes(rlFim(RL.mes)),RL.area&&LUGARES[RL.area]].filter(Boolean).join(', '):[R.nome,R.mes?rlNomeMes(rlRef(k)):R.per,...rlRotulos(k)].filter(Boolean).join(', ')};
+
+/* ---------- peças ---------- */
 const rlSec=(t,nota,corpo)=>`<section class="l-sec"><header><h2>${t}</h2>${nota?`<p>${nota}</p>`:''}</header><div>${corpo}</div></section>`;
+/* tabela simples: [título, conteúdo, classe]. No celular cada linha vira um bloco com os nomes das colunas */
+const rlTab=(C,L,cls='')=>`<table class="l-tab ${cls}"><thead><tr>${C.map(c=>`<th scope="col">${c[0]}</th>`).join('')}</tr></thead><tbody>${L.map(i=>`<tr>${C.map((c,j)=>j?`<td data-t="${c[0]}" class="${c[2]?c[2](i):''}">${c[1](i)}</td>`:`<th scope="row">${c[1](i)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+function rlNums(k,T){
+  const C=RLA[k].campos.sit,O=rlSits(k),L=rlLista(k,T,'sit'),v=rlVal(k,'sit',T),val=RLA[k].conta||(X=>X.length);
+  if(!O.length)return'';
+  const b=(o,t,X,cor)=>`<li><button data-a="rlf:sit:${o}" aria-pressed="${v===o}"><b class="${X.length?cor:''}">${val(X)}</b><span>${t}</span></button></li>`;
+  return`<ul class="l-nums n${O.length+1}" aria-label="${C.nome}">${b('',C.todas,L,'')}${O.map(([o,t,cor])=>b(o,t,L.filter(i=>rlDe(C,i).includes(o)),cor||'')).join('')}</ul>`;
+}
+function rlArtigo(k,capa){
+  const R=RLA[k],ref=rlRef(k),agora=!R.mes||!RL.mes,T=rlCrus(k),L=R.itens?rlLista(k,T):[],nada=R.itens&&!L.length;
+  const[t,lide]=nada?[R.nada,rlMexeu(k)?'Nada passa pelos filtros escolhidos.':'']:R.frase(L,ref,agora);
+  return`<article class="l">${capa?`<p class="l-cap">${R.nome}</p>`:''}<header class="l-topo"><p class="l-frase">${t}</p>${lide?`<p class="l-lide">${lide}</p>`:''}</header>${R.campos.sit?rlNums(k,T):''}
+    ${nada&&!R.sempre?(rlMexeu(k)?`<button class="d-leve l-limpa" data-a="rllimpa">Limpar filtros</button>`:''):R.corpo(L,ref,agora)}</article>`;
+}
+/* o relatório inteiro só leva as abas que valem para o mês escolhido */
+const rlTodas=()=>Object.keys(RLA).filter(k=>!RL.mes||RLA[k].mes);
 
-function rlPostos(sit){
-  const cel=(po,g)=>{const L=sit.filter(s=>s.x.posto===po&&TIPOS[s.x.tipo].g===g),v=L.filter(s=>s.e==='tarde');if(!L.length)return'<td>Nada cadastrado</td>';
-    return`<td class="${v.length?'tarde':''}"><b>${L.length-v.length} de ${L.length}</b>${v.length?v.map(s=>`<button class="l-alvo" data-a="doc:${s.x.ch}:${s.x.id}">${s.x.pessoa?`${TIPOS[s.x.tipo].curto}, ${primeiro(pessoa(s.x.pessoa).nome)}`:TIPOS[s.x.tipo].curto}</button>`).join(''):'<span>em dia</span>'}</td>`}, P=F.posto?[F.posto]:['c','r'];
-  return`<table class="l-postos"><thead><tr><th scope="col"><span class="so-leitor">Assunto</span></th>${P.map(p=>`<th scope="col">${soPosto(p)}</th>`).join('')}</tr></thead><tbody>${GRUPOS.map((g,i)=>`<tr><th scope="row">${g}</th>${P.map(p=>cel(p,i)).join('')}</tr>`).join('')}</tbody></table>`;
-}
-function rlDevendo(){
-  const T=abertas(F.posto),ult=(L,f)=>L.map(f).filter(Boolean).sort((a,b)=>a.em<b.em?1:-1)[0];
-  const G=[...new Set(T.map(p=>p.resp))].map(q=>{const L=T.filter(p=>p.resp===q),t=L.filter(p=>falta(p.prazo)<0);return{q,L,t,c:ult(L,ultimaCobranca),f:ult(L,ultimaFala),pior:t[0]?-falta(t[0].prazo):0}}).sort((a,b)=>b.pior-a.pior||b.L.length-a.L.length);
-  return G.length?`<ol class="l-devendo">${G.map((g,i)=>`<li><div><h3>${g.q}</h3><p>${soPosto(g.L[0].posto)}</p></div>
-    <p class="l-carga"><span class="l-blocos" aria-hidden="true">${g.L.map(p=>`<i class="${falta(p.prazo)<0?'tarde':''}"></i>`).join('')}</span>${n1(g.L.length,'aberta','abertas')}${g.t.length?`, <b>${n1(g.t.length,'atrasada','atrasadas')}</b>`:''}</p>
-    <p>${g.pior?`Atraso maior: ${dias(g.pior)}. `:''}${g.c?`Última cobrança ${quando(g.c.em)}. `:'Ainda sem cobrança. '}${g.f?`Respondeu ${quando(g.f.em)}.`:'Nunca respondeu.'}</p>
-    <button class="d-leve" data-a="rlcobra:${i}" data-q="${g.q}">${ic('send')}Cobrar ${primeiro(g.q)}</button></li>`).join('')}</ol>`:'<p>Ninguém está devendo nada.</p>';
-}
-function rlSemana(){
-  const L=abertas(F.posto).filter(p=>falta(p.prazo)<=7);
-  return L.length?`<ol class="l-dec">${L.map(p=>`<li><div><button class="l-tit" data-a="pend:${p.id}">${p.titulo}</button><p><b class="${falta(p.prazo)<0?'tarde':''}">${prazoTxt(p)}</b>, ${primeiro(p.resp)}, ${soPosto(p.posto)}</p></div><span class="l-bot"><button class="d-leve" data-a="rladia:${p.id}">Dar mais 7 dias</button><button class="d-forte" data-a="pend:${p.id}">Fechar com prova</button></span></li>`).join('')}</ol>`:'<p>Nada para decidir nesta semana.</p>';
-}
-function rlVem(){
-  const L=vigentes(F.posto).filter(x=>falta(x.ate)>=0&&falta(x.ate)<=90).sort((a,b)=>a.ate<b.ate?-1:1),M=[...new Set(L.map(x=>x.ate.slice(0,7)))];
-  return M.length?M.map(m=>`<div class="l-mes"><h3>${MESES[+m.slice(5)-1]}</h3><ol>${L.filter(x=>x.ate.startsWith(m)).map(x=>{const p=S.pend.find(q=>q.renova===x.ch);return`<li><b>${+x.ate.slice(8)}</b><button class="l-tit" data-a="doc:${x.ch}:${x.id}">${nomeDoc(x)}</button><span>${soPosto(x.posto)}</span>${p?`<em>com ${primeiro(p.resp)}</em>`:`<button class="d-link" data-a="rlabre:${x.ch}">Passar para ${primeiro(CHEFE[x.posto])}</button>`}</li>`}).join('')}</ol></div>`).join(''):'<p>Nenhum documento vence nos próximos 90 dias.</p>';
-}
-function rlEquipe(ref){
-  const T=['aso','hemo','nr20','benz'],G=S.pessoas.filter(p=>p.adm<=ref&&(!F.posto||p.posto===F.posto));
-  return`<table class="l-eq"><thead><tr><th scope="col">Pessoa</th>${T.map(t=>`<th scope="col">${TIPOS[t].curto}</th>`).join('')}</tr></thead><tbody>${G.map(p=>`<tr><th scope="row"><button class="l-tit" data-a="pessoa:${p.id}">${p.nome}</button><small>${p.funcao}, ${soPosto(p.posto)}</small></th>${T.map(t=>{const x=rlVale(`${t}|${p.posto}|${p.id}`,ref);if(!x)return`<td class="vago" data-t="${TIPOS[t].curto}">não pede</td>`;const n=rlDif(x.ate,ref),e=n<0?'tarde':n<=30?'perto':'ok';return`<td class="${e}" data-t="${TIPOS[t].curto}">${n<0?`<b>vencido</b> ${curta(x.ate)}`:mesAno(x.ate)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
-}
-const rlMetas=()=>{const L=mtTodas().filter(m=>!acabou(m)).sort((a,b)=>ORD[ritmo(a).e]-ORD[ritmo(b).e]);
-  return L.length?`<ol class="l-metas">${L.map(m=>`<li><button class="l-tit" data-a="rlmeta:${m.id}">${esc(m.nome||m.titulo)}</button><span>${soPosto(m.posto)}</span>${mtBarra(m)}<b>${deQuanto(m)}</b><em class="${ritmo(m).e}">${ritmo(m).nota}</em></li>`).join('')}</ol>`:'<p>Nenhuma meta aberta.</p>'};
-function rlGastos(){
-  const T=gastosDo(rlMes(RL.mes),F.posto),agora=!RL.mes,sai=T.filter(g=>g.pago),vem=T.filter(g=>!g.pago);
-  if(!T.length)return'<p>Nenhum gasto lançado neste mês.</p>';
-  return`<table class="l-gastos"><thead><tr><th scope="col">Categoria</th><th scope="col">Já saiu</th>${agora?'<th scope="col">Ainda vai sair</th>':''}</tr></thead><tbody>${Object.entries(CATS).filter(([k])=>T.some(g=>g.cat===k)).map(([k,t])=>`<tr><th scope="row">${t}</th><td>${dinheiro(soma(sai.filter(g=>g.cat===k)))}</td>${agora?`<td>${dinheiro(soma(vem.filter(g=>g.cat===k)))}</td>`:''}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total</th><td>${dinheiro(soma(sai))}</td>${agora?`<td>${dinheiro(soma(vem))}</td>`:''}</tr></tfoot></table>`;
-}
-function rlFeito(ref){
-  const no=x=>x.slice(0,7)===ref.slice(0,7)&&x<=ref, feitas=S.feitas.filter(x=>no(x.em)&&(!F.posto||x.posto===F.posto)), novos=S.docs.filter(x=>no(x.de)&&(!F.posto||x.posto===F.posto));
-  return feitas.length?`<ol class="l-feito">${feitas.map(x=>`<li><b>${+x.em.slice(8)}</b><span>${x.titulo}, ${soPosto(x.posto)}</span><em>${primeiro(x.quem)} mostrou ${x.arq}</em></li>`).join('')}</ol>`
-    :novos.length?`<ol class="l-feito">${novos.map(x=>`<li><b>${+x.de.slice(8)}</b><span>${nomeDoc(x)}, ${soPosto(x.posto)}</span><em>documento novo, vale até ${br(x.ate)}</em></li>`).join('')}</ol>`:'<p>Nenhum registro neste mês.</p>';
-}
-
-SEC.relatorio={nome:'Relatório',ic:'clipboard-list',soDona:1,sobre:'O mês numa página, para ler, imprimir e mandar',filtra:'Mês',
+SEC.relatorio={nome:'Relatório',ic:'clipboard-list',soDona:1,sobre:'Uma aba por área, para ler, imprimir e mandar',filtra:'Filtrar',
+  entra(v){RL.aba=v&&RLA[v]?v:'geral';RL.longa=0;$('.m-rolo')?.scrollTo(0,0)},
+  abas:()=>`<div class="m-jeitos l-abas" role="group" aria-label="Áreas do relatório">${Object.entries(RLA).map(([k,R])=>`<button data-a="rlaba:${k}" aria-pressed="${RL.aba===k}">${R.nome}</button>`).join('')}</div>`,
   indice(){
-    const M=Array.from({length:18},(_,i)=>-i),ano=n=>rlFim(n).slice(0,4);
-    return[...new Set(M.map(ano))].map(a=>grupoI(a,M.filter(n=>ano(n)===a).map(n=>itemI('rlvai:'+n,maiuscula(MESES[deIso(rlFim(n)).getMonth()]),n?'':'até hoje',RL.mes===n)))).join('');
+    const k=RL.aba,R=RLA[k],T=rlCrus(k);let h='',vista=1;
+    for(const[c,C]of Object.entries(R.campos)){
+      if(c==='sit')continue;const v=rlVal(k,c,T),O=rlOps(k,c,T),B=rlLista(k,T,c);if(O.length<2&&!v)continue;
+      h+=grupoI(C.nome,[...(vista&&O.length<7||v?[itemI(`rlf:${c}:`,C.todas,'',!v)]:[]),...O.map(([o,t])=>itemI(`rlf:${c}:${o}`,t,k==='geral'||R.conta?'':B.filter(i=>rlDe(C,i).includes(o)).length,v===o))]);vista=0;
+    }
+    if(R.mes)h+=grupoI('Mês',Array.from({length:18},(_,i)=>itemI('rlvai:'+-i,maiuscula(rlNomeMes(rlFim(-i))),i?'':'até hoje',RL.mes===-i)));
+    if(estreito())h+=grupoI('Posto',[['','Os dois'],['c','Centro'],['r','Rodovia']].map(([o,t])=>itemI('posto:'+o,t,'',F.posto===o)));
+    return h+(rlMexeu(k)?`<button class="l-limpa" data-a="rllimpa">${ic('x')}Limpar filtros</button>`:'');
   },
-  corpo(){
-    const ref=rlFim(RL.mes),sit=rlSit(ref),f=rlFrases(ref,sit),agora=!RL.mes,D=deIso(ref),nome=MESES[D.getMonth()];
-    return cab(`${maiuscula(nome)} de ${D.getFullYear()}`,'',`<button class="d-link m-larga" data-a="rlcopia">Copiar resumo</button><button class="d-leve" data-a="rlprint">${ic('file-text')}Imprimir ou PDF</button>`)
-    +`<div class="m-rolo" data-rola="tab"><article class="l"><header class="l-topo"><p class="l-frase">${f.titulo}</p><p class="l-lide">${f.corpo.join(' ')}</p></header>
-    ${agora?rlSec('Decidir nesta semana','Atrasadas e as que vencem em 7 dias. Só fecha com prova.',rlSemana()):''}
-    ${agora?rlSec('Quem está devendo','Cada bloco é uma pendência aberta. Vermelho passou do prazo.',rlDevendo()):''}
-    ${rlSec(F.posto?`Documentos do ${soPosto(F.posto)}`:'Os dois postos',agora?'Documentos valendo hoje. O nome em vermelho está vencido.':`Como estava em ${br(ref)}.`,rlPostos(sit))}
-    ${agora?rlSec('Próximos 90 dias','O que vence e quem já está cuidando.',rlVem()):''}
-    ${agora?rlSec('Metas','O traço marca onde a meta deveria estar hoje.',rlMetas()):''}
-    ${rlSec('Exames e treinamentos','Até quando vale, por pessoa.',rlEquipe(ref))}
-    ${rlSec('Gastos do mês',agora?'O que ainda vai sair usa o valor da última vez.':'',rlGastos())}
-    ${rlSec(`Resolvido em ${nome}`,'',rlFeito(ref))}</article></div>`;
-  },
-  aoTeclar(e){const n=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!n)return 0;A.rlvai(RL.mes+n);return 1}
+  corpo:()=>cab(rlSub(),'',`<button class="d-link m-larga" data-a="rlcopia">Copiar resumo</button><button class="d-leve" data-a="rlprint">${ic('file-text')}Imprimir ou PDF</button>`)
+    +`<div class="m-rolo" data-rola="tab">${RL.tudo?rlTodas().map(k=>rlArtigo(k,1)).join(''):rlArtigo(RL.aba)}</div>`,
+  aoTeclar(e){const n=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!n||!RLA[RL.aba].mes)return 0;A.rlvai(RL.mes+n);return 1}
 };
+const verImprime=()=>{const N=rlTodas().length;mostra('imprime',topo('','Imprimir ou salvar em PDF',rlSub())+`<div class="l-imp"><button data-a="rlprint:aba"><b>Só esta aba</b><span>${RLA[RL.aba].nome}, com os filtros de agora</span></button><button data-a="rlprint:tudo"><b>Relatório inteiro</b><span>As ${N} abas em sequência${RL.area?`, só ${LUGARES[RL.area]}`:', sem filtro'}</span></button></div>`)};
 Object.assign(A,{
+  rlaba:k=>{location.hash='/relatorio'+(k==='geral'?'':'/'+k)},
+  rlvaiaba:k=>{RL.quem='';delete RL.f[k];A.rlaba(k)},
+  rlpara:(k,a)=>{RL.area=a;A.rlvaiaba(k)},
+  rlf:(c,v='')=>{if(v&&v===rlVal(RL.aba,c,rlCrus(RL.aba)))v='';if(c==='area'||c==='quem')RL[c]=v;else(RL.f[RL.aba]??={})[c]=v;$('.m-rolo')?.scrollTo(0,0);filtrou()},
+  rllimpa:()=>{RL.area=RL.quem='';delete RL.f[RL.aba];$('.m-rolo')?.scrollTo(0,0);filtrou()},
   rlvai:n=>{RL.mes=Math.min(0,Math.max(-17,+n));$('.m-rolo')?.scrollTo(0,0);filtrou();$('.m-rolo')?.scrollTo(0,0)},
-  rlcobra:i=>{const q=$(`[data-a="rlcobra:${i}"]`).dataset.q,g=cobra(abertas(F.posto).filter(p=>p.resp===q).map(p=>p.id),['whats']);pinta();torrada(`Cobrança enviada para ${junta(g)} pelo WhatsApp`)},
+  rlcobra:i=>{const g=cobra(RL.dev[i],['whats']);pinta();torrada(`Cobrança enviada para ${junta(g)} pelo WhatsApp`)},
   rladia:id=>{const p=pend(id),era=p.prazo;p.prazo=iso(d(7));pinta();torrada(`Novo prazo: ${curta(p.prazo)}`,()=>{pend(id).prazo=era})},
   rlabre:ch=>{const x=atual(ch),p=poePend(`Renovar: ${nomeDoc(x)}`,x.posto,x.ate,CHEFE[x.posto],TIPOS[x.tipo].lugar,{renova:ch});cobra([p.id],['whats']);pinta();torrada(`${primeiro(p.resp)} recebeu o aviso`,()=>{S.pend=S.pend.filter(y=>y.id!==p.id)})},
+  rltodos:()=>{RL.longa=1;pinta();$$('.l-tab tbody tr:nth-child(11) button').pop()?.focus()},
   rlmeta:id=>{MT.ver='';SEL.metas=id;vai('metas')},
-  rlprint:()=>print(),
-  rlcopia:async()=>{const f=rlFrases(rlFim(RL.mes),rlSit(rlFim(RL.mes))),L=RL.mes?[]:abertas(F.posto).filter(p=>falta(p.prazo)<=7).map(p=>`• ${p.titulo}: ${prazoTxt(p)}, ${primeiro(p.resp)}`),t=document.createElement('textarea');t.innerHTML=[f.titulo,f.corpo.join(' '),...L].join('\n');try{await navigator.clipboard.writeText(t.value);torrada('Resumo copiado. É só colar no WhatsApp.')}catch{torrada('O navegador não deixou copiar')}}
+  rlprazo:id=>{Object.assign(PZ,{o:'',mes:'',g:''});SEL.prazos=id;vai('prazos')},
+  rlrot:(id,dia)=>{RT.dia=dia;SEL.rotina=id;vai('rotina')},
+  rlprint:o=>{
+    if(!o)return abre(verImprime);
+    fechaFolha();
+    if(o==='tudo'){const era=[RL.f,RL.quem];RL.f={};RL.quem='';RL.tudo=1;pinta();addEventListener('afterprint',()=>{[RL.f,RL.quem]=era;RL.tudo=0;pinta()},{once:true})}
+    setTimeout(()=>print(),80);
+  },
+  rlcopia:async()=>{
+    const k=RL.aba,R=RLA[k],T=rlCrus(k),L=R.itens?rlLista(k,T):[],agora=!R.mes||!RL.mes,[t,l]=R.itens&&!L.length?[R.nada,'']:R.frase(L,rlRef(k),agora);
+    const X=R.itens?L.map(R.txt):agora?rlAbertas().filter(p=>falta(p.prazo)<=7).map(p=>`${esc(p.titulo)}: ${prazoTxt(p)}, ${primeiro(p.resp)}`):[],c=document.createElement('textarea');
+    c.innerHTML=[`Relatório: ${rlSub()}`,t,l,...X.slice(0,15).map(x=>'• '+x),X.length>15?`e mais ${X.length-15}`:''].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(c.value);torrada('Resumo copiado. É só colar no WhatsApp.')}catch{torrada('O navegador não deixou copiar')}}
 });
+/* As abas do relatório. Cada uma diz o que lista, por onde filtra e o que escreve; o motor em 70-relatorio.js faz o resto.
+   itens: a lista crua, campos: os filtros (sit vira a faixa de números), resumo: a linha dela em Geral, frase: título e abertura */
+const rlArea=de=>({nome:'Área do posto',todas:'Todas as áreas',nomes:LUGARES,de});
+const rlQuem=de=>({nome:'Com quem',todas:'Todos',de});
+/* exame e curso contam onde a pessoa trabalha e também em Equipe */
+const rlLugDoc=x=>x.pessoa?[rlTrabalha(pessoa(x.pessoa)),'equipe']:TIPOS[x.tipo].lugar;
+const rlAbertas=()=>abertas(F.posto).filter(p=>!RL.area||p.lugar===RL.area);
+const rlBot=(a,t)=>`<button class="l-tit" data-a="${a}">${t}</button>`;
+const rlSe=(L,n,t,f)=>L.length?rlSec(t,n,f(L)):'';
+const rlConta=(L,e)=>L.filter(i=>i.e===e).length;
+const rlMin=t=>t.replace(/^(.)/,x=>x.toLowerCase());
+
+/* ---------- Geral ---------- */
+function rlFrases(ref){
+  const de=r=>rlDaArea('documentos',rlSit(r)),sit=de(ref),mesAnt=rlFim(RL.mes-1),v=rlConta(sit,'tarde'),p=rlConta(sit,'perto'),antes=rlConta(de(mesAnt),'tarde'),L=RL.mes?[]:rlAbertas().filter(q=>falta(q.prazo)<0);
+  const m=maiuscula(MESES[deIso(ref).getMonth()]),onde=RL.area?` em ${LUGARES[RL.area]}`:'',V=n1(v,'documento vencido','documentos vencidos');
+  const t=RL.mes?(v?`${m} fechou com ${V}${onde}.`:`${m} fechou com todos os documentos valendo${onde}.`)
+    :v||L.length?`${m} tem ${[v&&V,L.length&&n1(L.length,'pendência atrasada','pendências atrasadas')].filter(Boolean).join(' e ')}${onde}.`:`${m} está em dia${onde}.`;
+  const lide=[sit.length?`${sit.length===1?'O único documento':`Dos ${sit.length} documentos`}${RL.area?' da área':''} ${rlNo()}${sit.length===1?(v?' está vencido':' está valendo'):`, ${sit.length-v} ${RL.mes?'valiam':'valem'}`}${p?` e ${n1(p,'vence','vencem')} nos 30 dias seguintes`:''}. No fim de ${MESES[deIso(mesAnt).getMonth()]}, ${antes===0?'nenhum estava vencido':antes===1?'havia 1 vencido':`eram ${antes} vencidos`}.`:'Nenhum documento cadastrado nesta área.'];
+  if(L.length)lide.push(`O atraso mais antigo: ${esc(rlMin(L[0].titulo))}, ${dias(-falta(L[0].prazo))}, com ${primeiro(L[0].resp)}.`);
+  return[t,lide.join(' ')];
+}
+const rlResumo=(k,a)=>{const era=RL.area;RL.area=a;const T=rlDaArea(k,rlCrus(k));RL.area=era;return T.length?RLA[k].resumo(T,!RLA[k].mes||!RL.mes):null};
+const rlAssuntos=()=>`<ol class="l-ass">${rlTodas().filter(k=>k!=='geral').map(k=>{const r=rlResumo(k,RL.area);return`<li><button data-a="rlvaiaba:${k}"><b>${RLA[k].nome}</b>${r?`<strong>${r[0]}</strong><span>${r[1]}</span><em>${r[2]||''}</em>`:`<strong>0</strong><span>nada aqui</span><em></em>`}${ic('chevron-right')}</button></li>`}).join('')}</ol>`;
+function rlPorArea(){
+  const cel=(k,a)=>{const r=rlResumo(k,a);return r?`<button class="l-cel" data-a="rlpara:${k}:${a}"><b>${r[0]}</b>${r[2]?`<em class="tarde">${r[2]}</em>`:''}</button>`:'<span class="l-zero">0</span>'};
+  return rlTab([['Área',a=>LUGARES[a]],[RL.mes?'Resolvidas':'Pendências',a=>cel('pendencias',a)],...(RL.mes?[]:[['Prazos em 90 dias',a=>cel('prazos',a)]]),['Documentos valendo',a=>cel('documentos',a)],['Gastos',a=>cel('gastos',a)]],Object.keys(LUGARES),'l-larga');
+}
+function rlSemana(){
+  const L=rlAbertas().filter(p=>falta(p.prazo)<=7);
+  return L.length?`<ol class="l-dec">${L.map(p=>`<li><div>${rlBot('pend:'+p.id,esc(p.titulo))}<p><b class="${falta(p.prazo)<0?'tarde':''}">${prazoTxt(p)}</b>, ${primeiro(p.resp)}, ${soPosto(p.posto)}</p></div><span class="l-bot"><button class="d-leve" data-a="rladia:${p.id}">Dar mais 7 dias</button><button class="d-forte" data-a="pend:${p.id}">Fechar com prova</button></span></li>`).join('')}</ol>`:'<p>Nada para decidir nesta semana.</p>';
+}
+function rlPostos(sit){
+  const P=F.posto?[F.posto]:['c','r'],cel=(po,g)=>{const L=sit.filter(s=>s.x.posto===po&&TIPOS[s.x.tipo].g===g),v=L.filter(s=>s.e==='tarde');if(!L.length)return'<td><span>nenhum</span></td>';
+    return`<td class="${v.length?'tarde':''}"><b>${L.length-v.length} de ${L.length}</b>${v.length?v.map(s=>`<button class="l-alvo" data-a="doc:${s.x.ch}:${s.x.id}">${s.x.pessoa?`${TIPOS[s.x.tipo].curto}, ${primeiro(pessoa(s.x.pessoa).nome)}`:TIPOS[s.x.tipo].curto}</button>`).join(''):'<span>em dia</span>'}</td>`};
+  return`<table class="l-postos"><thead><tr><th scope="col"><span class="so-leitor">Assunto</span></th>${P.map(p=>`<th scope="col">${soPosto(p)}</th>`).join('')}</tr></thead><tbody>${GRUPOS.map((g,i)=>[g,i]).filter(([,i])=>sit.some(s=>TIPOS[s.x.tipo].g===i)).map(([g,i])=>`<tr><th scope="row">${g}</th>${P.map(p=>cel(p,i)).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const rlFeitas=L=>rlTab([['Pendência',i=>esc(i.t)],['Posto',i=>soPosto(i.posto)],['Quem resolveu',i=>primeiro(i.q)],['Dia',i=>curta(i.em)],['Prova',i=>esc(i.arq)]],L);
+
+/* ---------- Pendências ---------- */
+function rlPendItens(ref){
+  const m=ref.slice(0,7),A1=RL.mes?[]:abertas(F.posto).map(p=>({t:p.titulo,posto:p.posto,q:p.resp,l:p.lugar,p,e:falta(p.prazo)<0?'tarde':falta(p.prazo)<=7?'perto':'ok'}));
+  return[...A1,...S.feitas.filter(x=>x.em.startsWith(m)&&(!F.posto||x.posto===F.posto)).sort((a,b)=>a.em<b.em?1:-1).map(x=>({t:x.titulo,posto:x.posto,q:x.quem,l:x.lugar||rlLugar(x.titulo),em:x.em,arq:x.arq,e:'feita'}))];
+}
+const rlBlocos=L=>`<ol class="l-areas">${Object.keys(LUGARES).map(a=>[a,L.filter(i=>i.l===a)]).filter(([,X])=>X.length).sort((a,b)=>b[1].length-a[1].length).map(([a,X])=>{const t=rlConta(X,'tarde');return`<li>${rlBot('rlf:area:'+a,LUGARES[a])}<span class="l-blocos" aria-hidden="true">${X.map(i=>`<i class="${i.e}"></i>`).join('')}</span><p>${n1(X.length,'aberta','abertas')}${t?`, <b class="tarde">${n1(t,'atrasada','atrasadas')}</b>`:''}</p></li>`}).join('')}</ol>`;
+
+/* ---------- Cobrança: cada mensagem enviada e o que veio depois dela ---------- */
+function rlCobrancas(){
+  const G={};abertas(F.posto).forEach(p=>(G[p.resp]??=[]).push(p));
+  return Object.entries(G).flatMap(([q,L])=>{const M=cvFio(L);return M.map((c,i)=>{if(c.de!=='cobranca')return 0;
+    const r=M.slice(i+1).find(x=>x.de==='cobranca'||x.de===q);return{q,c,P:c.P,e:r&&r.de===q?'resp':c.visto?'leu':'nada'}}).filter(Boolean)}).sort((a,b)=>cvHora(a.c)<cvHora(b.c)?1:-1);
+}
+const RLRESP={resp:'respondeu',leu:'leu, sem resposta',nada:'ainda não leu'};
+function rlDevendo(){
+  const T=rlAbertas().filter(p=>!RL.quem||p.resp===RL.quem),ult=(L,f)=>L.map(f).filter(Boolean).sort((a,b)=>a.em<b.em?1:-1)[0];
+  const G=[...new Set(T.map(p=>p.resp))].map(q=>{const L=T.filter(p=>p.resp===q),t=L.filter(p=>falta(p.prazo)<0);return{q,L,t,c:ult(L,ultimaCobranca),f:ult(L,ultimaFala),pior:t[0]?-falta(t[0].prazo):0}}).sort((a,b)=>b.pior-a.pior||b.L.length-a.L.length);
+  RL.dev=G.map(g=>g.L.map(p=>p.id));
+  return G.length?`<ol class="l-devendo">${G.map((g,i)=>`<li><div><h3>${esc(g.q)}</h3><p>${soPosto(g.L[0].posto)}</p></div>
+    <p class="l-carga"><span class="l-blocos" aria-hidden="true">${g.L.map(p=>`<i class="${falta(p.prazo)<0?'tarde':''}"></i>`).join('')}</span>${n1(g.L.length,'aberta','abertas')}${g.t.length?`, <b>${n1(g.t.length,'atrasada','atrasadas')}</b>`:''}</p>
+    <p>${g.pior?`Atraso maior: ${dias(g.pior)}. `:''}${g.c?`Última cobrança ${quando(g.c.em)}. `:'Ainda sem cobrança. '}${g.f?`Respondeu ${quando(g.f.em)}.`:'Nunca respondeu.'}</p>
+    <button class="d-leve" data-a="rlcobra:${i}">${ic('send')}Cobrar ${primeiro(g.q)}</button></li>`).join('')}</ol>`:'<p>Ninguém está devendo nada.</p>';
+}
+
+/* ---------- Prazos ---------- */
+const rlPrazoItens=()=>pzTudo().map(i=>{const n=falta(i.em);return{...i,n,e:n<0?['tarde']:[n<=30&&'30',n<=90&&'90'].filter(Boolean),l:i.x?rlLugDoc(i.x):i.p?i.p.lugar:rlLugar(i.t)}});
+function rlPorMes(L){
+  const M=[...new Set(L.map(i=>i.n<0?'antes':i.em.slice(0,7)))],ano=iso(HOJE).slice(0,4);
+  return M.map(m=>{const X=L.filter(i=>(i.n<0?'antes':i.em.slice(0,7))===m),c=X.reduce((s,i)=>s+(i.custo||0),0);
+    return`<div class="l-mes ${m==='antes'?'antes':''}"><h3>${m==='antes'?'Já passou':MESES[+m.slice(5)-1]+(m.startsWith(ano)?'':` de ${m.slice(0,4)}`)}<small>${n1(X.length,'item','itens')}${c?`, ${dinheiro(c)}`:''}</small></h3><ol>${X.map(i=>`<li><b>${m==='antes'?curta(i.em):+i.em.slice(8)}</b>${rlBot('rlprazo:'+i.id,esc(i.t))}<span>${soPosto(i.posto)}</span>${i.x&&!i.p&&i.n<=90?`<button class="d-link" data-a="rlabre:${i.x.ch}">Passar para ${primeiro(CHEFE[i.posto])}</button>`:`<em>com ${primeiro(i.q)}</em>`}</li>`).join('')}</ol></div>`}).join('');
+}
+
+/* ---------- Documentos e Equipe ---------- */
+const rlDocs=L=>rlTab([['Documento',i=>rlBot(`doc:${i.x.ch}:${i.x.id}`,nomeDoc(i.x))],['Posto',i=>soPosto(i.x.posto)],['Órgão',i=>TIPOS[i.x.tipo].orgao||''],['Número',i=>i.x.num||'sem número'],['Vale até',i=>br(i.x.ate),i=>i.e]],L);
+const rlPorEstado=(L,f,T)=>T.map(([e,t])=>rlSe(L.filter(i=>i.e===e),'',t,X=>X.length>14&&!RL.longa&&!rlVal(RL.aba,'sit',X)?`<div class="l-curta">${f(X)}<button class="d-leve l-mais" data-a="rltodos">Mostrar todos os ${X.length}</button></div>`:f(X))).join('');
+function rlExames(ref){
+  return S.pessoas.filter(p=>p.adm<=ref&&(!F.posto||p.posto===F.posto)).flatMap(p=>PORPESSOA.map(t=>{const x=rlVale(`${t}|${p.posto}|${p.id}`,ref);if(!x&&(RL.mes||!precisa(p,t)))return 0;
+    const n=x?rlDif(x.ate,ref):0;return{p,t,x,n,e:!x?'falta':n<0?'tarde':n<=30?'perto':'ok'}}).filter(Boolean));
+}
+const rlVal2=i=>!i?'não pede':i.e==='falta'?'<b>falta enviar</b>':i.e==='tarde'?`<b>vencido</b> ${curta(i.x.ate)}`:mesAno(i.x.ate), rlCor=i=>!i?'vago':i.e==='falta'?'tarde':i.e;
+function rlMatriz(L){
+  const T=PORPESSOA.filter(t=>L.some(i=>i.t===t)),G=[...new Set(L.map(i=>i.p))];
+  return`<table class="l-eq"><thead><tr><th scope="col">Pessoa</th>${T.map(t=>`<th scope="col">${TIPOS[t].curto}</th>`).join('')}</tr></thead><tbody>${G.map(p=>`<tr><th scope="row">${rlBot('pessoa:'+p.id,esc(p.nome))}<small>${esc(p.funcao)}, ${soPosto(p.posto)}</small></th>${T.map(t=>{const i=L.find(y=>y.p===p&&y.t===t);return`<td class="${rlCor(i)}" data-t="${TIPOS[t].curto}">${rlVal2(i)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- Gastos ---------- */
+function rlCatTab(L,agora){
+  const s=(k,p)=>dinheiro(soma(L.filter(g=>(!k||g.cat===k)&&!!g.pago===p)));
+  return`<table class="l-gastos"><thead><tr><th scope="col">Categoria</th><th scope="col">Já saiu</th>${agora?'<th scope="col">Ainda vai sair</th>':''}</tr></thead><tbody>${Object.entries(CATS).filter(([k])=>L.some(g=>g.cat===k)).map(([k,t])=>`<tr><th scope="row">${t}</th><td>${s(k,true)}</td>${agora?`<td>${s(k,false)}</td>`:''}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total</th><td>${s('',true)}</td>${agora?`<td>${s('',false)}</td>`:''}</tr></tfoot></table>`;
+}
+const rlLugGasto=g=>g.ch?rlLugDoc(atual(g.ch)):rlLugar(g.titulo);
+/* seis meses com a mesma área e a mesma categoria escolhidas em cima */
+function rlSeis(){
+  const cat=rlVal('gastos','cat',[]),M=Array.from({length:6},(_,j)=>RL.mes-5+j).map(n=>{const T=rlDaArea('gastos',gastosDo(rlMes(n))).filter(g=>!cat||g.cat===cat);return{n,p:soma(T.filter(g=>g.pago)),v:soma(T.filter(g=>!g.pago))}}),x=Math.max(...M.map(m=>m.p+m.v),1);
+  return`<ol class="l-seis">${M.map(m=>`<li ${m.n===RL.mes?'class="on"':''}><button data-a="rlvai:${m.n}"><span>${maiuscula(MESES[deIso(rlFim(m.n)).getMonth()])}</span><i><u style="width:${m.p/x*100}%"></u>${m.v?`<s style="width:${m.v/x*100}%"></s>`:''}</i><b>${dinheiro(m.p+m.v)}</b></button></li>`).join('')}</ol>${M.some(m=>m.v)?'<p class="l-leg"><i></i>já saiu<i class="v"></i>ainda vai sair</p>':''}`;
+}
+
+/* ---------- Rotina ---------- */
+const rlDiaRot=()=>rtLista().flatMap(r=>RTDIAS.map(dia=>({r,dia,f:r.feito[dia],e:rtSit(r,dia)})));
+const rlRotas=L=>rlTab([['Rotina',i=>rlBot(`rlrot:${i.r.id}:${i.dia}`,esc(i.r.nome))],['Posto',i=>soPosto(i.r.posto)],['Dia',i=>rtDia(i.dia)],['Quem',i=>primeiro(i.f?.quem||i.r.resp)],['Como foi',i=>RTNOME[i.e]+(i.f?`, ${i.f.hora}`:''),i=>i.e==='ok'?'ok':i.e==='vem'?'':'tarde']],L);
+function rlQuadro(L){
+  const R=[...new Set(L.map(i=>i.r))];
+  return`<div class="l-rola"><table class="l-rot"><thead><tr><th scope="col">Rotina</th>${RTDIAS.map(s=>`<th scope="col">${rtDia(s)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${esc(r.nome)}<small>${soPosto(r.posto)}, ${primeiro(r.resp)}</small></th>${RTDIAS.map(s=>{const e=rtSit(r,s);return`<td class="${e}">${e==='ok'?ic('check'):e==='ruim'?ic('triangle-alert'):e==='faltou'?ic('x'):''}<span class="so-leitor">${RTNOME[e]}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+const RLTRES=[['tarde','Vencidos','tarde'],['perto','Vencem em 30 dias','perto'],['ok','Com mais de 30 dias']];
+const RLA={
+  geral:{nome:'Geral',mes:1,campos:{area:rlArea(()=>[])},frase:(L,ref)=>rlFrases(ref),
+    corpo(L,ref,agora){const D=rlDaArea('documentos',rlSit(ref)),P=rlDaArea('pendencias',rlPendItens(ref)).filter(i=>i.e==='feita');
+      return rlSec('Cada assunto','O número de cada aba<span class="l-toque">. Toque para abrir a lista.</span>',rlAssuntos())
+        +(RL.area?'':rlSec('Cada área do posto','Exame e curso contam onde a pessoa trabalha e em Equipe.',rlPorArea()))
+        +(agora?rlSec('Decidir nesta semana','O que já passou ou vence em 7 dias',rlSemana()):'')
+        +(D.length?rlSec(F.posto?'O posto':'Os dois postos','Documentos valendo, por assunto',rlPostos(D)):'')
+        +rlSec(`Resolvido em ${MESES[deIso(ref).getMonth()]}`,'Só o que foi fechado com prova',P.length?rlFeitas(P):'<p>Nenhuma pendência fechada neste mês.</p>')}},
+
+  pendencias:{nome:'Pendências',mes:1,itens:rlPendItens,nada:'Nenhuma pendência aqui.',
+    campos:{area:rlArea(i=>i.l),quem:rlQuem(i=>i.q),sit:{nome:'Situação das pendências',todas:'Abertas e resolvidas',de:i=>i.e,ops:agora=>agora?[['tarde','Atrasadas','tarde'],['perto','Vencem em 7 dias','perto'],['ok','No prazo'],['feita','Resolvidas no mês']]:[]}},
+    resumo(L,agora){const f=rlConta(L,'feita'),t=rlConta(L,'tarde');return agora?[L.length-f,L.length-f===1?'aberta':'abertas',t?n1(t,'atrasada','atrasadas'):'']:[f,f===1?'resolvida':'resolvidas','']},
+    frase(L,ref,agora){const f=rlConta(L,'feita'),A1=L.filter(i=>i.p),t=A1.filter(i=>i.e==='tarde'),m=MESES[deIso(ref).getMonth()];
+      return[A1.length?`${n1(A1.length,'pendência aberta','pendências abertas')}, ${t.length?n1(t.length,'atrasada','atrasadas'):'nenhuma atrasada'}.`:`${n1(f,'pendência resolvida','pendências resolvidas')} em ${m}.`,
+        [t[0]&&`A mais antiga: ${esc(rlMin(t[0].t))}, ${dias(-falta(t[0].p.prazo))}, com ${primeiro(t[0].q)}.`,A1.length&&f&&`${f===1?'Uma foi resolvida':`${f} foram resolvidas`} em ${m}, com prova.`].filter(Boolean).join(' ')]},
+    corpo(L,ref){const A1=L.filter(i=>i.p),f=L.filter(i=>!i.p);
+      return(new Set(A1.map(i=>i.l)).size>1?rlSec('Por área do posto','Cada bloco é uma pendência aberta',rlBlocos(A1)):'')
+        +rlSe(A1,'A mais atrasada primeiro','Abertas',X=>rlTab([['Pendência',i=>rlBot('pend:'+i.p.id,esc(i.t))],['Posto',i=>soPosto(i.posto)],['Com quem',i=>primeiro(i.q)],['Prazo',i=>prazoTxt(i.p),i=>i.e],['Última cobrança',i=>{const c=ultimaCobranca(i.p);return c?quando(c.em):'nenhuma'}]],X))
+        +rlSe(f,'Só o que foi fechado com prova',`Resolvidas em ${MESES[deIso(ref).getMonth()]}`,rlFeitas)},
+    txt:i=>`${esc(i.t)}: ${i.p?prazoTxt(i.p):`resolvida em ${curta(i.em)}`}, ${primeiro(i.q)}`},
+
+  cobranca:{nome:'Cobrança',per:'pendências ainda abertas',sempre:1,itens:rlCobrancas,nada:'Nenhuma cobrança enviada.',
+    campos:{area:rlArea(i=>i.P.map(p=>p.lugar)),quem:rlQuem(i=>i.q),canal:{nome:'Canal',todas:'Todos os canais',nomes:Object.fromEntries(Object.entries(CANAIS).map(([k,v])=>[k,v[1]])),de:i=>i.c.canal},
+      sit:{nome:'O que aconteceu com cada cobrança',todas:'Cobranças enviadas',de:i=>i.e,ops:[['resp','Com resposta'],['leu','Lidas, sem resposta','perto'],['nada','Ainda não lidas','tarde']]}},
+    resumo(L){const s=L.length-rlConta(L,'resp');return[L.length,L.length===1?'cobrança enviada':'cobranças enviadas',s?`${s} sem resposta`:'']},
+    frase(L){const r=rlConta(L,'resp'),u=L[0];return[r===L.length?`${n1(L.length,'cobrança enviada','cobranças enviadas')}, ${r===1?'respondida':'todas respondidas'}.`:`${n1(L.length,'cobrança enviada','cobranças enviadas')}, ${L.length-r} sem resposta.`,`A última saiu ${quando(u.c.em)}, para ${primeiro(u.q)}, por ${CANAIS[u.c.canal][1]}.`]},
+    corpo(L){const G=[...new Set(L.map(i=>i.q))].map(q=>({q,X:L.filter(i=>i.q===q)}));
+      return rlSec('Quem está devendo','Do maior atraso para o menor',rlDevendo())
+        +rlSe(G,'O que foi enviado e o que voltou','Por pessoa',X=>rlTab([['Pessoa',g=>rlBot('rlf:quem:'+g.q,esc(g.q))],['Enviadas',g=>g.X.length],['Lidas',g=>g.X.filter(i=>i.c.visto||i.e==='resp').length],['Respondidas',g=>rlConta(g.X,'resp')]],X))
+        +rlSe(L,'A mais nova primeiro','Mensagens enviadas',X=>rlTab([['Sobre',i=>rlBot('pend:'+i.P[0].id,esc(i.P[0].titulo))+(i.P.length>1?`<small>e mais ${i.P.length-1}</small>`:'')],['Para',i=>primeiro(i.q)],['Quando',i=>`${quando(i.c.em)}, ${horaCurta(i.c.hora)}`],['Canal',i=>CANAIS[i.c.canal][1]],['Resultado',i=>RLRESP[i.e],i=>({resp:'ok',leu:'perto',nada:'tarde'})[i.e]]],X))},
+    txt:i=>`${curta(i.c.em)}, ${primeiro(i.q)}: ${esc(i.P[0].titulo)}${i.P.length>1?` e mais ${i.P.length-1}`:''} (${RLRESP[i.e]})`},
+
+  prazos:{nome:'Prazos',itens:rlPrazoItens,padrao:{sit:'90'},nada:'Nenhum prazo aqui.',
+    campos:{area:rlArea(i=>i.l),oque:{nome:'O que é',todas:'Tudo',nomes:POQUE,de:i=>i.o},quem:rlQuem(i=>i.q),sit:{nome:'Quando vence',todas:'Tudo com data',de:i=>i.e,ops:[['tarde','Já passaram','tarde'],['30','Nos próximos 30 dias','perto'],['90','Nos próximos 90 dias']]}},
+    resumo(L){const n=L.filter(i=>i.e.includes('90')).length,t=L.filter(i=>i.n<0).length;return[n,'nos próximos 90 dias',t?`${t} já ${t===1?'passou':'passaram'}`:'']},
+    frase(L){const v=rlVal('prazos','sit',L),t=L.filter(i=>i.n<0),p=L.find(i=>i.n>=0),c=L.reduce((s,i)=>s+(i.custo||0),0),q=L.filter(i=>i.x&&!i.p&&i.n<=90).length;
+      return[v==='tarde'?`${n1(L.length,'prazo já passou','prazos já passaram')}.`:v?`${n1(L.length,'prazo','prazos')} nos próximos ${v} dias.`:`${n1(L.length,'prazo com data marcada','prazos com data marcada')}${t.length?`, ${t.length} já ${t.length===1?'passou':'passaram'}`:''}.`,
+        [p&&`O primeiro: ${esc(rlMin(p.t))}, ${quando(p.em)}.`,c&&`Custo previsto de ${dinheiro(c)}.`,q&&`${q===1?'Um documento ainda não tem':`${q} documentos ainda não têm`} ninguém avisado.`].filter(Boolean).join(' ')]},
+    corpo:L=>rlSec('Mês a mês','Quantos vencem e quanto deve custar',rlPorMes(L)),
+    txt:i=>`${br(i.em)}: ${esc(i.t)}, ${soPosto(i.posto)}, ${primeiro(i.q)}`},
+
+  documentos:{nome:'Documentos',mes:1,itens:rlSit,nada:'Nenhum documento aqui.',
+    campos:{area:rlArea(i=>rlLugDoc(i.x)),assunto:{nome:'Assunto',todas:'Todos os assuntos',nomes:Object.fromEntries(GRUPOS.map((g,i)=>[i,g])),de:i=>String(TIPOS[i.x.tipo].g)},orgao:{nome:'Órgão',todas:'Todos os órgãos',de:i=>TIPOS[i.x.tipo].orgao||''},sit:{nome:'Situação dos documentos',todas:'Documentos',de:i=>i.e,ops:RLTRES}},
+    resumo(L){const v=rlConta(L,'tarde');return[`${L.length-v} de ${L.length}`,'valendo',v?n1(v,'vencido','vencidos'):'']},
+    frase(L,ref,agora){const v=L.filter(i=>i.e==='tarde').sort((a,b)=>a.n-b.n),p=L.filter(i=>i.e==='perto').sort((a,b)=>a.n-b.n),V=agora?'valem':'valiam';
+      return[v.length===L.length?`${n1(L.length,'documento vencido','documentos vencidos')}.`:v.length?`${L.length-v.length} de ${L.length} documentos ${V}.`:L.length===1?`O documento ${agora?'vale':'valia'}.`:`Os ${L.length} documentos ${V}.`,
+        [v[0]&&`Vencido há mais tempo: ${nomeDoc(v[0].x)}, ${soPosto(v[0].x.posto)}, ${dias(-v[0].n)}.`,p[0]&&`O próximo a vencer: ${nomeDoc(p[0].x)}, ${soPosto(p[0].x.posto)}, em ${br(p[0].x.ate)}.`].filter(Boolean).join(' ')]},
+    corpo(L){const X=[...L].sort((a,b)=>a.n-b.n);return(rlVal('documentos','sit',L)?'':rlSec('Por assunto','Quantos valem em cada posto',rlPostos(L)))+rlPorEstado(X,rlDocs,RLTRES)},
+    txt:i=>`${nomeDoc(i.x)}, ${soPosto(i.x.posto)}: ${i.n<0?'venceu':'vale até'} ${br(i.x.ate)}`},
+
+  equipe:{nome:'Equipe',mes:1,itens:rlExames,nada:'Nenhum exame ou curso aqui.',
+    campos:{area:{...rlArea(i=>[rlTrabalha(i.p),'equipe']),fora:['equipe']},exame:{nome:'Exame ou curso',todas:'Todos os exames e cursos',nomes:Object.fromEntries(PORPESSOA.map(t=>[t,TIPOS[t].curto])),de:i=>i.t},funcao:{nome:'Função',todas:'Todas as funções',de:i=>i.p.funcao},sit:{nome:'Situação dos exames e cursos',todas:'Exames e cursos',de:i=>i.e,ops:agora=>agora?[...RLTRES,['falta','Falta enviar','tarde']]:RLTRES}},
+    resumo(L){const v=rlConta(L,'tarde')+rlConta(L,'falta');return[`${L.length-v} de ${L.length}`,'exames e cursos valendo',v?`${v} por resolver`:'']},
+    frase(L,ref,agora){const v=L.filter(i=>i.e==='tarde'||i.e==='falta'),G=[...new Set(v.map(i=>primeiro(i.p.nome)))],n=new Set(L.map(i=>i.p.id)).size,p=rlConta(L,'perto');
+      return[v.length?`${n1(G.length,'pessoa','pessoas')} com exame ou curso ${agora?'por resolver':'vencido'}.`:`${n1(n,'pessoa','pessoas')} com tudo em dia.`,[G.length&&`${junta(G.slice(0,6))}${G.length>6?` e mais ${G.length-6}`:''}.`,p&&`${n1(p,'vence','vencem')} nos 30 dias seguintes.`].filter(Boolean).join(' ')]},
+    corpo(L,ref,agora){
+      if(rlVal('equipe','sit',L))return rlSec('Exames e cursos','',rlTab([['Pessoa',i=>rlBot('pessoa:'+i.p.id,esc(i.p.nome))],['Função',i=>esc(i.p.funcao)],['Posto',i=>soPosto(i.p.posto)],['Exame ou curso',i=>TIPOS[i.t].curto],['Vale até',i=>i.x?br(i.x.ate):'falta enviar',rlCor]],L));
+      const T=PORPESSOA.filter(t=>L.some(i=>i.t===t)).map(t=>({t,X:L.filter(i=>i.t===t)}));
+      return rlSec('Por exame ou curso','Quantas pessoas estão em dia',rlTab([['Exame ou curso',g=>rlBot('rlf:exame:'+g.t,TIPOS[g.t].curto)],['Valendo',g=>`${g.X.length-rlConta(g.X,'tarde')-rlConta(g.X,'falta')} de ${g.X.length}`],['Vencidos',g=>rlConta(g.X,'tarde'),g=>rlConta(g.X,'tarde')?'tarde':''],['Vencem em 30 dias',g=>rlConta(g.X,'perto'),g=>rlConta(g.X,'perto')?'perto':''],...(agora?[['Falta enviar',g=>rlConta(g.X,'falta'),g=>rlConta(g.X,'falta')?'tarde':'']]:[])],T))
+        +rlSec('Pessoa por pessoa','Até quando vale cada exame e curso',rlMatriz(L))},
+    txt:i=>`${esc(i.p.nome)}, ${TIPOS[i.t].curto}: ${i.x?`${i.n<0?'venceu':'vale até'} ${br(i.x.ate)}`:'falta enviar'}`},
+
+  metas:{nome:'Metas',itens:()=>mtTodas().map(m=>({m,t:m.nome||m.titulo,e:acabou(m)?'fim':ritmo(m).e})).sort((a,b)=>(ORD[a.e]??3)-(ORD[b.e]??3)),nada:'Nenhuma meta aqui.',
+    campos:{area:rlArea(i=>rlLugar(i.t)),quem:rlQuem(i=>i.m.resp),sit:{nome:'Situação das metas',todas:'Metas',de:i=>i.e,ops:[['tarde','Atrás do ritmo','tarde'],['perto','Um pouco atrás','perto'],['ok','No ritmo'],['fim','Terminadas']]}},
+    resumo(L){const a=L.filter(i=>i.e!=='fim').length,t=rlConta(L,'tarde')+rlConta(L,'perto');return[a,a===1?'meta aberta':'metas abertas',t?`${t} fora do ritmo`:'']},
+    frase(L){const A1=L.filter(i=>i.e!=='fim'),ok=rlConta(L,'ok'),p=A1.find(i=>i.e!=='ok');return[A1.length?(ok===A1.length?`${n1(ok,'meta','metas')} no ritmo.`:`${ok} de ${n1(A1.length,'meta','metas')} no ritmo.`):`${n1(L.length,'meta terminada','metas terminadas')}.`,p?`A mais atrás: ${esc(rlMin(p.t))}, ${soPosto(p.m.posto)}, com ${deQuanto(p.m)}.`:'']},
+    corpo(L){const N=L.flatMap(i=>i.m.leituras.map(l=>({...l,m:i.m,t:i.t}))).sort((a,b)=>a.em<b.em?1:-1).slice(0,12);
+      return rlSec('Como está cada uma','A mais atrás primeiro. O risco na barra é onde deveria estar hoje.',`<ol class="l-metas">${L.map(({m,t})=>`<li>${rlBot('rlmeta:'+m.id,esc(t))}<span>${soPosto(m.posto)}</span>${mtBarra(m)}<b>${deQuanto(m)}</b><em class="${acabou(m)?'':ritmo(m).e}">${acabou(m)?`terminou ${curta(m.ate)}`:ritmo(m).nota}</em></li>`).join('')}</ol>`)
+        +rlSe(N,'De onde vem a conta','Últimos números informados',X=>rlTab([['Meta',i=>rlBot('rlmeta:'+i.m.id,esc(i.t))],['Posto',i=>soPosto(i.m.posto)],['Dia',i=>curta(i.em)],['Número',i=>qtd(i.m,i.v)],['Quem informou',i=>primeiro(i.q)]],X))},
+    txt:i=>`${esc(i.t)}, ${soPosto(i.m.posto)}: ${deQuanto(i.m)}, ${acabou(i.m)?'terminada':ritmo(i.m).nota}`},
+
+  gastos:{nome:'Gastos',mes:1,itens:ref=>gastosDo(ref.slice(0,7)),conta:L=>dinheiro(soma(L)),sempre:1,nada:'Nenhum gasto neste mês.',
+    campos:{area:rlArea(rlLugGasto),cat:{nome:'Categoria',todas:'Todas as categorias',nomes:CATS,de:g=>g.cat},sit:{nome:'Situação dos gastos',todas:'No mês',de:g=>g.pago?'saiu':'vem',ops:agora=>agora?[['saiu','Já saiu'],['vem','Ainda vai sair']]:[]}},
+    resumo:(L,agora)=>[dinheiro(soma(L)),n1(L.length,'gasto no mês','gastos no mês'),''],
+    frase(L,ref,agora){const T=Object.keys(CATS).map(k=>[k,soma(L.filter(g=>g.cat===k))]).sort((a,b)=>b[1]-a[1])[0],m=[...L].sort((a,b)=>b.valor-a.valor)[0],v=soma(L.filter(g=>!g.pago)),M=MESES[deIso(ref).getMonth()];
+      return[`${dinheiro(soma(L))} em ${M}${v&&v<soma(L)?`, ${dinheiro(v)} ainda por sair`:''}.`,`${T[1]<soma(L)?`A maior parte foi para ${rlMin(CATS[T[0]])}: ${dinheiro(T[1])}. `:''}O maior gasto: ${esc(rlMin(m.titulo))}, ${dinheiro(m.valor)}.`]},
+    corpo:(L,ref,agora)=>rlSe(L,'','Por categoria',X=>rlCatTab(X,agora))+rlSec('Mês a mês','Seis meses, com os mesmos filtros de área e categoria',rlSeis())
+      +rlSe(L,'Um por um','Lançamentos',X=>rlTab([['Gasto',g=>esc(g.titulo)],['Posto',g=>soPosto(g.posto)],['Categoria',g=>CATS[g.cat]],['Dia',g=>curta(g.em)+(g.pago?'':', previsto')],['Valor',g=>dinheiro(g.valor)]],X,'l-valor')),
+    txt:g=>`${curta(g.em)}: ${esc(g.titulo)}, ${soPosto(g.posto)}, ${dinheiro(g.valor)}${g.pago?'':' (previsto)'}`},
+
+  rotina:{nome:'Rotina',per:'últimos 7 dias',itens:rlDiaRot,nada:'Nenhuma rotina aqui.',
+    campos:{area:rlArea(i=>rlLugar(i.r.nome)),rot:{nome:'Rotina',todas:'Todas as rotinas',de:i=>i.r.nome},quem:rlQuem(i=>i.r.resp),sit:{nome:'Situação das rotinas',todas:'Previstas em 7 dias',de:i=>i.e,ops:[['ok','Feitas'],['ruim','Com problema','tarde'],['faltou','Não foram feitas','tarde'],['vem','A fazer hoje']]}},
+    resumo(L){const x=rlConta(L,'ruim')+rlConta(L,'faltou');return[`${rlConta(L,'ok')} de ${L.length}`,'feitas em 7 dias',x?`${x} com falha`:'']},
+    frase(L){const x=L.filter(i=>i.e==='faltou'),r=rlConta(L,'ruim'),v=rlConta(L,'vem'),ok=rlConta(L,'ok');
+      return[x.length||r?`${[x.length&&n1(x.length,'rotina não foi feita','rotinas não foram feitas'),r&&n1(r,'teve problema','tiveram problema')].filter(Boolean).join(' e ')}.`:ok?`${n1(ok,'rotina feita','rotinas feitas')}, nenhuma falha.`:`${n1(v,'rotina a fazer','rotinas a fazer')} hoje.`,
+        [x.length&&`${junta(x.slice(0,3).map(i=>`${esc(i.r.nome)} (${soPosto(i.r.posto)}, ${rtDia(i.dia)})`))}${x.length>3?` e mais ${x.length-3}`:''}.`,v&&ok&&`Hoje ainda ${v===1?'falta 1':`faltam ${v}`}.`].filter(Boolean).join(' ')]},
+    corpo(L){const x=L.filter(i=>i.e==='faltou'||i.e==='ruim').reverse(),s=rlVal('rotina','sit',L);
+      return s?rlSec('Dia por dia','',rlRotas([...L].reverse())):rlSec('A semana inteira','Uma coluna por dia',rlQuadro(L))+rlSec('O que falhou','<span class="l-toque">Toque para abrir o dia</span>',x.length?rlRotas(x):'<p>Nada falhou nesta semana.</p>')},
+    txt:i=>`${rtDia(i.dia)}: ${esc(i.r.nome)}, ${soPosto(i.r.posto)}, ${RTNOME[i.e]}`}
+};
 /* ---------- a planta do posto, tirada da antiga Maquete ---------- */
 const PL=(()=>{
 const K=.8660254, FUNDO=19, SOLO=5.6;
@@ -2530,7 +2791,7 @@ function jeitoVeste(){
   if(MZBASE[rota]){const s=SEC[rota];for(const c in s)delete s[c];Object.assign(s,MZBASE[rota],MZ[m]?.[rota],{lado:m===4||m===6})}
   MZN=m;document.body.dataset.l=m;
 }
-const tiraJeitos=()=>JEITOS[rota]?`<div class="m-jeitos" role="group" aria-label="Jeito de ver">${JEITOS[rota].map(n=>`<button data-a="jeito:${n}" aria-pressed="${n===jeito()}">${ic(JV[n][2])}${JV[n][1]}</button>`).join('')}</div>`:'';
+const tiraJeitos=()=>JEITOS[rota]?`<div class="m-jeitos" role="group" aria-label="Jeito de ver">${JEITOS[rota].map(n=>`<button data-a="jeito:${n}" aria-pressed="${n===jeito()}">${ic(JV[n][2])}${JV[n][1]}</button>`).join('')}</div>`:SEC[rota].abas?.()||'';
 const verJeitos=()=>mostra('jeitos',topo('','Jeito de ver')+`<nav class="d-mais">${JEITOS[rota].map(n=>`<button data-a="jeito:${n}" aria-pressed="${n===jeito()}">${ic(JV[n][2])}<span><b>${JV[n][1]}</b><small>${JV[n][3]}</small></span></button>`).join('')}</nav>`);
 
 Object.assign(A,{
