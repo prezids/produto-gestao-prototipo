@@ -12,6 +12,12 @@ Ela junta três dos nove layouts estudados: Registro é a base no computador, Um
 
 Sem escolher, o computador abre como Regina e o celular como Marlene. A troca fica no nome, no alto da tela.
 
+## Registro misturado com os outros
+
+Em [`mesclas/`](https://prezids.github.io/produto-gestao-prototipo/mesclas/) o Registro é a base fixa e cada layout junta a ele uma ideia de outro: Linha do tempo, Quadro, Conversa, Folhinha, Carteira, Maquete, Relatório e Um por vez. A faixa no alto troca de layout, e `?l=1` até `?l=8` abre direto em cada um.
+
+## Estudos anteriores
+
 Os nove layouts estão em [`layouts/`](layouts/), e a primeira versão em [`anterior/`](anterior/).
 
 Todos os postos, pessoas, números e datas são inventados. Nenhuma mensagem é enviada de verdade, e recarregar a página volta ao começo.
